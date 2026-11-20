@@ -107,20 +107,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Tier 1: Brand Crest + 4 Airy Institutional Contact Info Blocks (100% Full Width) */}
         <div className="border-b border-[#ECEEF3] w-full">
           <div className="w-full px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-6">
-            <Link to="/" className="flex items-center gap-3 shrink-0" aria-label="SAUT Arusha Home">
+            <Link to="/" className="flex items-center shrink-0" aria-label="SAUT Arusha Home">
               <img
                 src={inst?.logoUrl || '/images/saut/logo.png'}
-                alt="St. Augustine University of Tanzania — Arusha Centre Crest"
-                className="h-10 sm:h-11 w-auto object-contain"
+                alt="St. Augustine University of Tanzania — Arusha Centre Logo"
+                className="h-11 sm:h-12 w-auto object-contain"
               />
-              <div className="hidden sm:block pl-3 border-l border-[#E6E8EE]">
-                <p className="font-ui text-sm font-extrabold tracking-tight text-[#0B1F3A] leading-none">
-                  SAUT ARUSHA
-                </p>
-                <p className="text-[11px] text-slate-500 mt-0.5 leading-none">
-                  St. Augustine University of Tanzania
-                </p>
-              </div>
             </Link>
 
             {/* 4 Clean Contact Metadata Columns (Matches Inspiration Top Bar) */}
