@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAuthenticated() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isStaff() {
+      return isAuthenticated() &&
+        request.auth.token.role in ['super_admin', 'publisher', 'content_editor', 'department_editor'];
+    }
+
+    function isPublisherOrAdmin() {
+      return isAuthenticated() &&
+        request.auth.token.role in ['super_admin', 'publisher'];
+    }
+
+    function isValidImage() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType in ['image/png', 'image/jpeg', 'image/webp'];
+    }
+
+    function isValidPdf() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType == 'application/pdf';
+    }
+
+    // Public institutional photography & CMS media
+    match /public/images/{fileName} {
+      allow read: if true;
+      allow create, update: if isStaff() && isValidImage() && fileName.size() <= 160;
+      allow delete: if isPublisherOrAdmin();
+    }
+
+    // Official downloadable institutional PDFs (fee structures, joining instructions, almanac)
+    match /public/documents/{fileName} {
+      allow read: if true;
+      allow create, update: if isPublisherOrAdmin() && isValidPdf() && fileName.size() <= 160;
+      allow delete: if isPublisherOrAdmin();
+    }
+
+    // Default deny for all other paths (prevents arbitrary bucket uploads or private leakage)
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,1397 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — SAUT Arusha Centre Official Platform & CMS
+// ===============================================================
+//
+// Authority Model:
+//   Role-Based Access Control (RBAC) relies strictly on server-managed
+//   Firebase Auth Custom Claims (tamper-proof JWT claims set via Admin SDK /
+//   Cloud Functions) plus verified email (`request.auth.token.email_verified == true`):
+//     - request.auth.token.role: 'super_admin' | 'publisher' | 'content_editor' | 'department_editor'
+//     - request.auth.token.departmentId: string (required when role == 'department_editor')
+//   Client-supplied document fields are NEVER trusted for authorization.
+//
+// Collection 1: users/{uid}
+//   Document ID: Firebase Auth UID
+//   Fields:
+//     - uid: string (optional, immutable, must match {uid} if present)
+//     - email: string (required, valid email, 5..160 chars)
+//     - displayName: string (required, 2..120 chars)
+//     - role: string (required, enum: super_admin|publisher|content_editor|department_editor)
+//     - departmentId: string|null (optional, 1..100 chars; required non-empty for department_editor)
+//     - isActive: bool (required)
+//     - phone: string|null (optional, 5..40 chars)
+//     - createdAt: timestamp (required, immutable, == request.time on create)
+//     - updatedAt: timestamp (required, == request.time)
+//     - lastLoginAt: timestamp|null (optional)
+//
+// Collection 2: roles/{roleId}
+//   Document ID: role code ('super_admin', 'publisher', 'content_editor', 'department_editor')
+//   Fields:
+//     - code: string (required, immutable, matches {roleId}, valid role enum)
+//     - label: string (required, 2..80 chars)
+//     - description: string (required, 2..500 chars)
+//     - permissions: list<string> (required, 1..20 items, each 2..60 chars)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedAt: timestamp (required)
+//
+// Collection 3: news/{docId}
+//   Document ID: auto-generated or slug ID
+//   Fields:
+//     - title: string (required, 3..200 chars)
+//     - slug: string (required, valid slug, 2..140 chars)
+//     - category: string (required, enum: University News|Academic News|Student Activities|Research|Announcements|Events)
+//     - excerpt: string (required, 5..500 chars)
+//     - content: string (required, 10..50000 chars)
+//     - featuredImage: string|null (optional, safe URL <= 2048 chars)
+//     - authorName: string (required, 2..120 chars)
+//     - departmentId: string|null (optional, 1..100 chars; must match userDepartmentId for department_editor)
+//     - status: string (required, enum: draft|published|scheduled|archived)
+//     - publishedAt: timestamp|null (optional; required timestamp when status == 'published')
+//     - scheduledFor: timestamp|null (optional; required timestamp when status == 'scheduled')
+//     - seoTitle: string|null (optional, 1..160 chars)
+//     - seoDescription: string|null (optional, 1..320 chars)
+//     - tags: list<string>|null (optional, max 10 items, each 1..40 chars)
+//     - createdBy: string (required, immutable, == auth.uid on create)
+//     - createdAt: timestamp (required, immutable, == request.time on create)
+//     - updatedBy: string|null (optional, == auth.uid if set)
+//     - updatedAt: timestamp (required, == request.time)
+//
+// Collection 4: announcements/{docId}
+//   Document ID: auto-generated ID
+//   Fields:
+//     - title: string (required, 3..200 chars)
+//     - slug: string (required, valid slug, 2..140 chars)
+//     - summary: string (required, 5..500 chars)
+//     - content: string (required, 5..20000 chars)
+//     - category: string|null (optional, enum: General|Academic|Admissions|Examinations|Finance|Student Affairs)
+//     - priority: string|null (optional, enum: normal|important|urgent)
+//     - isPinned: bool (required)
+//     - attachmentUrl: string|null (optional, safe URL <= 2048 chars)
+//     - departmentId: string|null (optional, 1..100 chars)
+//     - status: string (required, enum: draft|published|scheduled|archived)
+//     - publishedAt: timestamp|null (optional; required timestamp when status == 'published')
+//     - expiresAt: timestamp|null (optional)
+//     - createdBy: string (required, immutable)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedBy: string|null (optional)
+//     - updatedAt: timestamp (required)
+//
+// Collection 5: programmes/{docId}
+//   Document ID: auto-generated or programme code/slug ID
+//   Fields:
+//     - code: string (required, 2..30 chars)
+//     - title: string (required, 3..200 chars)
+//     - slug: string (required, valid slug, 2..140 chars)
+//     - level: string (required, enum: certificate|diploma|undergraduate|postgraduate)
+//     - departmentId: string|null (optional, 1..100 chars; must match userDepartmentId for department_editor)
+//     - facultyId: string|null (optional, 1..100 chars)
+//     - duration: string (required, 2..80 chars)
+//     - studyMode: string (required, 2..80 chars)
+//     - summary: string (required, 10..600 chars)
+//     - overview: string (required, 10..20000 chars)
+//     - entryRequirements: string (required, 5..6000 chars)
+//     - careerProspects: string (required, 5..6000 chars)
+//     - tuitionTsh, totalFeeTsh, continuingFeeTsh, nhifFeeTsh: int|float|null (optional, 0..1000000000)
+//     - tuitionUsd, totalFeeUsd, continuingFeeUsd: int|float|null (optional, 0..1000000)
+//     - applyUrl: string (required, safe URL <= 2048 chars)
+//     - featuredImage: string|null (optional, safe URL <= 2048 chars)
+//     - status: string (required, enum: draft|published|archived)
+//     - isFeatured: bool (required)
+//     - displayOrder: int (required, 0..10000)
+//     - seoTitle: string|null (optional, 1..160 chars)
+//     - seoDescription: string|null (optional, 1..320 chars)
+//     - createdBy: string (required, immutable)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedBy: string|null (optional)
+//     - updatedAt: timestamp (required)
+//
+// Collection 6: faculties/{docId}
+//   Document ID: slug or auto-generated ID (public institutional directory)
+//   Fields:
+//     - name: string (required, 2..160 chars)
+//     - slug: string (required, valid slug, 2..120 chars)
+//     - code: string|null (optional, 2..30 chars)
+//     - description: string (required, 5..4000 chars)
+//     - deanName: string|null (optional, 2..120 chars)
+//     - contactEmail: string|null (optional, valid email <= 160 chars)
+//     - contactPhone: string|null (optional, 5..40 chars)
+//     - displayOrder: int (required, 0..10000)
+//     - isActive: bool|null (optional)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedAt: timestamp (required)
+//
+// Collection 7: departments/{docId}
+//   Document ID: slug or auto-generated ID (public institutional directory)
+//   Fields:
+//     - name: string (required, 2..160 chars)
+//     - slug: string (required, valid slug, 2..120 chars)
+//     - code: string|null (optional, 2..30 chars)
+//     - facultyId: string|null (optional, 1..100 chars)
+//     - facultyName: string (required, 2..160 chars)
+//     - description: string (required, 5..4000 chars)
+//     - contactEmail: string (required, valid email <= 160 chars)
+//     - contactPhone: string (required, 5..40 chars)
+//     - headName: string|null (optional, 2..120 chars)
+//     - displayOrder: int (required, 0..10000)
+//     - isActive: bool|null (optional)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedAt: timestamp (required)
+//
+// Collection 8: events/{docId}
+//   Document ID: auto-generated ID
+//   Fields:
+//     - title: string (required, 3..200 chars)
+//     - slug: string (required, valid slug, 2..140 chars)
+//     - category: string (required, 2..80 chars)
+//     - startDate: timestamp (required)
+//     - endDate: timestamp|null (optional, >= startDate if set)
+//     - location: string (required, 2..200 chars)
+//     - summary: string (required, 5..500 chars)
+//     - description: string (required, 10..20000 chars)
+//     - featuredImage: string|null (optional, safe URL <= 2048 chars)
+//     - registrationUrl: string|null (optional, http(s) URL <= 2048 chars)
+//     - departmentId: string|null (optional, 1..100 chars)
+//     - status: string (required, enum: draft|published|archived)
+//     - createdBy: string (required, immutable)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedBy: string|null (optional)
+//     - updatedAt: timestamp (required)
+//
+// Collection 9: leadership/{docId}
+//   Document ID: auto-generated ID
+//   Fields:
+//     - fullName: string (required, 2..120 chars)
+//     - designation: string (required, 2..160 chars)
+//     - qualifications: string|null (optional, 2..240 chars)
+//     - bio: string (required, 10..6000 chars)
+//     - welcomeMessage: string|null (optional, 10..6000 chars)
+//     - portraitUrl: string|null (optional, safe URL <= 2048 chars)
+//     - isDirector: bool (required)
+//     - displayOrder: int (required, 0..10000)
+//     - isActive: bool (required)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedAt: timestamp (required)
+//
+// Collection 10: homepage_sections/{sectionId}
+//   Document ID: section key (public homepage configuration)
+//   Fields:
+//     - sectionKey: string (required, 2..80 chars)
+//     - title: string (required, 2..200 chars)
+//     - subtitle: string|null (optional, 1..400 chars)
+//     - eyebrow: string|null (optional, 1..120 chars)
+//     - description: string|null (optional, 1..4000 chars)
+//     - ctaLabel, secondaryCtaLabel: string|null (optional, 1..80 chars)
+//     - ctaUrl, secondaryCtaUrl: string|null (optional, safe URL <= 2048 chars)
+//     - imageUrl: string|null (optional, safe URL <= 2048 chars)
+//     - imageAlt: string|null (optional, 1..240 chars)
+//     - items: list<map>|null (optional, max 10 map items, each <= 15 keys)
+//     - displayOrder: int (required, 0..1000)
+//     - isActive: bool (required)
+//     - updatedBy: string|null (optional, 1..128 chars)
+//     - createdAt: timestamp|null (optional, immutable if present)
+//     - updatedAt: timestamp (required)
+//
+// Collection 11: media/{docId}
+//   Document ID: auto-generated ID
+//   Fields:
+//     - url: string (required, https URL <= 2048 chars)
+//     - storagePath: string (required, scoped to public/images/* or public/documents/*, <= 300 chars)
+//     - fileName: string|null (optional, 1..160 chars)
+//     - mimeType: string (required, enum: image/png|image/jpeg|image/webp|application/pdf)
+//     - sizeBytes: int (required, 1..10485760)
+//     - altText: string (required, 1..240 chars)
+//     - caption: string|null (optional, 1..400 chars)
+//     - category: string|null (optional, enum: news|events|programmes|leadership|campus|documents|general)
+//     - isPublic: bool (required)
+//     - uploadedBy: string (required, immutable, == auth.uid on create)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedAt: timestamp (required)
+//
+// Collection 12: institutional_links/{docId}
+//   Document ID: auto-generated or link key ID
+//   Fields:
+//     - title: string (required, 2..160 chars)
+//     - shortLabel: string|null (optional, 1..60 chars)
+//     - description: string|null (optional, 1..500 chars)
+//     - url: string (required, http(s) URL <= 2048 chars)
+//     - category: string (required, enum: admissions|academics|fees|governance|forms|portals|services|external)
+//     - academicYear: string|null (optional, 4..20 chars)
+//     - isExternal: bool|null (optional)
+//     - showInTopBar: bool|null (optional)
+//     - displayOrder: int (required, 0..10000)
+//     - isActive: bool (required)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedAt: timestamp (required)
+//
+// Collection 13: contact_submissions/{docId}
+//   Document ID: auto-generated ID (PRIVATE PII — never publicly readable)
+//   Fields:
+//     - fullName: string (required, immutable, 2..120 chars)
+//     - email: string (required, immutable, valid email 5..160 chars)
+//     - phone: string|null (optional, immutable, 0..40 chars)
+//     - department: string|null (optional, immutable, 0..120 chars)
+//     - subject: string (required, immutable, 3..180 chars)
+//     - message: string (required, immutable, 10..4000 chars)
+//     - status: string (required, 'new' on create; enum on update: new|in_review|resolved|archived|spam)
+//     - createdAt: timestamp (required, immutable, == request.time on create)
+//     - updatedAt: timestamp (update only, == request.time)
+//     - reviewedBy: string|null (update only, == auth.uid if set)
+//
+// Collection 14: newsletter_subscribers/{docId}
+//   Document ID: auto-generated or normalized email hash (PRIVATE PII — never publicly readable)
+//   Fields:
+//     - email: string (required, immutable, valid email 5..160 chars)
+//     - consentGiven: bool (required, must be true on create)
+//     - status: string (required, 'active' on create; enum on update: active|unsubscribed|bounced)
+//     - subscribedAt: timestamp (required, immutable, == request.time on create)
+//     - unsubscribedAt: timestamp|null (admin update only)
+//     - updatedAt: timestamp (admin update only, == request.time)
+//
+// Collection 15: research_publications/{docId}
+//   Document ID: auto-generated ID
+//   Fields:
+//     - title: string (required, 3..300 chars)
+//     - authors: string (required, 2..500 chars)
+//     - year: int (required, 1960..2100)
+//     - publicationType: string (required, enum)
+//     - departmentId: string|null (optional, 1..100 chars)
+//     - abstract: string (required, 10..6000 chars)
+//     - doi: string|null (optional, 3..120 chars)
+//     - externalUrl: string|null (optional, http(s) URL <= 2048 chars)
+//     - pdfUrl: string|null (optional, safe URL <= 2048 chars)
+//     - keywords: list<string>|null (optional, max 10 items, each 1..50 chars)
+//     - status: string (required, enum: draft|published|archived)
+//     - createdBy: string (required, immutable)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedBy: string|null (optional)
+//     - updatedAt: timestamp (required)
+//
+// Collection 16: audit_logs/{docId}
+//   Document ID: auto-generated ID (IMMUTABLE — Admin SDK / Cloud Functions write-only)
+//   Fields: entityType, entityId, action, actorUid, actorRole, summary, createdAt, metadata
+//
+// Collection 17: site_settings/{docId}
+//   Document ID: public keys ['institution', 'seo', 'navigation'] OR private admin config docs
+//   Fields: validated strictly per docId type with size bounds and updatedAt timestamp.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions — Authentication & Custom Claims RBAC
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isAuthenticated() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && 'uid' in resource.data && request.auth.uid == resource.data.uid;
+    }
+
+    function hasRole(role) {
+      return isVerified() && ('role' in request.auth.token) && request.auth.token.role == role;
+    }
+
+    function isSuperAdmin() {
+      return hasRole('super_admin');
+    }
+
+    function isPublisher() {
+      return hasRole('publisher');
+    }
+
+    function isPublisherOrAdmin() {
+      return isVerified()
+        && ('role' in request.auth.token)
+        && request.auth.token.role in ['super_admin', 'publisher'];
+    }
+
+    function isContentEditor() {
+      return hasRole('content_editor');
+    }
+
+    function isDepartmentEditor() {
+      return hasRole('department_editor')
+        && ('departmentId' in request.auth.token)
+        && request.auth.token.departmentId is string
+        && request.auth.token.departmentId.size() > 0
+        && request.auth.token.departmentId.size() <= 100;
+    }
+
+    function isStaff() {
+      return isVerified()
+        && ('role' in request.auth.token)
+        && request.auth.token.role in ['super_admin', 'publisher', 'content_editor', 'department_editor'];
+    }
+
+    function userDepartmentId() {
+      return request.auth.token.departmentId;
+    }
+
+    // ===============================================================
+    // Helper Functions — Ownership, Schema & Immutability Guards
+    // ===============================================================
+
+    function uidUnchanged(expectedUid) {
+      return !('uid' in request.resource.data) || request.resource.data.uid == expectedUid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data)
+        || ('uid' in resource.data && request.resource.data.uid == resource.data.uid);
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidCreatorOnCreate(data) {
+      return data.createdBy == request.auth.uid
+        && data.createdAt == request.time
+        && data.updatedAt == request.time
+        && (!('updatedBy' in data) || data.updatedBy == null || data.updatedBy == request.auth.uid);
+    }
+
+    function isValidAuditOnUpdate(data) {
+      return areImmutableFieldsUnchanged(['createdAt', 'createdBy'])
+        && data.updatedAt == request.time
+        && (!('updatedBy' in data) || data.updatedBy == null || data.updatedBy == request.auth.uid);
+    }
+
+    function isDepartmentMatchOnCreate(data) {
+      return ('departmentId' in data)
+        && data.departmentId is string
+        && data.departmentId == userDepartmentId();
+    }
+
+    function isDepartmentMatchOnUpdate(data) {
+      return ('departmentId' in resource.data)
+        && resource.data.departmentId is string
+        && resource.data.departmentId == userDepartmentId()
+        && ('departmentId' in data)
+        && data.departmentId is string
+        && data.departmentId == userDepartmentId();
+    }
+
+    // ===============================================================
+    // Helper Functions — Primitive, Format & Collection Validators
+    // ===============================================================
+
+    function isStringInRange(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function validStringLength(field, minLen, maxLen) {
+      return (field in request.resource.data)
+        && isStringInRange(request.resource.data[field], minLen, maxLen);
+    }
+
+    function isOptionalString(data, field, minLen, maxLen) {
+      return !(field in data)
+        || data[field] == null
+        || isStringInRange(data[field], minLen, maxLen);
+    }
+
+    function isValidSlug(val, maxLen) {
+      return val is string
+        && val.size() >= 2
+        && val.size() <= maxLen
+        && val.matches("^[a-z0-9]+(?:-[a-z0-9]+)*$");
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 5
+        && email.size() <= 160
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isOptionalEmail(data, field) {
+      return !(field in data) || data[field] == null || isValidEmail(data[field]);
+    }
+
+    function isValidHttpUrl(url) {
+      return url is string
+        && url.size() >= 8
+        && url.size() <= 2048
+        && (url.matches("^https://.+") || url.matches("^http://.+"));
+    }
+
+    function isValidHttpsUrl(url) {
+      return url is string
+        && url.size() >= 9
+        && url.size() <= 2048
+        && url.matches("^https://.+");
+    }
+
+    // Allows http(s) URLs or safe root-relative paths; blocks javascript:, data:, and //open-redirects
+    function isValidSafeUrl(url) {
+      return url is string
+        && url.size() >= 1
+        && url.size() <= 2048
+        && (
+          url.matches("^https://.+")
+          || url.matches("^http://.+")
+          || url == "/"
+          || url.matches("^/[a-zA-Z0-9._~?#@!$&'()*+,;=%-][a-zA-Z0-9._~:/?#@!$&'()*+,;=%-]*$")
+        );
+    }
+
+    function isOptionalSafeUrl(data, field) {
+      return !(field in data) || data[field] == null || isValidSafeUrl(data[field]);
+    }
+
+    function isOptionalHttpUrl(data, field) {
+      return !(field in data) || data[field] == null || isValidHttpUrl(data[field]);
+    }
+
+    function isOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] == null || data[field] is timestamp;
+    }
+
+    function isOptionalBool(data, field) {
+      return !(field in data) || data[field] == null || data[field] is bool;
+    }
+
+    function isIntInRange(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    function isOptionalNonNegativeNumber(data, field, maxVal) {
+      return !(field in data)
+        || data[field] == null
+        || ((data[field] is int || data[field] is float) && data[field] >= 0 && data[field] <= maxVal);
+    }
+
+    function isValidMediaStoragePath(path) {
+      return path is string
+        && path.size() >= 15
+        && path.size() <= 300
+        && !path.matches(".*\\.\\..*")
+        && path.matches("^public/(images|documents)/[a-zA-Z0-9._-]+$");
+    }
+
+    // Deep array validation for bounded string lists (up to 10 items)
+    function isValidStringList10(arr, minItems, maxItems, minItemLen, maxItemLen) {
+      return arr is list
+        && arr.size() >= minItems
+        && arr.size() <= maxItems
+        && (arr.size() < 1 || isStringInRange(arr[0], minItemLen, maxItemLen))
+        && (arr.size() < 2 || isStringInRange(arr[1], minItemLen, maxItemLen))
+        && (arr.size() < 3 || isStringInRange(arr[2], minItemLen, maxItemLen))
+        && (arr.size() < 4 || isStringInRange(arr[3], minItemLen, maxItemLen))
+        && (arr.size() < 5 || isStringInRange(arr[4], minItemLen, maxItemLen))
+        && (arr.size() < 6 || isStringInRange(arr[5], minItemLen, maxItemLen))
+        && (arr.size() < 7 || isStringInRange(arr[6], minItemLen, maxItemLen))
+        && (arr.size() < 8 || isStringInRange(arr[7], minItemLen, maxItemLen))
+        && (arr.size() < 9 || isStringInRange(arr[8], minItemLen, maxItemLen))
+        && (arr.size() < 10 || isStringInRange(arr[9], minItemLen, maxItemLen));
+    }
+
+    // Deep array validation for bounded string lists (up to 20 items, e.g., role permissions)
+    function isValidStringList20(arr, minItems, maxItems, minItemLen, maxItemLen) {
+      return isValidStringList10(arr, minItems, maxItems, minItemLen, maxItemLen)
+        && (arr.size() < 11 || isStringInRange(arr[10], minItemLen, maxItemLen))
+        && (arr.size() < 12 || isStringInRange(arr[11], minItemLen, maxItemLen))
+        && (arr.size() < 13 || isStringInRange(arr[12], minItemLen, maxItemLen))
+        && (arr.size() < 14 || isStringInRange(arr[13], minItemLen, maxItemLen))
+        && (arr.size() < 15 || isStringInRange(arr[14], minItemLen, maxItemLen))
+        && (arr.size() < 16 || isStringInRange(arr[15], minItemLen, maxItemLen))
+        && (arr.size() < 17 || isStringInRange(arr[16], minItemLen, maxItemLen))
+        && (arr.size() < 18 || isStringInRange(arr[17], minItemLen, maxItemLen))
+        && (arr.size() < 19 || isStringInRange(arr[18], minItemLen, maxItemLen))
+        && (arr.size() < 20 || isStringInRange(arr[19], minItemLen, maxItemLen));
+    }
+
+    function isOptionalStringList10(data, field, maxItems, minItemLen, maxItemLen) {
+      return !(field in data)
+        || data[field] == null
+        || isValidStringList10(data[field], 0, maxItems, minItemLen, maxItemLen);
+    }
+
+    // Deep array validation for bounded lists of structured maps (up to 10 items, <= 15 keys each)
+    function isValidBoundedMapItem(item) {
+      return item is map && item.keys().size() > 0 && item.keys().size() <= 15;
+    }
+
+    function isOptionalMapList10(data, field, maxItems) {
+      return !(field in data)
+        || data[field] == null
+        || (
+          data[field] is list
+          && data[field].size() <= maxItems
+          && (data[field].size() < 1 || isValidBoundedMapItem(data[field][0]))
+          && (data[field].size() < 2 || isValidBoundedMapItem(data[field][1]))
+          && (data[field].size() < 3 || isValidBoundedMapItem(data[field][2]))
+          && (data[field].size() < 4 || isValidBoundedMapItem(data[field][3]))
+          && (data[field].size() < 5 || isValidBoundedMapItem(data[field][4]))
+          && (data[field].size() < 6 || isValidBoundedMapItem(data[field][5]))
+          && (data[field].size() < 7 || isValidBoundedMapItem(data[field][6]))
+          && (data[field].size() < 8 || isValidBoundedMapItem(data[field][7]))
+          && (data[field].size() < 9 || isValidBoundedMapItem(data[field][8]))
+          && (data[field].size() < 10 || isValidBoundedMapItem(data[field][9]))
+        );
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update rules)
+    // ===============================================================
+
+    // 1. Users
+    function isValidUser(data, uid) {
+      return hasOnlyAllowedFields([
+          'uid', 'email', 'displayName', 'role', 'departmentId',
+          'isActive', 'phone', 'createdAt', 'updatedAt', 'lastLoginAt'
+        ])
+        && hasRequiredFields(['email', 'displayName', 'role', 'isActive', 'createdAt', 'updatedAt'])
+        && uidUnchanged(uid)
+        && isValidEmail(data.email)
+        && isStringInRange(data.displayName, 2, 120)
+        && data.role in ['super_admin', 'publisher', 'content_editor', 'department_editor']
+        && isOptionalString(data, 'departmentId', 1, 100)
+        && (data.role != 'department_editor' || (('departmentId' in data) && isStringInRange(data.departmentId, 1, 100)))
+        && data.isActive is bool
+        && isOptionalString(data, 'phone', 5, 40)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && isOptionalTimestamp(data, 'lastLoginAt');
+    }
+
+    // 2. Roles
+    function isValidRole(data, roleId) {
+      return hasOnlyAllowedFields(['code', 'label', 'description', 'permissions', 'createdAt', 'updatedAt'])
+        && hasRequiredFields(['code', 'label', 'description', 'permissions', 'createdAt', 'updatedAt'])
+        && data.code in ['super_admin', 'publisher', 'content_editor', 'department_editor']
+        && data.code == roleId
+        && isStringInRange(data.label, 2, 80)
+        && isStringInRange(data.description, 2, 500)
+        && isValidStringList20(data.permissions, 1, 20, 2, 60)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 3. News
+    function isValidNews(data) {
+      return hasOnlyAllowedFields([
+          'title', 'slug', 'category', 'excerpt', 'content', 'featuredImage',
+          'authorName', 'departmentId', 'status', 'publishedAt', 'scheduledFor',
+          'seoTitle', 'seoDescription', 'tags',
+          'createdBy', 'createdAt', 'updatedBy', 'updatedAt'
+        ])
+        && hasRequiredFields([
+          'title', 'slug', 'category', 'excerpt', 'content',
+          'authorName', 'status', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && isStringInRange(data.title, 3, 200)
+        && isValidSlug(data.slug, 140)
+        && data.category in [
+          'University News', 'Academic News', 'Student Activities',
+          'Research', 'Announcements', 'Events'
+        ]
+        && isStringInRange(data.excerpt, 5, 500)
+        && isStringInRange(data.content, 10, 50000)
+        && isOptionalSafeUrl(data, 'featuredImage')
+        && isStringInRange(data.authorName, 2, 120)
+        && isOptionalString(data, 'departmentId', 1, 100)
+        && data.status in ['draft', 'published', 'scheduled', 'archived']
+        && isOptionalTimestamp(data, 'publishedAt')
+        && (data.status != 'published' || (('publishedAt' in data) && data.publishedAt is timestamp))
+        && isOptionalTimestamp(data, 'scheduledFor')
+        && (data.status != 'scheduled' || (('scheduledFor' in data) && data.scheduledFor is timestamp))
+        && isOptionalString(data, 'seoTitle', 1, 160)
+        && isOptionalString(data, 'seoDescription', 1, 320)
+        && isOptionalStringList10(data, 'tags', 10, 1, 40)
+        && isStringInRange(data.createdBy, 1, 128)
+        && data.createdAt is timestamp
+        && isOptionalString(data, 'updatedBy', 1, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. Announcements
+    function isValidAnnouncement(data) {
+      return hasOnlyAllowedFields([
+          'title', 'slug', 'summary', 'content', 'category', 'priority',
+          'isPinned', 'attachmentUrl', 'departmentId', 'status',
+          'publishedAt', 'expiresAt',
+          'createdBy', 'createdAt', 'updatedBy', 'updatedAt'
+        ])
+        && hasRequiredFields([
+          'title', 'slug', 'summary', 'content', 'isPinned',
+          'status', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && isStringInRange(data.title, 3, 200)
+        && isValidSlug(data.slug, 140)
+        && isStringInRange(data.summary, 5, 500)
+        && isStringInRange(data.content, 5, 20000)
+        && (!('category' in data) || data.category == null || data.category in [
+          'General', 'Academic', 'Admissions', 'Examinations', 'Finance', 'Student Affairs'
+        ])
+        && (!('priority' in data) || data.priority == null || data.priority in ['normal', 'important', 'urgent'])
+        && data.isPinned is bool
+        && isOptionalSafeUrl(data, 'attachmentUrl')
+        && isOptionalString(data, 'departmentId', 1, 100)
+        && data.status in ['draft', 'published', 'scheduled', 'archived']
+        && isOptionalTimestamp(data, 'publishedAt')
+        && (data.status != 'published' || (('publishedAt' in data) && data.publishedAt is timestamp))
+        && isOptionalTimestamp(data, 'expiresAt')
+        && isStringInRange(data.createdBy, 1, 128)
+        && data.createdAt is timestamp
+        && isOptionalString(data, 'updatedBy', 1, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    // 5. Programmes
+    function isValidProgramme(data) {
+      return hasOnlyAllowedFields([
+          'code', 'title', 'slug', 'level', 'departmentId', 'facultyId',
+          'duration', 'studyMode', 'summary', 'overview',
+          'entryRequirements', 'careerProspects',
+          'tuitionTsh', 'totalFeeTsh', 'continuingFeeTsh', 'nhifFeeTsh',
+          'tuitionUsd', 'totalFeeUsd', 'continuingFeeUsd',
+          'applyUrl', 'featuredImage', 'status', 'isFeatured', 'displayOrder',
+          'seoTitle', 'seoDescription',
+          'createdBy', 'createdAt', 'updatedBy', 'updatedAt'
+        ])
+        && hasRequiredFields([
+          'code', 'title', 'slug', 'level', 'duration', 'studyMode',
+          'summary', 'overview', 'entryRequirements', 'careerProspects',
+          'applyUrl', 'status', 'isFeatured', 'displayOrder',
+          'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && isStringInRange(data.code, 2, 30)
+        && isStringInRange(data.title, 3, 200)
+        && isValidSlug(data.slug, 140)
+        && data.level in ['certificate', 'diploma', 'undergraduate', 'postgraduate']
+        && isOptionalString(data, 'departmentId', 1, 100)
+        && isOptionalString(data, 'facultyId', 1, 100)
+        && isStringInRange(data.duration, 2, 80)
+        && isStringInRange(data.studyMode, 2, 80)
+        && isStringInRange(data.summary, 10, 600)
+        && isStringInRange(data.overview, 10, 20000)
+        && isStringInRange(data.entryRequirements, 5, 6000)
+        && isStringInRange(data.careerProspects, 5, 6000)
+        && isOptionalNonNegativeNumber(data, 'tuitionTsh', 1000000000)
+        && isOptionalNonNegativeNumber(data, 'totalFeeTsh', 1000000000)
+        && isOptionalNonNegativeNumber(data, 'continuingFeeTsh', 1000000000)
+        && isOptionalNonNegativeNumber(data, 'nhifFeeTsh', 100000000)
+        && isOptionalNonNegativeNumber(data, 'tuitionUsd', 1000000)
+        && isOptionalNonNegativeNumber(data, 'totalFeeUsd', 1000000)
+        && isOptionalNonNegativeNumber(data, 'continuingFeeUsd', 1000000)
+        && isValidSafeUrl(data.applyUrl)
+        && isOptionalSafeUrl(data, 'featuredImage')
+        && data.status in ['draft', 'published', 'archived']
+        && data.isFeatured is bool
+        && isIntInRange(data.displayOrder, 0, 10000)
+        && isOptionalString(data, 'seoTitle', 1, 160)
+        && isOptionalString(data, 'seoDescription', 1, 320)
+        && isStringInRange(data.createdBy, 1, 128)
+        && data.createdAt is timestamp
+        && isOptionalString(data, 'updatedBy', 1, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    // 6. Faculties
+    function isValidFaculty(data) {
+      return hasOnlyAllowedFields([
+          'name', 'slug', 'code', 'description', 'deanName',
+          'contactEmail', 'contactPhone', 'displayOrder', 'isActive',
+          'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(['name', 'slug', 'description', 'displayOrder', 'createdAt', 'updatedAt'])
+        && isStringInRange(data.name, 2, 160)
+        && isValidSlug(data.slug, 120)
+        && isOptionalString(data, 'code', 2, 30)
+        && isStringInRange(data.description, 5, 4000)
+        && isOptionalString(data, 'deanName', 2, 120)
+        && isOptionalEmail(data, 'contactEmail')
+        && isOptionalString(data, 'contactPhone', 5, 40)
+        && isIntInRange(data.displayOrder, 0, 10000)
+        && isOptionalBool(data, 'isActive')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 7. Departments
+    function isValidDepartment(data) {
+      return hasOnlyAllowedFields([
+          'name', 'slug', 'code', 'facultyId', 'facultyName', 'description',
+          'contactEmail', 'contactPhone', 'headName', 'displayOrder', 'isActive',
+          'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields([
+          'name', 'slug', 'facultyName', 'description',
+          'contactEmail', 'contactPhone', 'displayOrder', 'createdAt', 'updatedAt'
+        ])
+        && isStringInRange(data.name, 2, 160)
+        && isValidSlug(data.slug, 120)
+        && isOptionalString(data, 'code', 2, 30)
+        && isOptionalString(data, 'facultyId', 1, 100)
+        && isStringInRange(data.facultyName, 2, 160)
+        && isStringInRange(data.description, 5, 4000)
+        && isValidEmail(data.contactEmail)
+        && isStringInRange(data.contactPhone, 5, 40)
+        && isOptionalString(data, 'headName', 2, 120)
+        && isIntInRange(data.displayOrder, 0, 10000)
+        && isOptionalBool(data, 'isActive')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 8. Events
+    function isValidEvent(data) {
+      return hasOnlyAllowedFields([
+          'title', 'slug', 'category', 'startDate', 'endDate', 'location',
+          'summary', 'description', 'featuredImage', 'registrationUrl',
+          'departmentId', 'status',
+          'createdBy', 'createdAt', 'updatedBy', 'updatedAt'
+        ])
+        && hasRequiredFields([
+          'title', 'slug', 'category', 'startDate', 'location',
+          'summary', 'description', 'status', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && isStringInRange(data.title, 3, 200)
+        && isValidSlug(data.slug, 140)
+        && isStringInRange(data.category, 2, 80)
+        && data.startDate is timestamp
+        && (!('endDate' in data) || data.endDate == null || (data.endDate is timestamp && data.endDate >= data.startDate))
+        && isStringInRange(data.location, 2, 200)
+        && isStringInRange(data.summary, 5, 500)
+        && isStringInRange(data.description, 10, 20000)
+        && isOptionalSafeUrl(data, 'featuredImage')
+        && isOptionalHttpUrl(data, 'registrationUrl')
+        && isOptionalString(data, 'departmentId', 1, 100)
+        && data.status in ['draft', 'published', 'archived']
+        && isStringInRange(data.createdBy, 1, 128)
+        && data.createdAt is timestamp
+        && isOptionalString(data, 'updatedBy', 1, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    // 9. Leadership
+    function isValidLeadership(data) {
+      return hasOnlyAllowedFields([
+          'fullName', 'designation', 'qualifications', 'bio', 'welcomeMessage',
+          'portraitUrl', 'isDirector', 'displayOrder', 'isActive',
+          'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields([
+          'fullName', 'designation', 'bio', 'isDirector',
+          'displayOrder', 'isActive', 'createdAt', 'updatedAt'
+        ])
+        && isStringInRange(data.fullName, 2, 120)
+        && isStringInRange(data.designation, 2, 160)
+        && isOptionalString(data, 'qualifications', 2, 240)
+        && isStringInRange(data.bio, 10, 6000)
+        && isOptionalString(data, 'welcomeMessage', 10, 6000)
+        && isOptionalSafeUrl(data, 'portraitUrl')
+        && data.isDirector is bool
+        && isIntInRange(data.displayOrder, 0, 10000)
+        && data.isActive is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 10. Homepage Sections
+    function isValidHomepageSection(data) {
+      return hasOnlyAllowedFields([
+          'sectionKey', 'title', 'subtitle', 'eyebrow', 'description',
+          'ctaLabel', 'ctaUrl', 'secondaryCtaLabel', 'secondaryCtaUrl',
+          'imageUrl', 'imageAlt', 'items', 'displayOrder', 'isActive',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(['sectionKey', 'title', 'displayOrder', 'isActive', 'updatedAt'])
+        && isStringInRange(data.sectionKey, 2, 80)
+        && isStringInRange(data.title, 2, 200)
+        && isOptionalString(data, 'subtitle', 1, 400)
+        && isOptionalString(data, 'eyebrow', 1, 120)
+        && isOptionalString(data, 'description', 1, 4000)
+        && isOptionalString(data, 'ctaLabel', 1, 80)
+        && isOptionalSafeUrl(data, 'ctaUrl')
+        && isOptionalString(data, 'secondaryCtaLabel', 1, 80)
+        && isOptionalSafeUrl(data, 'secondaryCtaUrl')
+        && isOptionalSafeUrl(data, 'imageUrl')
+        && isOptionalString(data, 'imageAlt', 1, 240)
+        && isOptionalMapList10(data, 'items', 10)
+        && isIntInRange(data.displayOrder, 0, 1000)
+        && data.isActive is bool
+        && isOptionalString(data, 'updatedBy', 1, 128)
+        && isOptionalTimestamp(data, 'createdAt')
+        && data.updatedAt is timestamp;
+    }
+
+    // 11. Media
+    function isValidMedia(data) {
+      return hasOnlyAllowedFields([
+          'url', 'storagePath', 'fileName', 'mimeType', 'sizeBytes',
+          'altText', 'caption', 'category', 'isPublic',
+          'uploadedBy', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields([
+          'url', 'storagePath', 'mimeType', 'sizeBytes',
+          'altText', 'isPublic', 'uploadedBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidHttpsUrl(data.url)
+        && isValidMediaStoragePath(data.storagePath)
+        && isOptionalString(data, 'fileName', 1, 160)
+        && data.mimeType in ['image/png', 'image/jpeg', 'image/webp', 'application/pdf']
+        && isIntInRange(data.sizeBytes, 1, 10485760)
+        && isStringInRange(data.altText, 1, 240)
+        && isOptionalString(data, 'caption', 1, 400)
+        && (!('category' in data) || data.category == null || data.category in [
+          'news', 'events', 'programmes', 'leadership', 'campus', 'documents', 'general'
+        ])
+        && data.isPublic is bool
+        && isStringInRange(data.uploadedBy, 1, 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 12. Institutional Links
+    function isValidInstitutionalLink(data) {
+      return hasOnlyAllowedFields([
+          'title', 'shortLabel', 'description', 'url', 'category',
+          'academicYear', 'isExternal', 'showInTopBar',
+          'displayOrder', 'isActive', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(['title', 'url', 'category', 'displayOrder', 'isActive', 'createdAt', 'updatedAt'])
+        && isStringInRange(data.title, 2, 160)
+        && isOptionalString(data, 'shortLabel', 1, 60)
+        && isOptionalString(data, 'description', 1, 500)
+        && isValidHttpUrl(data.url)
+        && data.category in [
+          'admissions', 'academics', 'fees', 'governance',
+          'forms', 'portals', 'services', 'external'
+        ]
+        && isOptionalString(data, 'academicYear', 4, 20)
+        && isOptionalBool(data, 'isExternal')
+        && isOptionalBool(data, 'showInTopBar')
+        && isIntInRange(data.displayOrder, 0, 10000)
+        && data.isActive is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 13. Contact Submissions
+    function isValidContactSubmissionBase(data) {
+      return hasRequiredFields(['fullName', 'email', 'subject', 'message', 'status', 'createdAt'])
+        && isStringInRange(data.fullName, 2, 120)
+        && isValidEmail(data.email)
+        && isOptionalString(data, 'phone', 0, 40)
+        && isOptionalString(data, 'department', 0, 120)
+        && isStringInRange(data.subject, 3, 180)
+        && isStringInRange(data.message, 10, 4000)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidContactSubmissionCreate(data) {
+      return hasOnlyAllowedFields([
+          'fullName', 'email', 'phone', 'department',
+          'subject', 'message', 'status', 'createdAt'
+        ])
+        && isValidContactSubmissionBase(data)
+        && data.status == 'new'
+        && data.createdAt == request.time;
+    }
+
+    function isValidContactSubmissionUpdate(data) {
+      return hasOnlyAllowedFields([
+          'fullName', 'email', 'phone', 'department',
+          'subject', 'message', 'status', 'createdAt', 'updatedAt', 'reviewedBy'
+        ])
+        && isValidContactSubmissionBase(data)
+        && data.status in ['new', 'in_review', 'resolved', 'archived', 'spam']
+        && ('updatedAt' in data) && data.updatedAt == request.time
+        && (!('reviewedBy' in data) || data.reviewedBy == null || data.reviewedBy == request.auth.uid);
+    }
+
+    // 14. Newsletter Subscribers
+    function isValidNewsletterSubscriberCreate(data) {
+      return hasOnlyAllowedFields(['email', 'consentGiven', 'status', 'subscribedAt'])
+        && hasRequiredFields(['email', 'consentGiven', 'status', 'subscribedAt'])
+        && isValidEmail(data.email)
+        && data.consentGiven == true
+        && data.status == 'active'
+        && data.subscribedAt == request.time;
+    }
+
+    function isValidNewsletterSubscriberUpdate(data) {
+      return hasOnlyAllowedFields(['email', 'consentGiven', 'status', 'subscribedAt', 'unsubscribedAt', 'updatedAt'])
+        && hasRequiredFields(['email', 'consentGiven', 'status', 'subscribedAt'])
+        && isValidEmail(data.email)
+        && data.consentGiven is bool
+        && data.status in ['active', 'unsubscribed', 'bounced']
+        && data.subscribedAt is timestamp
+        && isOptionalTimestamp(data, 'unsubscribedAt')
+        && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    // 15. Research Publications
+    function isValidResearchPublication(data) {
+      return hasOnlyAllowedFields([
+          'title', 'authors', 'year', 'publicationType', 'departmentId',
+          'abstract', 'doi', 'externalUrl', 'pdfUrl', 'keywords', 'status',
+          'createdBy', 'createdAt', 'updatedBy', 'updatedAt'
+        ])
+        && hasRequiredFields([
+          'title', 'authors', 'year', 'publicationType', 'abstract',
+          'status', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && isStringInRange(data.title, 3, 300)
+        && isStringInRange(data.authors, 2, 500)
+        && isIntInRange(data.year, 1960, 2100)
+        && data.publicationType in [
+          'Journal Article', 'Conference Paper', 'Book', 'Book Chapter',
+          'Thesis', 'Working Paper', 'Policy Brief', 'Research Report'
+        ]
+        && isOptionalString(data, 'departmentId', 1, 100)
+        && isStringInRange(data.abstract, 10, 6000)
+        && isOptionalString(data, 'doi', 3, 120)
+        && isOptionalHttpUrl(data, 'externalUrl')
+        && isOptionalSafeUrl(data, 'pdfUrl')
+        && isOptionalStringList10(data, 'keywords', 10, 1, 50)
+        && data.status in ['draft', 'published', 'archived']
+        && isStringInRange(data.createdBy, 1, 128)
+        && data.createdAt is timestamp
+        && isOptionalString(data, 'updatedBy', 1, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    // 17. Site Settings (Per-document strict schema validation)
+    function isValidInstitutionSettings(data) {
+      return hasOnlyAllowedFields([
+          'name', 'shortName', 'motto', 'parentInstitution', 'academicYear',
+          'logoUrl', 'postalAddress', 'physicalAddress', 'officeHours',
+          'emailGeneral', 'emailScholarships', 'phones',
+          'facebookUrl', 'instagramUrl', 'alumniNetworkNote',
+          'updatedBy', 'updatedAt'
+        ])
+        && hasRequiredFields([
+          'name', 'shortName', 'motto', 'academicYear',
+          'emailGeneral', 'updatedAt'
+        ])
+        && isStringInRange(data.name, 2, 160)
+        && isStringInRange(data.shortName, 2, 60)
+        && isStringInRange(data.motto, 2, 160)
+        && isOptionalString(data, 'parentInstitution', 2, 160)
+        && isStringInRange(data.academicYear, 4, 20)
+        && isOptionalSafeUrl(data, 'logoUrl')
+        && isOptionalString(data, 'postalAddress', 2, 240)
+        && isOptionalString(data, 'physicalAddress', 2, 240)
+        && isOptionalString(data, 'officeHours', 2, 160)
+        && isValidEmail(data.emailGeneral)
+        && isOptionalEmail(data, 'emailScholarships')
+        && isOptionalStringList10(data, 'phones', 10, 5, 40)
+        && isOptionalHttpUrl(data, 'facebookUrl')
+        && isOptionalHttpUrl(data, 'instagramUrl')
+        && isOptionalString(data, 'alumniNetworkNote', 2, 500)
+        && isOptionalString(data, 'updatedBy', 1, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSeoSettings(data) {
+      return hasOnlyAllowedFields([
+          'defaultTitle', 'titleTemplate', 'defaultDescription',
+          'ogImageUrl', 'canonicalBaseUrl', 'robotsIndex',
+          'updatedBy', 'updatedAt'
+        ])
+        && hasRequiredFields(['defaultTitle', 'defaultDescription', 'updatedAt'])
+        && isStringInRange(data.defaultTitle, 2, 160)
+        && isOptionalString(data, 'titleTemplate', 2, 160)
+        && isStringInRange(data.defaultDescription, 5, 320)
+        && isOptionalSafeUrl(data, 'ogImageUrl')
+        && isOptionalHttpUrl(data, 'canonicalBaseUrl')
+        && isOptionalBool(data, 'robotsIndex')
+        && isOptionalString(data, 'updatedBy', 1, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNavigationSettings(data) {
+      return hasOnlyAllowedFields(['topBarLinks', 'mainMenu', 'footerColumns', 'updatedBy', 'updatedAt'])
+        && hasRequiredFields(['mainMenu', 'updatedAt'])
+        && isOptionalMapList10(data, 'topBarLinks', 10)
+        && isOptionalMapList10(data, 'mainMenu', 10)
+        && isOptionalMapList10(data, 'footerColumns', 10)
+        && isOptionalString(data, 'updatedBy', 1, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateSiteSetting(data) {
+      return hasOnlyAllowedFields([
+          'configKey', 'maintenanceMode', 'admissionsOpen',
+          'recaptchaThreshold', 'notes', 'updatedBy', 'updatedAt'
+        ])
+        && hasRequiredFields(['configKey', 'updatedAt'])
+        && isStringInRange(data.configKey, 2, 64)
+        && isOptionalBool(data, 'maintenanceMode')
+        && isOptionalBool(data, 'admissionsOpen')
+        && isOptionalNonNegativeNumber(data, 'recaptchaThreshold', 1)
+        && isOptionalString(data, 'notes', 0, 1000)
+        && isOptionalString(data, 'updatedBy', 1, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSetting(data, docId) {
+      return isStringInRange(docId, 2, 64)
+        && (
+          (docId == 'institution' && isValidInstitutionSettings(data))
+          || (docId == 'seo' && isValidSeoSettings(data))
+          || (docId == 'navigation' && isValidNavigationSettings(data))
+          || (!(docId in ['institution', 'seo', 'navigation']) && isValidPrivateSiteSetting(data))
+        );
+    }
+
+    // ===============================================================
+    // Collection Rules (17 Collections — Default Deny Everything Else)
+    // ===============================================================
+
+    // 1. Users — Strict PII separation; super_admin only for client writes
+    match /users/{uid} {
+      allow read: if isSuperAdmin() || isOwner(uid);
+      allow create: if isSuperAdmin()
+        && isValidUser(request.resource.data, uid)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isSuperAdmin()
+        && isValidUser(request.resource.data, uid)
+        && uidNotModified()
+        && areImmutableFieldsUnchanged(['uid', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isSuperAdmin() && request.auth.uid != uid;
+    }
+
+    // 2. Roles — Staff readable; super_admin writable
+    match /roles/{roleId} {
+      allow read: if isStaff();
+      allow create: if isSuperAdmin()
+        && isValidRole(request.resource.data, roleId)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isSuperAdmin()
+        && isValidRole(request.resource.data, roleId)
+        && areImmutableFieldsUnchanged(['code', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isSuperAdmin();
+    }
+
+    // 3. News — Published public read; RBAC & department-scoped editorial workflow
+    match /news/{docId} {
+      allow read: if resource.data.status == 'published' || isStaff();
+      allow create: if isValidNews(request.resource.data)
+        && isValidCreatorOnCreate(request.resource.data)
+        && (
+          isPublisherOrAdmin()
+          || (isContentEditor() && request.resource.data.status == 'draft')
+          || (
+            isDepartmentEditor()
+            && request.resource.data.status == 'draft'
+            && isDepartmentMatchOnCreate(request.resource.data)
+          )
+        );
+      allow update: if isValidNews(request.resource.data)
+        && isValidAuditOnUpdate(request.resource.data)
+        && (
+          isPublisherOrAdmin()
+          || (
+            isContentEditor()
+            && resource.data.status == 'draft'
+            && request.resource.data.status == 'draft'
+          )
+          || (
+            isDepartmentEditor()
+            && resource.data.status == 'draft'
+            && request.resource.data.status == 'draft'
+            && isDepartmentMatchOnUpdate(request.resource.data)
+          )
+        );
+      allow delete: if isPublisherOrAdmin();
+    }
+
+    // 4. Announcements — Published public read; RBAC & department-scoped drafts
+    match /announcements/{docId} {
+      allow read: if resource.data.status == 'published' || isStaff();
+      allow create: if isValidAnnouncement(request.resource.data)
+        && isValidCreatorOnCreate(request.resource.data)
+        && (
+          isPublisherOrAdmin()
+          || (isContentEditor() && request.resource.data.status == 'draft')
+          || (
+            isDepartmentEditor()
+            && request.resource.data.status == 'draft'
+            && isDepartmentMatchOnCreate(request.resource.data)
+          )
+        );
+      allow update: if isValidAnnouncement(request.resource.data)
+        && isValidAuditOnUpdate(request.resource.data)
+        && (
+          isPublisherOrAdmin()
+          || (
+            isContentEditor()
+            && resource.data.status == 'draft'
+            && request.resource.data.status == 'draft'
+          )
+          || (
+            isDepartmentEditor()
+            && resource.data.status == 'draft'
+            && request.resource.data.status == 'draft'
+            && isDepartmentMatchOnUpdate(request.resource.data)
+          )
+        );
+      allow delete: if isPublisherOrAdmin();
+    }
+
+    // 5. Programmes — Published public read; publisher/admin + dept_editor drafts; super_admin delete
+    match /programmes/{docId} {
+      allow read: if resource.data.status == 'published' || isStaff();
+      allow create: if isValidProgramme(request.resource.data)
+        && isValidCreatorOnCreate(request.resource.data)
+        && (
+          isPublisherOrAdmin()
+          || (
+            isDepartmentEditor()
+            && request.resource.data.status == 'draft'
+            && isDepartmentMatchOnCreate(request.resource.data)
+          )
+        );
+      allow update: if isValidProgramme(request.resource.data)
+        && isValidAuditOnUpdate(request.resource.data)
+        && (
+          isPublisherOrAdmin()
+          || (
+            isDepartmentEditor()
+            && resource.data.status == 'draft'
+            && request.resource.data.status == 'draft'
+            && isDepartmentMatchOnUpdate(request.resource.data)
+          )
+        );
+      allow delete: if isSuperAdmin();
+    }
+
+    // 6. Faculties — Public institutional directory
+    match /faculties/{docId} {
+      allow read: if true;
+      allow create: if isPublisherOrAdmin()
+        && isValidFaculty(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isPublisherOrAdmin()
+        && isValidFaculty(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isPublisherOrAdmin();
+    }
+
+    // 7. Departments — Public institutional directory
+    match /departments/{docId} {
+      allow read: if true;
+      allow create: if isPublisherOrAdmin()
+        && isValidDepartment(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isPublisherOrAdmin()
+        && isValidDepartment(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isPublisherOrAdmin();
+    }
+
+    // 8. Events — Published public read; RBAC & department-scoped drafts
+    match /events/{docId} {
+      allow read: if resource.data.status == 'published' || isStaff();
+      allow create: if isValidEvent(request.resource.data)
+        && isValidCreatorOnCreate(request.resource.data)
+        && (
+          isPublisherOrAdmin()
+          || (isContentEditor() && request.resource.data.status == 'draft')
+          || (
+            isDepartmentEditor()
+            && request.resource.data.status == 'draft'
+            && isDepartmentMatchOnCreate(request.resource.data)
+          )
+        );
+      allow update: if isValidEvent(request.resource.data)
+        && isValidAuditOnUpdate(request.resource.data)
+        && (
+          isPublisherOrAdmin()
+          || (
+            isContentEditor()
+            && resource.data.status == 'draft'
+            && request.resource.data.status == 'draft'
+          )
+          || (
+            isDepartmentEditor()
+            && resource.data.status == 'draft'
+            && request.resource.data.status == 'draft'
+            && isDepartmentMatchOnUpdate(request.resource.data)
+          )
+        );
+      allow delete: if isPublisherOrAdmin();
+    }
+
+    // 9. Leadership — Active profiles public; publisher/admin write
+    match /leadership/{docId} {
+      allow read: if resource.data.isActive == true || isStaff();
+      allow create: if isPublisherOrAdmin()
+        && isValidLeadership(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isPublisherOrAdmin()
+        && isValidLeadership(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isPublisherOrAdmin();
+    }
+
+    // 10. Homepage Sections — Public read; publisher/admin write
+    match /homepage_sections/{sectionId} {
+      allow read: if true;
+      allow create: if isPublisherOrAdmin()
+        && isValidHomepageSection(request.resource.data)
+        && (!('createdAt' in request.resource.data) || request.resource.data.createdAt == request.time)
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isPublisherOrAdmin()
+        && isValidHomepageSection(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isPublisherOrAdmin();
+    }
+
+    // 11. Media — Public assets readable; staff upload; publisher/admin manage; uploader altText edit
+    match /media/{docId} {
+      allow read: if resource.data.isPublic == true || isStaff();
+      allow create: if isStaff()
+        && isValidMedia(request.resource.data)
+        && request.resource.data.uploadedBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isValidMedia(request.resource.data)
+        && request.resource.data.updatedAt == request.time
+        && (
+          (
+            isPublisherOrAdmin()
+            && areImmutableFieldsUnchanged(['uploadedBy', 'createdAt'])
+          )
+          || (
+            isStaff()
+            && 'uploadedBy' in resource.data
+            && resource.data.uploadedBy == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['altText', 'updatedAt'])
+          )
+        );
+      allow delete: if isPublisherOrAdmin();
+    }
+
+    // 12. Institutional Links — Active public read; super_admin write
+    match /institutional_links/{docId} {
+      allow read: if resource.data.isActive == true || isStaff();
+      allow create: if isSuperAdmin()
+        && isValidInstitutionalLink(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isSuperAdmin()
+        && isValidInstitutionalLink(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isSuperAdmin();
+    }
+
+    // 13. Contact Submissions — Private visitor PII; schema-locked public create; publisher/admin triage
+    match /contact_submissions/{docId} {
+      allow read: if isPublisherOrAdmin();
+      allow create: if isValidContactSubmissionCreate(request.resource.data);
+      allow update: if isPublisherOrAdmin()
+        && isValidContactSubmissionUpdate(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'reviewedBy'])
+        && areImmutableFieldsUnchanged([
+          'fullName', 'email', 'phone', 'department', 'subject', 'message', 'createdAt'
+        ]);
+      allow delete: if isSuperAdmin();
+    }
+
+    // 14. Newsletter Subscribers — Private PII; consent-enforced public create; super_admin manage
+    match /newsletter_subscribers/{docId} {
+      allow read: if isPublisherOrAdmin();
+      allow create: if isValidNewsletterSubscriberCreate(request.resource.data);
+      allow update: if isSuperAdmin()
+        && isValidNewsletterSubscriberUpdate(request.resource.data)
+        && areImmutableFieldsUnchanged(['email', 'subscribedAt']);
+      allow delete: if isSuperAdmin();
+    }
+
+    // 15. Research Publications — Published public read; RBAC & department-scoped drafts
+    match /research_publications/{docId} {
+      allow read: if resource.data.status == 'published' || isStaff();
+      allow create: if isValidResearchPublication(request.resource.data)
+        && isValidCreatorOnCreate(request.resource.data)
+        && (
+          isPublisherOrAdmin()
+          || (isContentEditor() && request.resource.data.status == 'draft')
+          || (
+            isDepartmentEditor()
+            && request.resource.data.status == 'draft'
+            && isDepartmentMatchOnCreate(request.resource.data)
+          )
+        );
+      allow update: if isValidResearchPublication(request.resource.data)
+        && isValidAuditOnUpdate(request.resource.data)
+        && (
+          isPublisherOrAdmin()
+          || (
+            isContentEditor()
+            && resource.data.status == 'draft'
+            && request.resource.data.status == 'draft'
+          )
+          || (
+            isDepartmentEditor()
+            && resource.data.status == 'draft'
+            && request.resource.data.status == 'draft'
+            && isDepartmentMatchOnUpdate(request.resource.data)
+          )
+        );
+      allow delete: if isPublisherOrAdmin();
+    }
+
+    // 16. Audit Logs — Tamper-proof; super_admin read-only; Admin SDK / Cloud Functions write-only
+    match /audit_logs/{docId} {
+      allow read: if isSuperAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // 17. Site Settings — Explicit public doc allowlist; super_admin manages all settings
+    match /site_settings/{docId} {
+      allow read: if docId in ['institution', 'seo', 'navigation'] || isSuperAdmin();
+      allow create: if isSuperAdmin()
+        && isValidSiteSetting(request.resource.data, docId)
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isSuperAdmin()
+        && isValidSiteSetting(request.resource.data, docId)
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isSuperAdmin();
+    }
+
+    // Default Deny — Block all undefined collections and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

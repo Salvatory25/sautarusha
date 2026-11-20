@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-saut-navy: #0B1F3A;
+  --color-saut-navy-dark: #071426;
+  --color-saut-crimson: #6B1118;
+  --color-saut-crimson-hover: #83161F;
+  --color-saut-gold: #C89B1E;
+  --color-saut-surface: #F6F7F9;
+  --color-saut-border: #E6E8EE;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #141A24;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #6B1118;
+    outline-offset: 2px;
+  }
+}
+
+.font-ui {
+  font-family: var(--font-display);
+}
+
+/* 1% border radius standard for institutional cards */
+.card-radius {
+  border-radius: 1%;
+}
+
+/*
+ * Authentic 4-sided Postage-Stamp / Scalloped Perforated Border
+ * (Inspired by the IAA ISMS card edge — punches crisp repeating half-circle
+ * perforations around top, bottom, left, and right edges of the card).
+ */
+.stamp-card {
+  position: relative;
+  background-color: #ffffff;
+  --stamp-r: 2.6px;
+  --stamp-step: 9px;
+  mask-image:
+    radial-gradient(circle var(--stamp-r) at 50% 0px, transparent 96%, #000 100%),
+    radial-gradient(circle var(--stamp-r) at 50% 100%, transparent 96%, #000 100%),
+    radial-gradient(circle var(--stamp-r) at 0px 50%, transparent 96%, #000 100%),
+    radial-gradient(circle var(--stamp-r) at 100% 50%, transparent 96%, #000 100%);
+  mask-size:
+    var(--stamp-step) 100%,
+    var(--stamp-step) 100%,
+    100% var(--stamp-step),
+    100% var(--stamp-step);
+  mask-position: 0 0, 0 0, 0 0, 0 0;
+  mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  mask-composite: intersect;
+
+  -webkit-mask-image:
+    radial-gradient(circle var(--stamp-r) at 50% 0px, transparent 96%, #000 100%),
+    radial-gradient(circle var(--stamp-r) at 50% 100%, transparent 96%, #000 100%),
+    radial-gradient(circle var(--stamp-r) at 0px 50%, transparent 96%, #000 100%),
+    radial-gradient(circle var(--stamp-r) at 100% 50%, transparent 96%, #000 100%);
+  -webkit-mask-size:
+    var(--stamp-step) 100%,
+    var(--stamp-step) 100%,
+    100% var(--stamp-step),
+    100% var(--stamp-step);
+  -webkit-mask-position: 0 0, 0 0, 0 0, 0 0;
+  -webkit-mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  -webkit-mask-composite: source-in;
+}
+
+/* Clean academic rich-text typography for CMS articles */
+.prose-academic p {
+  margin-bottom: 1.25rem;
+  line-height: 1.8;
+  color: #475569;
+  font-size: 1rem;
+}
+.prose-academic h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0B1F3A;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+}
+.prose-academic h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0B1F3A;
+  margin-top: 1.65rem;
+  margin-bottom: 0.6rem;
+}
+.prose-academic ul {
+  list-style-type: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 1.25rem;
+  color: #475569;
+}
+.prose-academic ol {
+  list-style-type: decimal;
+  padding-left: 1.4rem;
+  margin-bottom: 1.25rem;
+  color: #475569;
+}
+.prose-academic li {
+  margin-bottom: 0.45rem;
+  line-height: 1.75;
+}
+.prose-academic a {
+  color: #6B1118;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+.prose-academic a:hover {
+  color: #0B1F3A;
+}
+.prose-academic blockquote {
+  border-left: 3px solid #6B1118;
+  padding-left: 1.25rem;
+  font-style: italic;
+  color: #1E293B;
+  margin: 1.75rem 0;
+}
