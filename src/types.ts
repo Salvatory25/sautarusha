@@ -55,6 +55,7 @@ export interface Department {
 export interface Programme {
   id: number;
   code: string;
+  tcu_code?: string | null;
   title: string;
   slug: string;
   level: 'certificate' | 'diploma' | 'undergraduate' | 'postgraduate';
@@ -172,6 +173,25 @@ export interface CmsUser {
   totp_enabled: boolean;
   last_login_at?: string | null;
   created_at?: string;
+}
+
+export interface CrmSubmission {
+  id: number;
+  full_name: string;
+  email: string;
+  phone: string | null;
+  subject: string;
+  department: string;
+  programme_interest?: string | null;
+  source: 'admissions_guidance' | 'contact_page' | 'programme_inquiry' | 'eligibility_checker' | string;
+  message: string;
+  status: 'new' | 'in_progress' | 'read' | 'responded' | 'enrolled' | 'archived';
+  priority: 'normal' | 'high' | 'urgent';
+  assigned_to?: string | null;
+  admin_notes?: string;
+  responded_at?: string | null;
+  created_at: string;
+  updated_at?: string;
 }
 
 export interface SiteData {

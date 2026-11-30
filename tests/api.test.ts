@@ -41,8 +41,14 @@ describe('SAUT Arusha Platform — Public API, SEO & Security Headers', () => {
     const progRes = await request(app).get('/api/v1/programmes');
     expect(progRes.status).toBe(200);
     expect(progRes.body.programmes.length).toBe(11);
-    const llb = progRes.body.programmes.find((p: { code: string }) => p.code === 'LLB');
+    const llb = progRes.body.programmes.find((p: { code: string; tcu_code?: string }) => p.code === 'LLB');
     expect(llb.total_fee_tsh).toBe(1550600);
+    expect(llb.tcu_code).toBe('SAA03');
+
+    const tcuSearch = await request(app).get('/api/v1/programmes?q=SAAM01');
+    expect(tcuSearch.status).toBe(200);
+    expect(tcuSearch.body.programmes.length).toBe(1);
+    expect(tcuSearch.body.programmes[0].code).toBe('MEM');
   });
 
   it('serves clean robots.txt blocking /admin and dynamic sitemap.xml without spam or demo URLs', async () => {
@@ -73,10 +79,13 @@ describe('SAUT Arusha Platform — Public API, SEO & Security Headers', () => {
       email: 'amina@example.tz',
       phone: '+255712000111',
       department: 'Admissions Office',
+      programme_interest: 'Bachelor of Laws (SAA03)',
+      source: 'admissions_guidance',
       subject: 'LLB Entry Inquiry',
       message: 'Hello, I would like to confirm LLB application dates for 2026/2027.',
     });
     expect(okContact.status).toBe(201);
+    expect(okContact.body.submissionId).toBeGreaterThan(0);
   });
 
   it('blocks unauthenticated access to all administrative endpoints', async () => {

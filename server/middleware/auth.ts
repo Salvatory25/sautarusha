@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express';
 import { config } from '../config.js';
 import { getDb } from '../db/connection.js';
-import { hashToken } from '../security/crypto.js';
+import { hashToken, verifyServerlessSession } from '../security/crypto.js';
 
 export type UserRole = 'super_admin' | 'publisher' | 'content_editor' | 'department_editor';
 
@@ -57,6 +57,29 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
     | undefined;
 
   if (!row || !row.is_active || new Date(row.expires_at).getTime() <= Date.now()) {
+    if (!row && config.isServerless) {
+      const stateless = verifyServerlessSession(rawToken);
+      if (stateless) {
+        if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
+          const providedCsrf = req.headers['x-csrf-token'];
+          if (!providedCsrf || providedCsrf !== stateless.csrf) {
+            res.status(403).json({ error: 'Invalid or missing CSRF token.' });
+            return;
+          }
+        }
+        req.user = {
+          id: stateless.uid,
+          email: stateless.email,
+          full_name: stateless.full_name,
+          role: stateless.role,
+          department_id: stateless.department_id,
+          totp_enabled: stateless.totp_enabled,
+        };
+        req.csrfToken = stateless.csrf;
+        next();
+        return;
+      }
+    }
     if (row) {
       db.prepare('DELETE FROM sessions WHERE id = ?').run(row.session_id);
     }

@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -67,10 +67,10 @@ export function AdmissionsPage() {
       />
 
       {/* Step-by-Step How to Apply */}
-      <section className="py-16 bg-white border-b border-slate-200">
+      <section className="py-10 sm:py-16 bg-white border-b border-slate-200">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] mb-8">How to Apply</h2>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <h2 className="text-xl sm:text-3xl font-extrabold text-[#0B1F3A] mb-5 sm:mb-8">How to Apply</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6">
             {[
               {
                 step: '01',
@@ -147,14 +147,14 @@ export function AdmissionsPage() {
                 <strong>Two principal passes in ACSEE with a minimum of four (4) points</strong>, OR a relevant <strong>Diploma with a minimum 3.0 GPA</strong>, OR an <strong>Open Foundation Programme</strong> from the Open University of Tanzania (OUT).
               </p>
               <p className="mt-3 text-xs text-slate-500">
-                Applies to: Bachelor of Laws (LLB — 4 yrs), Accounting &amp; Finance (BAF), Arts with Education (BAED), Tourism &amp; Hospitality Management (BScT).
+                Applies to: Bachelor of Arts with Education (SAA01 — 3 yrs), Tourism &amp; Hospitality Management (SAA02 — 3 yrs), Bachelor of Laws (SAA03 — 4 yrs), Accounting &amp; Finance (SAA04 — 3 yrs).
               </p>
             </div>
 
             <div className="card-radius bg-white border border-slate-200 p-7">
               <h3 className="text-lg font-bold text-[#0B1F3A] flex items-center gap-2">
                 <GraduationCap className="h-5 w-5 text-[#C89B1E]" />
-                Master of Arts in Education Management (MEM — 2 Years)
+                Master of Arts in Education Management (SAAM01 — 2 Years)
               </h3>
               <p className="mt-3 text-sm text-slate-600 leading-relaxed">
                 <strong>Second Class First Degree in Education with a minimum 2.7 GPA</strong>, OR a <strong>Postgraduate Diploma in Education with a minimum 4.0 GPA</strong>.

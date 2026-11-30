@@ -68,9 +68,9 @@ publicRouter.get('/programmes', (req, res) => {
     conditions.push('p.is_featured = 1');
   }
   if (q) {
-    conditions.push('(p.title LIKE ? OR p.code LIKE ? OR p.summary LIKE ? OR p.overview LIKE ?)');
+    conditions.push('(p.title LIKE ? OR p.code LIKE ? OR COALESCE(p.tcu_code, \'\') LIKE ? OR p.summary LIKE ? OR p.overview LIKE ?)');
     const like = `%${q}%`;
-    params.push(like, like, like, like);
+    params.push(like, like, like, like, like);
   }
 
   const sql = `
@@ -252,12 +252,12 @@ publicRouter.get('/search', (req, res) => {
 
   const programmes = db
     .prepare(
-      `SELECT id, code, title, slug, level, duration, summary
+      `SELECT id, code, tcu_code, title, slug, level, duration, summary
        FROM programmes
-       WHERE status = 'published' AND (title LIKE ? OR code LIKE ? OR summary LIKE ? OR overview LIKE ?)
+       WHERE status = 'published' AND (title LIKE ? OR code LIKE ? OR COALESCE(tcu_code, '') LIKE ? OR summary LIKE ? OR overview LIKE ?)
        ORDER BY display_order ASC LIMIT 12`
     )
-    .all(like, like, like, like);
+    .all(like, like, like, like, like);
 
   const news = db
     .prepare(
@@ -304,6 +304,11 @@ const contactSchema = z.object({
   phone: z.string().trim().max(40).optional().or(z.literal('')),
   subject: z.string().trim().min(3, 'Please provide a clear subject.').max(180),
   department: z.string().trim().min(2).max(100).default('General Enquiries'),
+  programme_interest: z.string().trim().max(160).optional().or(z.literal('')),
+  source: z
+    .enum(['admissions_guidance', 'contact_page', 'programme_inquiry', 'eligibility_checker'])
+    .optional()
+    .default('contact_page'),
   message: z.string().trim().min(10, 'Message must be at least 10 characters.').max(4000),
   website: z.string().max(200).optional(), // Honeypot anti-spam field
 });
@@ -322,21 +327,26 @@ publicRouter.post('/contact', publicFormRateLimiter, (req, res) => {
   }
 
   const db = getDb();
-  db.prepare(
-    `INSERT INTO contact_submissions (full_name, email, phone, subject, department, message, ip_hash)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`
-  ).run(
-    parsed.data.full_name,
-    parsed.data.email.toLowerCase(),
-    parsed.data.phone || null,
-    parsed.data.subject,
-    parsed.data.department,
-    parsed.data.message,
-    hashIp(req.ip || '')
-  );
+  const result = db
+    .prepare(
+      `INSERT INTO contact_submissions (full_name, email, phone, subject, department, programme_interest, source, message, ip_hash)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+    .run(
+      parsed.data.full_name,
+      parsed.data.email.toLowerCase(),
+      parsed.data.phone || null,
+      parsed.data.subject,
+      parsed.data.department,
+      parsed.data.programme_interest || null,
+      parsed.data.source || 'contact_page',
+      parsed.data.message,
+      hashIp(req.ip || '')
+    );
 
   res.status(201).json({
-    message: 'Thank you for contacting SAUT Arusha Centre. Our team will review your inquiry and respond promptly.',
+    submissionId: Number(result.lastInsertRowid),
+    message: 'Thank you for contacting SAUT Arusha Centre. Our Admissions & CRM team has received your inquiry and will respond promptly.',
   });
 });
 

@@ -50,6 +50,41 @@ export function hashIp(ip: string): string {
   return crypto.createHmac('sha256', config.sessionSecret).update(ip || 'unknown').digest('hex').slice(0, 24);
 }
 
+export interface SignedSessionPayload {
+  uid: number;
+  email: string;
+  full_name: string;
+  role: 'super_admin' | 'publisher' | 'content_editor' | 'department_editor';
+  department_id: number | null;
+  totp_enabled: number;
+  csrf: string;
+  exp: number;
+}
+
+export function signServerlessSession(payload: SignedSessionPayload): string {
+  const nonce = generateOpaqueToken(16);
+  const body = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', config.sessionSecret).update(`${nonce}.${body}`).digest('base64url');
+  return `${nonce}.${body}.${sig}`;
+}
+
+export function verifyServerlessSession(token: string): SignedSessionPayload | null {
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [nonce, body, sig] = parts;
+  const expectedSig = crypto.createHmac('sha256', config.sessionSecret).update(`${nonce}.${body}`).digest('base64url');
+  const bufA = Buffer.from(sig);
+  const bufB = Buffer.from(expectedSig);
+  if (bufA.length !== bufB.length || !crypto.timingSafeEqual(bufA, bufB)) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')) as SignedSessionPayload;
+    if (!parsed.exp || parsed.exp <= Date.now()) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 // RFC 6238 TOTP Multi-Factor Authentication (pure Node crypto, zero extra deps)
 const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 

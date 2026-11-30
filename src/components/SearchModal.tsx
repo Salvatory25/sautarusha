@@ -2,10 +2,19 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, X, GraduationCap, Newspaper, Calendar, FileText, ArrowRight, BookOpen } from 'lucide-react';
 import { apiRequest, formatDate, levelLabel } from '../lib/api';
+import { FALLBACK_DOCUMENTS, filterFallbackProgrammes } from '../lib/fallbackData';
 
 interface SearchResponse {
   query: string;
-  programmes: Array<{ id: number; code: string; title: string; slug: string; level: string; duration: string }>;
+  programmes: Array<{
+    id: number;
+    code: string;
+    tcu_code?: string | null;
+    title: string;
+    slug: string;
+    level: string;
+    duration: string;
+  }>;
   news: Array<{ id: number; title: string; slug: string; category: string; published_at: string }>;
   events: Array<{ id: number; title: string; slug: string; start_date: string; location: string }>;
   documents: Array<{ id: number; title: string; category: string; file_url: string; is_external: number }>;
@@ -47,7 +56,17 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
         const data = await apiRequest<SearchResponse>(`/api/v1/search?q=${encodeURIComponent(trimmed)}`);
         setResults(data);
       } catch {
-        setResults(null);
+        const lower = trimmed.toLowerCase();
+        setResults({
+          query: trimmed,
+          programmes: filterFallbackProgrammes({ q: trimmed }),
+          news: [],
+          events: [],
+          documents: FALLBACK_DOCUMENTS.filter(
+            (d) => d.title.toLowerCase().includes(lower) || (d.description || '').toLowerCase().includes(lower)
+          ),
+          publications: [],
+        });
       } finally {
         setLoading(false);
       }
@@ -145,6 +164,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                             <p className="font-semibold text-slate-900 group-hover:text-[#0B1F3A]">{p.title}</p>
                             <p className="text-xs text-slate-500">
                               {levelLabel(p.level)} · {p.duration}
+                              {p.tcu_code ? ` · ${p.tcu_code}` : ` · ${p.code}`}
                             </p>
                           </div>
                           <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#C89B1E]" />

@@ -1,35 +1,53 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
-import { apiRequest } from '../lib/api';
+import { submitPublicInquiry } from '../lib/crmClient';
+import { FALLBACK_PROGRAMMES } from '../lib/fallbackData';
 import { SeoHead } from '../components/SeoHead';
 import { PageHero } from '../components/PageHero';
 
 export function ContactPage() {
   const { site } = useSite();
+  const [searchParams] = useSearchParams();
   const inst = site?.settings?.institution;
   const departments = site?.departments || [];
+
+  const prefilledProg = searchParams.get('programme') || '';
+  const prefilledSource =
+    searchParams.get('source') === 'programme_inquiry' ? ('programme_inquiry' as const) : ('contact_page' as const);
 
   const [form, setForm] = useState({
     full_name: '',
     email: '',
     phone: '',
     department: 'Admissions Office',
-    subject: '',
+    programme_interest: prefilledProg,
+    subject: prefilledProg ? `Inquiry: ${prefilledProg}` : '',
     message: '',
     website: '', // Honeypot anti-spam trap
   });
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
+  useEffect(() => {
+    if (prefilledProg) {
+      setForm((prev) => ({
+        ...prev,
+        programme_interest: prefilledProg,
+        subject: prev.subject || `Inquiry: ${prefilledProg}`,
+      }));
+    }
+  }, [prefilledProg]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
     setFeedback(null);
     try {
-      const res = await apiRequest<{ message: string }>('/api/v1/contact', {
-        method: 'POST',
-        body: JSON.stringify(form),
+      const res = await submitPublicInquiry({
+        ...form,
+        source: form.programme_interest ? prefilledSource : 'contact_page',
       });
       setFeedback({ type: 'ok', text: res.message });
       setForm({
@@ -37,6 +55,7 @@ export function ContactPage() {
         email: '',
         phone: '',
         department: 'Admissions Office',
+        programme_interest: '',
         subject: '',
         message: '',
         website: '',
@@ -231,19 +250,39 @@ export function ContactPage() {
                   </div>
                 </div>
 
-                <div>
-                  <label htmlFor="contact-subject" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Subject *
-                  </label>
-                  <input
-                    id="contact-subject"
-                    type="text"
-                    required
-                    minLength={3}
-                    value={form.subject}
-                    onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                    className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0B1F3A] focus:outline-none"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="contact-programme" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Programme of Interest (Optional)
+                    </label>
+                    <select
+                      id="contact-programme"
+                      value={form.programme_interest}
+                      onChange={(e) => setForm({ ...form, programme_interest: e.target.value })}
+                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0B1F3A] focus:outline-none"
+                    >
+                      <option value="">General / Not Programme-Specific</option>
+                      {FALLBACK_PROGRAMMES.map((p) => (
+                        <option key={p.slug} value={p.tcu_code ? `${p.title} (${p.tcu_code})` : p.title}>
+                          {p.tcu_code ? `${p.title} (${p.tcu_code})` : p.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="contact-subject" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Subject *
+                    </label>
+                    <input
+                      id="contact-subject"
+                      type="text"
+                      required
+                      minLength={3}
+                      value={form.subject}
+                      onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0B1F3A] focus:outline-none"
+                    />
+                  </div>
                 </div>
 
                 <div>

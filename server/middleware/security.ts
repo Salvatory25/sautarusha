@@ -36,7 +36,8 @@ export function securityHeaders(_req: Request, res: Response, next: NextFunction
 
 export function corsMiddleware(req: Request, res: Response, next: NextFunction) {
   const origin = req.headers.origin;
-  if (origin && config.allowedOrigins.includes(origin)) {
+  const reqHost = req.headers.host ? `https://${req.headers.host}` : '';
+  if (origin && (config.allowedOrigins.includes(origin) || (reqHost && origin === reqHost))) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Access-Control-Allow-Credentials', 'true');
     res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');

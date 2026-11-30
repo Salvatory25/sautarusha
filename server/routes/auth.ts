@@ -7,6 +7,7 @@ import {
   generateTotpSecret,
   hashPassword,
   hashToken,
+  signServerlessSession,
   validatePasswordStrength,
   verifyPassword,
   verifyTotp,
@@ -128,9 +129,21 @@ authRouter.post('/login', loginRateLimiter, (req, res) => {
   // Purge expired sessions
   db.prepare(`DELETE FROM sessions WHERE datetime(expires_at) <= datetime('now')`).run();
 
-  const rawToken = generateOpaqueToken(32);
   const csrfToken = generateOpaqueToken(24);
-  const expiresAt = new Date(Date.now() + config.sessionTtlHours * 3600 * 1000).toISOString();
+  const expiresMs = Date.now() + config.sessionTtlHours * 3600 * 1000;
+  const expiresAt = new Date(expiresMs).toISOString();
+  const rawToken = config.isServerless
+    ? signServerlessSession({
+        uid: user.id,
+        email: user.email,
+        full_name: user.full_name,
+        role: user.role as 'super_admin' | 'publisher' | 'content_editor' | 'department_editor',
+        department_id: user.department_id,
+        totp_enabled: user.totp_enabled,
+        csrf: csrfToken,
+        exp: expiresMs,
+      })
+    : generateOpaqueToken(32);
 
   db.prepare(
     `INSERT INTO sessions (user_id, token_hash, csrf_token, ip_address, user_agent, expires_at)

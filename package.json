@@ -4,6 +4,9 @@
   "private": true,
   "description": "St. Augustine University of Tanzania (SAUT) — Arusha Centre Official Digital Platform & CMS",
   "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
     "dev": "tsx watch server/index.ts",
     "dev:client": "vite",

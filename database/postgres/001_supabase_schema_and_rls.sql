@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS cms_profiles (
 CREATE TABLE IF NOT EXISTS programmes (
   id BIGSERIAL PRIMARY KEY,
   code TEXT NOT NULL,
+  tcu_code TEXT,
   title TEXT NOT NULL,
   slug TEXT NOT NULL UNIQUE,
   level TEXT NOT NULL CHECK (level IN ('certificate', 'diploma', 'undergraduate', 'postgraduate')),

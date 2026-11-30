@@ -390,30 +390,30 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* ====================================================================
-          INSPIRATION-ALIGNED DEEP BURGUNDY / NAVY CTA + MINIMALIST FOOTER
+          INSPIRATION-ALIGNED DEEP BURGUNDY / NAVY CTA + COMPACT 2x2 MOBILE FOOTER
       ==================================================================== */}
       <footer className="bg-gradient-to-br from-[#0B1F3A] via-[#0B1F3A] to-[#4A0C12] text-slate-300">
-        {/* Top Integrated CTA Row (100% Full Width) */}
+        {/* Top Integrated CTA Row (Compact on Mobile, Full Width) */}
         <div className="border-b border-white/10 w-full">
-          <div className="w-full px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-11 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
+              <h2 className="text-lg sm:text-3xl font-bold text-white leading-snug sm:leading-tight">
                 Ready to begin your academic journey
                 <br className="hidden sm:block" /> at SAUT Arusha? Let’s connect.
               </h2>
             </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
               <a
                 href="https://oas.sautarusha.ac.tz/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded bg-white px-5 py-2.5 text-xs font-bold text-[#0B1F3A] hover:bg-[#F6F7F9] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded bg-white px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-[#0B1F3A] hover:bg-[#F6F7F9] transition-colors"
               >
                 Apply Now (OAS) <ArrowUpRight className="h-3.5 w-3.5 text-[#6B1118]" />
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-1.5 rounded border border-white/30 px-5 py-2.5 text-xs font-bold text-white hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded border border-white/30 px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-white/10 transition-colors"
               >
                 Contact Admissions
               </Link>
@@ -421,27 +421,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {/* 4-Column Clean Footer Directory (100% Full Width) */}
-        <div className="w-full px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-9 text-xs">
-            <div className="lg:col-span-4 space-y-4">
-              <div className="inline-flex items-center gap-2.5 rounded bg-white px-3 py-1.5">
+        {/* 2x2 Grid on Mobile, 4-Column Directory on Desktop */}
+        <div className="w-full px-4 sm:px-6 lg:px-8 py-7 sm:py-12">
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-5 gap-y-6 sm:gap-9 text-[11px] sm:text-xs">
+            <div className="col-span-1 lg:col-span-4 space-y-3 sm:space-y-4">
+              <div className="inline-flex items-center gap-2 rounded bg-white px-2.5 py-1 sm:px-3 sm:py-1.5">
                 <img
                   src={inst?.logoUrl || '/images/saut/logo.png'}
                   alt="SAUT Arusha Official Crest"
-                  className="h-8 w-auto object-contain"
+                  className="h-6 sm:h-8 w-auto object-contain"
                 />
               </div>
-              <p className="text-slate-300 leading-relaxed max-w-xs">
-                St. Augustine University of Tanzania — Arusha Centre. Building the City of God through value-based, accredited higher learning in Arusha City.
+              <p className="text-slate-300 leading-relaxed max-w-xs line-clamp-4 sm:line-clamp-none">
+                St. Augustine University of Tanzania — Arusha Centre. Building the City of God through value-based higher learning.
               </p>
-              <div className="flex items-center gap-2 pt-1">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5">
                 {inst?.facebookUrl && (
                   <a
                     href={inst.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded bg-white/10 px-3 py-1.5 font-semibold text-white hover:bg-[#6B1118] transition-colors"
+                    className="rounded bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 font-semibold text-white hover:bg-[#6B1118] transition-colors"
                   >
                     Facebook
                   </a>
@@ -451,7 +451,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     href={inst.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded bg-white/10 px-3 py-1.5 font-semibold text-white hover:bg-[#6B1118] transition-colors"
+                    className="rounded bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 font-semibold text-white hover:bg-[#6B1118] transition-colors"
                   >
                     Instagram
                   </a>
@@ -459,60 +459,64 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            <div className="lg:col-span-2">
-              <h3 className="text-white font-bold uppercase tracking-wider text-[11px] mb-4">University</h3>
-              <ul className="space-y-2.5">
+            <div className="col-span-1 lg:col-span-2">
+              <h3 className="text-white font-bold uppercase tracking-wider text-[10px] sm:text-[11px] mb-2.5 sm:mb-4">
+                University
+              </h3>
+              <ul className="space-y-1.5 sm:space-y-2.5">
                 <li><Link to="/about" className="hover:text-white transition-colors">About SAUT Arusha</Link></li>
                 <li><Link to="/academics" className="hover:text-white transition-colors">Academic Programmes</Link></li>
                 <li><Link to="/admissions" className="hover:text-white transition-colors">Admissions &amp; Fees</Link></li>
-                <li><Link to="/research" className="hover:text-white transition-colors">Research &amp; Publications</Link></li>
+                <li><Link to="/research" className="hover:text-white transition-colors">Research</Link></li>
                 <li><Link to="/student-life" className="hover:text-white transition-colors">Student Life</Link></li>
                 <li><Link to="/international" className="hover:text-white transition-colors">International</Link></li>
               </ul>
             </div>
 
-            <div className="lg:col-span-3">
-              <h3 className="text-white font-bold uppercase tracking-wider text-[11px] mb-4">Institutional Services</h3>
-              <ul className="space-y-2.5">
+            <div className="col-span-1 lg:col-span-3">
+              <h3 className="text-white font-bold uppercase tracking-wider text-[10px] sm:text-[11px] mb-2.5 sm:mb-4">
+                Portals &amp; Services
+              </h3>
+              <ul className="space-y-1.5 sm:space-y-2.5">
                 {services.map((svc) => (
                   <li key={svc.id}>
                     <a
                       href={svc.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1 hover:text-white transition-colors"
                     >
-                      {svc.title}
-                      <ExternalLink className="h-3 w-3 opacity-50" />
+                      <span className="sm:hidden">{svc.shortLabel}</span>
+                      <span className="hidden sm:inline">{svc.title}</span>
+                      <ExternalLink className="h-3 w-3 opacity-50 shrink-0" />
                     </a>
                   </li>
                 ))}
-                <li className="pt-2 border-t border-white/10">
-                  <Link to="/admin" className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#E8C55A]" /> Staff CMS Portal
+                <li className="pt-1.5 sm:pt-2 border-t border-white/10">
+                  <Link to="/admin" className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#E8C55A] shrink-0" /> Staff CMS &amp; CRM
                   </Link>
                 </li>
               </ul>
             </div>
 
-            <div className="lg:col-span-3">
-              <h3 className="text-white font-bold uppercase tracking-wider text-[11px] mb-4">Office Hours &amp; Contact</h3>
-              <ul className="space-y-2 text-slate-300">
-                <li className="flex justify-between gap-2">
-                  <span className="text-slate-400">Mon – Fri</span>
-                  <span>08:00 AM – 04:00 PM</span>
+            <div className="col-span-1 lg:col-span-3">
+              <h3 className="text-white font-bold uppercase tracking-wider text-[10px] sm:text-[11px] mb-2.5 sm:mb-4">
+                Hours &amp; Contact
+              </h3>
+              <ul className="space-y-1.5 sm:space-y-2 text-slate-300">
+                <li className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
+                  <span className="text-slate-400">Mon – Fri:</span>
+                  <span>08:00 – 16:00</span>
                 </li>
-                <li className="flex justify-between gap-2">
-                  <span className="text-slate-400">Admissions Desk</span>
-                  <span>11:00 AM – 03:00 PM</span>
+                <li className="pt-1.5 border-t border-white/10 text-slate-300 leading-snug">
+                  Ngarenaro, Father Babu 1 St, P.O. Box 12385, Arusha
                 </li>
-                <li className="pt-2 border-t border-white/10 text-slate-300">
-                  Ngarenaro Area, Father Babu 1 Street, P.O. Box 12385, Arusha
+                <li className="font-semibold text-white leading-snug">
+                  {inst?.phones?.[0] || '+255 768 669 696'}
+                  <span className="hidden sm:inline"> · {inst?.phones?.[1] || '+255 763 710 924'}</span>
                 </li>
-                <li className="font-semibold text-white">
-                  +255 768 669 696 · +255 763 710 924
-                </li>
-                <li>
+                <li className="truncate">
                   <a href={`mailto:${inst?.emailGeneral || 'sautarusha@saut.ac.tz'}`} className="underline hover:text-white">
                     {inst?.emailGeneral || 'sautarusha@saut.ac.tz'}
                   </a>
@@ -521,9 +525,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
-            <p>© {new Date().getFullYear()} St. Augustine University of Tanzania — Arusha Centre. All rights reserved.</p>
-            <div className="flex items-center gap-5">
+          <div className="mt-6 sm:mt-10 pt-4 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-[10px] sm:text-[11px] text-slate-400 text-center sm:text-left">
+            <p>© {new Date().getFullYear()} St. Augustine University of Tanzania — Arusha Centre.</p>
+            <div className="flex items-center gap-4 sm:gap-5">
               <Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
               <Link to="/accessibility" className="hover:text-white">Accessibility</Link>
               <Link to="/contact" className="hover:text-white">Contact Us</Link>

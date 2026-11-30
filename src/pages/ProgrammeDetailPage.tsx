@@ -1,14 +1,17 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Clock, GraduationCap, Mail, Phone, Building2 } from 'lucide-react';
 import { apiRequest, formatTsh, formatUsd, levelLabel } from '../lib/api';
+import { FALLBACK_PROGRAMMES } from '../lib/fallbackData';
 import { SeoHead } from '../components/SeoHead';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import type { Programme } from '../types';
 
 export function ProgrammeDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const [programme, setProgramme] = useState<Programme | null>(null);
+  const [programme, setProgramme] = useState<Programme | null>(
+    () => FALLBACK_PROGRAMMES.find((p) => p.slug === slug) || null
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -20,11 +23,19 @@ export function ProgrammeDetailPage() {
         setProgramme(res.programme);
         setError(null);
       })
-      .catch((err) => setError(err instanceof Error ? err.message : 'Programme not found.'))
+      .catch((err) => {
+        const fallback = FALLBACK_PROGRAMMES.find((p) => p.slug === slug);
+        if (fallback) {
+          setProgramme(fallback);
+          setError(null);
+        } else {
+          setError(err instanceof Error ? err.message : 'Programme not found.');
+        }
+      })
       .finally(() => setLoading(false));
   }, [slug]);
 
-  if (loading) {
+  if (loading && !programme) {
     return <div className="mx-auto max-w-5xl px-4 py-24 text-center text-sm text-slate-500">Loading programme details...</div>;
   }
 
@@ -76,7 +87,10 @@ export function ProgrammeDetailPage() {
             <span className="rounded bg-[#C89B1E] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#071426]">
               {levelLabel(programme.level)}
             </span>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Code: {programme.code}</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
+              Code: {programme.code}
+              {programme.tcu_code ? ` · TCU/OAS Code: ${programme.tcu_code}` : ''}
+            </span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold max-w-4xl leading-tight">{programme.title}</h1>
           <p className="mt-4 max-w-2xl text-base text-slate-200 leading-relaxed">{programme.summary}</p>
@@ -213,8 +227,13 @@ export function ProgrammeDetailPage() {
               <p className="flex items-center gap-2 text-xs font-medium text-slate-800">
                 <Mail className="h-3.5 w-3.5 text-[#C89B1E]" /> {programme.department_email || 'sautarusha@saut.ac.tz'}
               </p>
-              <Link to="/contact" className="inline-block pt-1 text-xs font-bold text-[#0B1F3A] underline">
-                Send an Inquiry →
+              <Link
+                to={`/contact?programme=${encodeURIComponent(
+                  programme.tcu_code ? `${programme.title} (${programme.tcu_code})` : programme.title
+                )}&source=programme_inquiry`}
+                className="inline-block pt-1 text-xs font-bold text-[#0B1F3A] underline"
+              >
+                Request Programme Guidance →
               </Link>
             </div>
           </aside>

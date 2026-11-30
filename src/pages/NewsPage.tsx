@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, MapPin, Search, ExternalLink } from 'lucide-react';
 import { apiRequest, formatDate } from '../lib/api';
+import { FALLBACK_EVENTS, FALLBACK_NEWS } from '../lib/fallbackData';
 import { SeoHead } from '../components/SeoHead';
 import { PageHero } from '../components/PageHero';
 import type { NewsArticle, UniversityEvent } from '../types';
@@ -19,8 +20,8 @@ const CATEGORIES = [
 export function NewsPage() {
   const [category, setCategory] = useState('All');
   const [query, setQuery] = useState('');
-  const [articles, setArticles] = useState<NewsArticle[]>([]);
-  const [events, setEvents] = useState<UniversityEvent[]>([]);
+  const [articles, setArticles] = useState<NewsArticle[]>(FALLBACK_NEWS);
+  const [events, setEvents] = useState<UniversityEvent[]>(FALLBACK_EVENTS);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -37,7 +38,17 @@ export function NewsPage() {
         setArticles(nRes.articles);
         setEvents(eRes.events);
       })
-      .catch(() => {})
+      .catch(() => {
+        const qLower = query.trim().toLowerCase();
+        setArticles(
+          FALLBACK_NEWS.filter((a) => {
+            if (category !== 'All' && a.category !== category) return false;
+            if (qLower && !`${a.title} ${a.excerpt} ${a.content || ''}`.toLowerCase().includes(qLower)) return false;
+            return true;
+          })
+        );
+        setEvents(FALLBACK_EVENTS);
+      })
       .finally(() => setLoading(false));
   }, [category, query]);
 

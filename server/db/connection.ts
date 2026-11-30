@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { config } from '../config.js';
 
@@ -46,7 +47,9 @@ export function runMigrations(db: DatabaseSync): string[] {
     );
   `);
 
-  const migrationsDir = path.resolve(process.cwd(), 'database', 'migrations');
+  const cwdMigrations = path.resolve(process.cwd(), 'database', 'migrations');
+  const relMigrations = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'database', 'migrations');
+  const migrationsDir = fs.existsSync(cwdMigrations) ? cwdMigrations : relMigrations;
   if (!fs.existsSync(migrationsDir)) return [];
 
   const files = fs

@@ -13,17 +13,17 @@ export function PageHero({ eyebrow, title, subtitle, breadcrumbs, actions }: Pag
   return (
     <section className="relative bg-[#0B1F3A] text-white overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-[#071426] via-[#0B1F3A] to-[#6B1118]/35 pointer-events-none" />
-      <div className="relative w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-14 sm:py-18 lg:py-20">
+      <div className="relative w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-8 sm:py-16 lg:py-20">
         <Breadcrumbs items={breadcrumbs} light />
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-2">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-8 pt-1 sm:pt-2">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E8C55A]">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#E8C55A]">
               {eyebrow}
             </p>
-            <h1 className="mt-3 text-3xl sm:text-4xl lg:text-[2.85rem] font-bold leading-[1.12] tracking-tight text-white">
+            <h1 className="mt-2 sm:mt-3 text-2xl sm:text-4xl lg:text-[2.85rem] font-bold leading-[1.14] tracking-tight text-white">
               {title}
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+            <p className="mt-2.5 sm:mt-4 text-xs sm:text-base text-slate-300 leading-relaxed max-w-xl">
               {subtitle}
             </p>
           </div>

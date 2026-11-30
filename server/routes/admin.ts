@@ -48,6 +48,12 @@ adminRouter.get('/dashboard', (req, res) => {
   const unreadSubmissions = (
     db.prepare(`SELECT COUNT(*) AS cnt FROM contact_submissions WHERE status = 'new'`).get() as { cnt: number }
   ).cnt;
+  const totalSubmissions = (
+    db.prepare(`SELECT COUNT(*) AS cnt FROM contact_submissions`).get() as { cnt: number }
+  ).cnt;
+  const admissionsLeads = (
+    db.prepare(`SELECT COUNT(*) AS cnt FROM contact_submissions WHERE source = 'admissions_guidance'`).get() as { cnt: number }
+  ).cnt;
   const subscribersCount = (
     db.prepare(`SELECT COUNT(*) AS cnt FROM newsletter_subscribers WHERE status = 'active'`).get() as { cnt: number }
   ).cnt;
@@ -63,7 +69,8 @@ adminRouter.get('/dashboard', (req, res) => {
     req.user!.role === 'super_admin' || req.user!.role === 'publisher'
       ? db
           .prepare(
-            'SELECT id, full_name, email, subject, department, status, created_at FROM contact_submissions ORDER BY id DESC LIMIT 8'
+            `SELECT id, full_name, email, phone, subject, department, programme_interest, source, status, priority, created_at
+             FROM contact_submissions ORDER BY id DESC LIMIT 10`
           )
           .all()
       : [];
@@ -75,6 +82,8 @@ adminRouter.get('/dashboard', (req, res) => {
       programmesCount,
       upcomingEvents,
       unreadSubmissions,
+      totalSubmissions,
+      admissionsLeads,
       subscribersCount,
       publicationsCount,
     },
@@ -281,6 +290,7 @@ adminRouter.delete('/news/:id', requireRoles('super_admin', 'publisher'), (req, 
 // ======================== PROGRAMMES CRUD ========================
 const programmeSchema = z.object({
   code: z.string().trim().min(2).max(20),
+  tcu_code: z.string().trim().max(20).nullable().optional(),
   title: z.string().trim().min(4).max(200),
   slug: z.string().trim().max(150).optional(),
   level: z.enum(['certificate', 'diploma', 'undergraduate', 'postgraduate']),
@@ -347,14 +357,15 @@ adminRouter.post('/programmes', (req, res) => {
   const result = db
     .prepare(
       `INSERT INTO programmes (
-        code, title, slug, level, department_id, duration, study_mode, summary, overview,
+        code, tcu_code, title, slug, level, department_id, duration, study_mode, summary, overview,
         entry_requirements, career_prospects, tuition_tsh, total_fee_tsh, continuing_fee_tsh,
         tuition_usd, total_fee_usd, continuing_fee_usd, nhif_fee_tsh, apply_url, featured_image,
         status, is_featured, seo_title, seo_description
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       data.code,
+      data.tcu_code || null,
       data.title,
       slug,
       data.level,
@@ -420,7 +431,7 @@ adminRouter.put('/programmes/:id', (req, res) => {
 
   db.prepare(
     `UPDATE programmes SET
-      code = ?, title = ?, slug = ?, level = ?, department_id = ?, duration = ?, study_mode = ?,
+      code = ?, tcu_code = ?, title = ?, slug = ?, level = ?, department_id = ?, duration = ?, study_mode = ?,
       summary = ?, overview = ?, entry_requirements = ?, career_prospects = ?,
       tuition_tsh = ?, total_fee_tsh = ?, continuing_fee_tsh = ?, tuition_usd = ?, total_fee_usd = ?,
       continuing_fee_usd = ?, nhif_fee_tsh = ?, apply_url = ?, featured_image = ?, status = ?,
@@ -428,6 +439,7 @@ adminRouter.put('/programmes/:id', (req, res) => {
      WHERE id = ?`
   ).run(
     data.code,
+    data.tcu_code || null,
     data.title,
     slugify(data.slug || data.title),
     data.level,
@@ -902,22 +914,202 @@ adminRouter.put('/settings/:key', requireRoles('super_admin'), (req, res) => {
   res.json({ message: 'Settings saved.' });
 });
 
-// ======================== SUBMISSIONS INBOX ========================
-adminRouter.get('/submissions', requireRoles('super_admin', 'publisher'), (_req, res) => {
+// ======================== CRM & INQUIRIES MANAGEMENT ========================
+const crmUpdateSchema = z.object({
+  status: z.enum(['new', 'in_progress', 'read', 'responded', 'enrolled', 'archived']).optional(),
+  priority: z.enum(['normal', 'high', 'urgent']).optional(),
+  assigned_to: z.string().trim().max(120).nullable().optional(),
+  admin_notes: z.string().trim().max(4000).optional(),
+});
+
+adminRouter.get('/submissions', requireRoles('super_admin', 'publisher'), (req, res) => {
   const db = getDb();
-  const submissions = db.prepare('SELECT * FROM contact_submissions ORDER BY id DESC LIMIT 100').all();
-  res.json({ submissions });
+  const source = typeof req.query.source === 'string' ? req.query.source.trim() : '';
+  const status = typeof req.query.status === 'string' ? req.query.status.trim() : '';
+  const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+
+  const conditions: string[] = ['1=1'];
+  const params: Array<string | number> = [];
+
+  if (source && source !== 'all') {
+    conditions.push('source = ?');
+    params.push(source);
+  }
+  if (status && status !== 'all') {
+    conditions.push('status = ?');
+    params.push(status);
+  }
+  if (q) {
+    const like = `%${q}%`;
+    conditions.push(
+      `(full_name LIKE ? OR email LIKE ? OR COALESCE(phone, '') LIKE ? OR subject LIKE ? OR department LIKE ? OR COALESCE(programme_interest, '') LIKE ? OR message LIKE ?)`
+    );
+    params.push(like, like, like, like, like, like, like);
+  }
+
+  const submissions = db
+    .prepare(
+      `SELECT * FROM contact_submissions
+       WHERE ${conditions.join(' AND ')}
+       ORDER BY CASE status WHEN 'new' THEN 0 WHEN 'in_progress' THEN 1 ELSE 2 END ASC, id DESC
+       LIMIT 250`
+    )
+    .all(...params);
+
+  const summary = {
+    total: (db.prepare('SELECT COUNT(*) AS c FROM contact_submissions').get() as { c: number }).c,
+    unread: (db.prepare(`SELECT COUNT(*) AS c FROM contact_submissions WHERE status = 'new'`).get() as { c: number }).c,
+    admissionsGuidance: (
+      db.prepare(`SELECT COUNT(*) AS c FROM contact_submissions WHERE source = 'admissions_guidance'`).get() as { c: number }
+    ).c,
+    contactPage: (
+      db.prepare(`SELECT COUNT(*) AS c FROM contact_submissions WHERE source = 'contact_page'`).get() as { c: number }
+    ).c,
+    responded: (
+      db.prepare(`SELECT COUNT(*) AS c FROM contact_submissions WHERE status IN ('responded', 'enrolled')`).get() as { c: number }
+    ).c,
+  };
+
+  res.json({ submissions, summary });
 });
 
 adminRouter.patch('/submissions/:id', requireRoles('super_admin', 'publisher'), (req, res) => {
-  const status = req.body?.status;
-  if (!['new', 'read', 'responded', 'archived'].includes(status)) {
-    res.status(400).json({ error: 'Invalid submission status.' });
+  const id = Number(req.params.id);
+  const parsed = crmUpdateSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid CRM update.' });
     return;
   }
+
   const db = getDb();
-  db.prepare('UPDATE contact_submissions SET status = ? WHERE id = ?').run(status, Number(req.params.id));
-  res.json({ message: 'Submission status updated.' });
+  const existing = db.prepare('SELECT * FROM contact_submissions WHERE id = ?').get(id) as
+    | {
+        id: number;
+        status: string;
+        priority: string;
+        assigned_to: string | null;
+        admin_notes: string;
+        responded_at: string | null;
+      }
+    | undefined;
+  if (!existing) {
+    res.status(404).json({ error: 'Submission not found.' });
+    return;
+  }
+
+  const nextStatus = parsed.data.status ?? existing.status;
+  const nextPriority = parsed.data.priority ?? existing.priority ?? 'normal';
+  const nextAssigned = parsed.data.assigned_to !== undefined ? parsed.data.assigned_to : existing.assigned_to;
+  const nextNotes = parsed.data.admin_notes !== undefined ? parsed.data.admin_notes : existing.admin_notes;
+  const nextRespondedAt =
+    ['responded', 'enrolled'].includes(nextStatus) && !existing.responded_at
+      ? new Date().toISOString()
+      : existing.responded_at;
+
+  db.prepare(
+    `UPDATE contact_submissions
+     SET status = ?, priority = ?, assigned_to = ?, admin_notes = ?, responded_at = ?, updated_at = datetime('now')
+     WHERE id = ?`
+  ).run(nextStatus, nextPriority, nextAssigned || null, nextNotes || '', nextRespondedAt, id);
+
+  recordAuditLog({
+    userId: req.user!.id,
+    userEmail: req.user!.email,
+    action: 'crm.submission_update',
+    entityType: 'contact_submission',
+    entityId: id,
+    details: { status: nextStatus, priority: nextPriority, assigned_to: nextAssigned },
+    ipAddress: req.ip,
+  });
+
+  res.json({
+    message: 'CRM lead updated.',
+    submission: db.prepare('SELECT * FROM contact_submissions WHERE id = ?').get(id),
+  });
+});
+
+adminRouter.delete('/submissions/:id', requireRoles('super_admin', 'publisher'), (req, res) => {
+  const id = Number(req.params.id);
+  const db = getDb();
+  db.prepare('DELETE FROM contact_submissions WHERE id = ?').run(id);
+  recordAuditLog({
+    userId: req.user!.id,
+    userEmail: req.user!.email,
+    action: 'crm.submission_delete',
+    entityType: 'contact_submission',
+    entityId: id,
+    ipAddress: req.ip,
+  });
+  res.json({ message: 'Inquiry removed from CRM.' });
+});
+
+// ======================== DOCUMENTS CRUD ========================
+const documentSchema = z.object({
+  title: z.string().trim().min(3).max(200),
+  category: z.enum(['admissions', 'academics', 'fees', 'governance', 'forms']),
+  academic_year: z.string().trim().min(4).max(30).default('2026/2027'),
+  description: z.string().trim().max(500).nullable().optional(),
+  file_url: z.string().trim().min(2).max(500),
+  is_external: z.boolean().default(false),
+  is_active: z.boolean().default(true),
+  display_order: z.number().int().default(0),
+});
+
+adminRouter.get('/documents', requireRoles('super_admin', 'publisher'), (_req, res) => {
+  const db = getDb();
+  res.json({ documents: db.prepare('SELECT * FROM documents ORDER BY display_order ASC, id DESC').all() });
+});
+
+adminRouter.post('/documents', requireRoles('super_admin', 'publisher'), (req, res) => {
+  const parsed = documentSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid document details.' });
+    return;
+  }
+  const d = parsed.data;
+  const db = getDb();
+  const result = db
+    .prepare(
+      `INSERT INTO documents (title, category, academic_year, description, file_url, is_external, is_active, display_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+    .run(
+      d.title,
+      d.category,
+      d.academic_year,
+      d.description || null,
+      d.file_url,
+      d.is_external || d.file_url.startsWith('http') ? 1 : 0,
+      d.is_active ? 1 : 0,
+      d.display_order
+    );
+  recordAuditLog({
+    userId: req.user!.id,
+    userEmail: req.user!.email,
+    action: 'document.create',
+    entityType: 'document',
+    entityId: Number(result.lastInsertRowid),
+    details: { title: d.title },
+    ipAddress: req.ip,
+  });
+  res.status(201).json({
+    document: db.prepare('SELECT * FROM documents WHERE id = ?').get(Number(result.lastInsertRowid)),
+  });
+});
+
+adminRouter.delete('/documents/:id', requireRoles('super_admin', 'publisher'), (req, res) => {
+  const id = Number(req.params.id);
+  const db = getDb();
+  db.prepare('DELETE FROM documents WHERE id = ?').run(id);
+  recordAuditLog({
+    userId: req.user!.id,
+    userEmail: req.user!.email,
+    action: 'document.delete',
+    entityType: 'document',
+    entityId: id,
+    ipAddress: req.ip,
+  });
+  res.json({ message: 'Document deleted.' });
 });
 
 // ======================== USER & RBAC MANAGEMENT (SUPER ADMIN) ========================

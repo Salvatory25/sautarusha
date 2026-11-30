@@ -2,13 +2,16 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, User } from 'lucide-react';
 import { apiRequest, formatDate } from '../lib/api';
+import { FALLBACK_NEWS } from '../lib/fallbackData';
 import { SeoHead } from '../components/SeoHead';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import type { NewsArticle } from '../types';
 
 export function ArticleDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const [article, setArticle] = useState<NewsArticle | null>(null);
+  const [article, setArticle] = useState<NewsArticle | null>(
+    () => FALLBACK_NEWS.find((a) => a.slug === slug) || null
+  );
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -16,11 +19,11 @@ export function ArticleDetailPage() {
     setLoading(true);
     apiRequest<{ article: NewsArticle }>(`/api/v1/news/${encodeURIComponent(slug)}`)
       .then((res) => setArticle(res.article))
-      .catch(() => setArticle(null))
+      .catch(() => setArticle(FALLBACK_NEWS.find((a) => a.slug === slug) || null))
       .finally(() => setLoading(false));
   }, [slug]);
 
-  if (loading) {
+  if (loading && !article) {
     return <div className="mx-auto max-w-4xl px-4 py-24 text-center text-sm text-slate-500">Loading article...</div>;
   }
 
