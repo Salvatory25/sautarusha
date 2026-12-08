@@ -101,100 +101,142 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </a>
 
       {/* ====================================================================
-          INSPIRATION-ALIGNED CRISP DOUBLE-TIER WHITE HEADER (100% FULL WIDTH)
+          OFFICIAL 3-TIER UNIVERSITY HEADER (ROYAL BLUE UTILITY BAR + DUAL-CREST MASTHEAD + NAV)
       ==================================================================== */}
-      <header className="sticky top-0 z-40 w-full bg-white/98 backdrop-blur-md shadow-[0_1px_0_#E6E8EE]">
-        {/* Tier 1: Brand Crest + 4 Airy Institutional Contact Info Blocks (100% Full Width) */}
-        <div className="border-b border-[#ECEEF3] w-full">
-          <div className="w-full px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-6">
-            <Link to="/" className="flex items-center shrink-0" aria-label="SAUT Arusha Home">
-              <img
-                src={inst?.logoUrl || '/images/saut/logo.png'}
-                alt="St. Augustine University of Tanzania — Arusha Centre Logo"
-                className="h-11 sm:h-12 w-auto object-contain"
-              />
-            </Link>
-
-            {/* 4 Clean Contact Metadata Columns (Matches Inspiration Top Bar) */}
-            <div className="hidden lg:grid grid-cols-4 gap-6 text-[11px] leading-tight">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F6F7F9] text-[#6B1118] shrink-0">
-                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-slate-400 font-medium">Mail us</p>
-                  <a
-                    href={`mailto:${inst?.emailGeneral || 'sautarusha@saut.ac.tz'}`}
-                    className="font-semibold text-[#141A24] hover:text-[#6B1118] transition-colors"
-                  >
-                    {inst?.emailGeneral || 'sautarusha@saut.ac.tz'}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F6F7F9] text-[#6B1118] shrink-0">
-                  <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-slate-400 font-medium">Admissions</p>
-                  <a
-                    href={`tel:${(inst?.phones?.[0] || '+255768669696').replace(/\s+/g, '')}`}
-                    className="font-semibold text-[#141A24] hover:text-[#6B1118] transition-colors"
-                  >
-                    {inst?.phones?.[0] || '+255 768 669 696'}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F6F7F9] text-[#6B1118] shrink-0">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-slate-400 font-medium">Mon – Fri</p>
-                  <p className="font-semibold text-[#141A24]">8:00 am – 4:00 pm</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F6F7F9] text-[#6B1118] shrink-0">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-slate-400 font-medium">Campus</p>
-                  <p className="font-semibold text-[#141A24]">Ngarenaro, Arusha</p>
-                </div>
-              </div>
+      <header className="sticky top-0 z-40 w-full bg-white shadow-[0_2px_8px_rgba(11,31,58,0.08)]">
+        {/* Tier 1: Solid Royal Blue Top Utility Bar */}
+        <div className="w-full bg-[#0B66C3] text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 text-[11px] sm:text-xs">
+            {/* Left Contact Info */}
+            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1">
+              <a
+                href={`tel:${(inst?.phones?.[0] || '+255768669696').replace(/\s+/g, '')}`}
+                className="inline-flex items-center gap-1.5 hover:text-[#F5B400] transition-colors"
+              >
+                <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Tel: {inst?.phones?.[0] || '+255 768 669 696'}</span>
+              </a>
+              <span className="hidden md:inline-flex items-center gap-1.5 text-blue-50">
+                <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{inst?.physicalAddress || 'Ngarenaro Area, Father Babu 1 Street, Arusha'}</span>
+              </span>
+              <a
+                href={`mailto:${inst?.emailGeneral || 'sautarusha@saut.ac.tz'}`}
+                className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#F5B400] transition-colors"
+              >
+                <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{inst?.emailGeneral || 'sautarusha@saut.ac.tz'}</span>
+              </a>
             </div>
 
-            {/* Mobile Controls */}
-            <div className="flex lg:hidden items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                className="rounded-md border border-[#E6E8EE] p-2 text-slate-600"
-                aria-label="Search website"
+            {/* Right Quick Institutional Portals */}
+            <div className="hidden lg:flex items-center gap-4 text-[11.5px] font-medium">
+              <a
+                href="https://saris.sautarusha.ac.tz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[#F5B400] transition-colors"
               >
-                <Search className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setMobileOpen(!mobileOpen)}
-                className="rounded-md border border-[#E6E8EE] p-2 text-[#0B1F3A]"
-                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-                aria-expanded={mobileOpen}
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                SARIS Portal
+              </a>
+              <a
+                href="https://library.sautarusha.ac.tz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[#F5B400] transition-colors"
               >
-                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                E-Library
+              </a>
+              <a
+                href="https://oas.sautarusha.ac.tz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-[#F5B400] hover:text-white transition-colors"
+              >
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                Apply Online (OAS)
+              </a>
+              <Link
+                to="/admin"
+                className="inline-flex items-center gap-1 hover:text-[#F5B400] transition-colors"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                Staff Portal
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-1 hover:text-[#F5B400] transition-colors"
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                Contact Us
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Tier 2: Crisp Minimalist Navigation Bar + Portals & Apply CTA (100% Full Width) */}
+        {/* Tier 2: Crisp White Official University Masthead with SAUT Crest Logo on BOTH Sides */}
+        <div className="w-full bg-white border-b border-[#ECEEF3]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between gap-3 sm:gap-6">
+            {/* Left Official SAUT Crest */}
+            <Link to="/" className="shrink-0" aria-label="SAUT Arusha Home">
+              <img
+                src="/images/saut/saut-crest.png"
+                alt="St. Augustine University of Tanzania Official Crest"
+                className="h-12 w-12 sm:h-18 sm:w-18 lg:h-20 lg:w-20 object-contain"
+              />
+            </Link>
+
+            {/* Center Classic Serif University Masthead */}
+            <Link to="/" className="flex-1 text-center min-w-0 px-1">
+              <p className="font-serif text-[11px] sm:text-base lg:text-lg text-[#141A24] leading-tight">
+                St. Augustine University of Tanzania
+              </p>
+              <h1 className="font-serif font-bold text-base sm:text-2xl lg:text-[2rem] tracking-[0.06em] text-[#0B66C3] uppercase leading-tight mt-0.5">
+                SAUT — ARUSHA CENTRE
+              </h1>
+              <p className="font-serif italic text-[11px] sm:text-sm text-slate-700 mt-0.5">
+                {inst?.motto || 'Building the City of God'}
+              </p>
+            </Link>
+
+            {/* Right Official SAUT Crest (Both Sides) + Mobile Controls */}
+            <div className="flex items-center gap-2 shrink-0">
+              <Link to="/" className="hidden sm:block shrink-0" aria-label="SAUT Arusha Crest">
+                <img
+                  src="/images/saut/saut-crest.png"
+                  alt="St. Augustine University of Tanzania Official Crest"
+                  className="h-12 w-12 sm:h-18 sm:w-18 lg:h-20 lg:w-20 object-contain"
+                />
+              </Link>
+              <div className="flex lg:hidden items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  className="rounded-md border border-[#E6E8EE] p-2 text-slate-600"
+                  aria-label="Search website"
+                >
+                  <Search className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(!mobileOpen)}
+                  className="rounded-md border border-[#E6E8EE] p-2 text-[#0B66C3]"
+                  aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                  aria-expanded={mobileOpen}
+                >
+                  {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Tier 3: Clean White Horizontal Navigation Menu Bar */}
         <div className="hidden lg:block w-full bg-white" onMouseLeave={() => setOpenMenu(null)}>
-          <div className="w-full px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
-            <nav className="flex items-center gap-1" aria-label="Primary navigation">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4">
+            <nav className="flex flex-wrap items-center gap-x-1 gap-y-1" aria-label="Primary navigation">
               {NAV_ITEMS.map((item) => {
                 const isActive =
                   item.to === '/' ? location.pathname === '/' : location.pathname.startsWith(item.to);
@@ -205,8 +247,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       key={item.label}
                       to={item.to}
                       onMouseEnter={() => setOpenMenu(null)}
-                      className={`px-3 py-1.5 text-[12.5px] font-semibold transition-colors rounded ${isActive ? 'text-[#6B1118]' : 'text-slate-600 hover:text-[#0B1F3A]'
-                        }`}
+                      className={`px-3 py-1.5 text-[13px] font-semibold transition-colors rounded ${
+                        isActive ? 'text-[#0B66C3]' : 'text-[#141A24] hover:text-[#0B66C3]'
+                      }`}
                     >
                       {item.label}
                     </NavLink>
@@ -221,11 +264,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       onClick={() => setOpenMenu(isOpen ? null : item.label)}
                       aria-expanded={isOpen}
                       aria-haspopup="true"
-                      className={`inline-flex items-center gap-1 px-3 py-1.5 text-[12.5px] font-semibold transition-colors rounded ${isActive || isOpen ? 'text-[#6B1118]' : 'text-slate-600 hover:text-[#0B1F3A]'
-                        }`}
+                      className={`inline-flex items-center gap-1 px-3 py-1.5 text-[13px] font-semibold transition-colors rounded cursor-pointer ${
+                        isActive || isOpen ? 'text-[#0B66C3]' : 'text-[#141A24] hover:text-[#0B66C3]'
+                      }`}
                     >
                       {item.label}
-                      <ChevronDown className={`h-3 w-3 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                     </button>
 
                     {isOpen && (
@@ -244,7 +288,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                                   <p className="text-xs font-bold text-[#0B1F3A]">{sub.label}</p>
                                   <p className="text-[11px] text-slate-500 mt-0.5">{sub.description}</p>
                                 </div>
-                                <ExternalLink className="h-3 w-3 text-[#6B1118] shrink-0 mt-0.5" />
+                                <ExternalLink className="h-3 w-3 text-[#0B66C3] shrink-0 mt-0.5" />
                               </a>
                             ) : (
                               <Link
@@ -266,44 +310,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
               })}
             </nav>
 
-            {/* Right Quick Portals + Search + Compact Crimson Apply Button */}
-            <div className="flex items-center gap-3 text-[11.5px]">
-              <a
-                href="https://saris.sautarusha.ac.tz/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-slate-500 hover:text-[#0B1F3A] transition-colors"
-              >
-                SARIS
-              </a>
-              <span className="text-slate-300">|</span>
-              <a
-                href="https://library.sautarusha.ac.tz/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-slate-500 hover:text-[#0B1F3A] transition-colors"
-              >
-                Library
-              </a>
-              <span className="text-slate-300">|</span>
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                className="p-1.5 text-slate-500 hover:text-[#0B1F3A] transition-colors"
-                aria-label="Open site search"
-              >
-                <Search className="h-3.5 w-3.5" />
-              </button>
-              <a
-                href="https://oas.sautarusha.ac.tz/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded bg-[#6B1118] px-3.5 py-1.5 text-[11px] font-bold text-white hover:bg-[#83161F] transition-colors"
-              >
-                Apply Now
-                <ArrowUpRight className="h-3 w-3" />
-              </a>
-            </div>
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#E6E8EE] px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-[#0B66C3] hover:text-[#0B66C3] transition-colors shrink-0 cursor-pointer"
+              aria-label="Open site search"
+            >
+              <Search className="h-3.5 w-3.5" />
+              <span>Search</span>
+            </button>
           </div>
         </div>
 

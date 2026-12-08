@@ -48,6 +48,7 @@ export function HomePage() {
   const heroSlides = useMemo(
     () => [
       {
+        id: 'slide-1',
         eyebrow: hp.hero.eyebrow,
         headline: hp.hero.headline,
         description: hp.hero.description,
@@ -61,6 +62,7 @@ export function HomePage() {
         venueLabel: hp.hero.venueLabel || 'NGARENARO CAMPUS, ARUSHA',
       },
       {
+        id: 'slide-2',
         eyebrow: `ADMISSIONS OPEN · ${academicYear}`,
         headline: 'EMPOWERING FUTURE LEADERS IN ARUSHA',
         description:
@@ -74,6 +76,21 @@ export function HomePage() {
         timeLabel: 'MON – FRI',
         venueLabel: 'FATHER BABU 1 ST, NGARENARO',
       },
+      {
+        id: 'slide-3',
+        eyebrow: 'PRACTICAL EXCELLENCE',
+        headline: 'LAW, BUSINESS, EDUCATION & TOURISM',
+        description:
+          'Experience value-based university education with judicial engagements, hospitality fieldwork, and a vibrant campus community in the heart of Arusha City.',
+        imageUrl: '/images/saut/Law-Day.jpg',
+        imageAlt: 'SAUT Arusha School of Law and students',
+        highlight1Badge: 'HESLB ELIGIBLE',
+        highlight1Text: 'Transparent Fees & Financial Aid Desk',
+        highlight2Badge: 'ALL NATIONALITIES',
+        highlight2Text: 'Local & International Students Welcome',
+        timeLabel: '8:00 AM – 4:00 PM',
+        venueLabel: 'SAUT ARUSHA CENTRE',
+      },
     ],
     [hp.hero, academicYear]
   );
@@ -81,11 +98,9 @@ export function HomePage() {
   useEffect(() => {
     const timer = window.setInterval(() => {
       setHeroSlideIdx((prev) => (prev + 1) % heroSlides.length);
-    }, 7000);
+    }, 5500);
     return () => window.clearInterval(timer);
   }, [heroSlides.length]);
-
-  const currentHero = heroSlides[heroSlideIdx] || heroSlides[0];
 
   useEffect(() => {
     Promise.all([
@@ -138,34 +153,14 @@ export function HomePage() {
       />
 
       {/* ====================================================================
-          1. UNIVERSITY CEREMONY & INSTITUTIONAL HERO BANNER (ADMIN DESIGN)
+          1. AUTO-SLIDING HORIZONTAL UNIVERSITY BANNER HERO (ADMIN DESIGN)
       ==================================================================== */}
-      <section className="relative w-full bg-gradient-to-br from-[#062C6E] via-[#0A47A9] to-[#083B92] text-white overflow-hidden">
-        {/* Subtle Geometric University Pattern Overlay */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.09]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 20% 25%, rgba(255,255,255,0.45) 0%, transparent 45%), repeating-linear-gradient(60deg, rgba(255,255,255,0.35) 0, rgba(255,255,255,0.35) 1px, transparent 1px, transparent 36px), repeating-linear-gradient(-60deg, rgba(255,255,255,0.25) 0, rgba(255,255,255,0.25) 1px, transparent 1px, transparent 36px)',
-          }}
-        />
-
-        {/* Faint Campus Photo Backdrop Blend on Left */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-1/2 opacity-15">
-          <img
-            src={currentHero.imageUrl}
-            alt=""
-            className="h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#062C6E]/60 via-[#0A47A9]/80 to-[#0A47A9]" />
-        </div>
-
+      <section className="relative w-full bg-[#062C6E] text-white overflow-hidden">
         {/* Left / Right Banner Slide Chevrons */}
         <button
           type="button"
           onClick={() => setHeroSlideIdx((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
-          aria-label="Previous hero slide"
+          aria-label="Previous hero banner"
           className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full text-white/75 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
         >
           <ChevronLeft className="h-7 w-7" />
@@ -173,139 +168,172 @@ export function HomePage() {
         <button
           type="button"
           onClick={() => setHeroSlideIdx((prev) => (prev + 1) % heroSlides.length)}
-          aria-label="Next hero slide"
+          aria-label="Next hero banner"
           className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full text-white/75 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
         >
           <ChevronRight className="h-7 w-7" />
         </button>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-10 lg:px-14 pt-6 sm:pt-8 pb-8 sm:pb-12">
-          {/* Top Crest Identity Bar + Gold/White Square Divider Line */}
-          <div className="flex items-center gap-3.5 sm:gap-5 mb-6 sm:mb-8">
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="h-11 w-11 sm:h-13 sm:w-13 rounded-full bg-white p-1 shadow-md flex items-center justify-center overflow-hidden">
+        {/* Horizontal Auto-Sliding Banner Track */}
+        <div
+          className="flex transition-transform duration-700 ease-in-out will-change-transform"
+          style={{ transform: `translateX(-${heroSlideIdx * 100}%)` }}
+        >
+          {heroSlides.map((slide) => (
+            <div
+              key={slide.id}
+              className="relative w-full shrink-0 bg-gradient-to-br from-[#062C6E] via-[#0B57B8] to-[#083B92] overflow-hidden"
+            >
+              {/* Subtle Geometric University Pattern Overlay */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-[0.09]"
+                style={{
+                  backgroundImage:
+                    'radial-gradient(circle at 20% 25%, rgba(255,255,255,0.45) 0%, transparent 45%), repeating-linear-gradient(60deg, rgba(255,255,255,0.35) 0, rgba(255,255,255,0.35) 1px, transparent 1px, transparent 36px), repeating-linear-gradient(-60deg, rgba(255,255,255,0.25) 0, rgba(255,255,255,0.25) 1px, transparent 1px, transparent 36px)',
+                }}
+              />
+
+              {/* Faint Campus Photo Backdrop Blend on Left */}
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-1/2 opacity-15">
                 <img
-                  src={inst?.logoUrl || '/images/saut/logo.png'}
-                  alt={inst?.shortName || 'SAUT Arusha'}
-                  className="h-full w-full object-contain"
+                  src={slide.imageUrl}
+                  alt=""
+                  className="h-full w-full object-cover object-center"
                 />
-              </div>
-              <div className="leading-tight">
-                <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] text-white">
-                  ST. AUGUSTINE UNIVERSITY
-                </p>
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-blue-100">
-                  OF TANZANIA · ARUSHA CENTRE
-                </p>
-              </div>
-            </div>
-
-            {/* Signature Horizontal Line with Gold & White Square Accents */}
-            <div className="hidden md:flex flex-1 max-w-md items-center gap-2 ml-2" aria-hidden="true">
-              <span className="h-px flex-1 bg-white/45" />
-              <span className="h-2.5 w-2.5 bg-[#F5B400] shadow-xs" />
-              <span className="h-2.5 w-2.5 bg-white shadow-xs" />
-              <span className="h-px flex-1 bg-white/45" />
-            </div>
-          </div>
-
-          {/* Main 2-Column Hero Layout: Left Graduate Showcase Photo | Right Bold Gold & White Ceremony Typography */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-            {/* Left Column: Prominent Graduate / Campus Photo */}
-            <div className="lg:col-span-5 order-2 lg:order-1">
-              <div className="relative mx-auto max-w-md lg:max-w-none overflow-hidden rounded-lg border-2 border-white/20 shadow-[0_24px_54px_rgba(4,20,56,0.45)] bg-[#07265C]">
-                <img
-                  src={currentHero.imageUrl}
-                  alt={currentHero.imageAlt}
-                  className="w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3.2] object-cover object-top"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#062C6E]/80 to-transparent"
-                />
-              </div>
-            </div>
-
-            {/* Right Column: High-Impact Gold + White Display Typography & Info Strip */}
-            <div className="lg:col-span-7 order-1 lg:order-2 space-y-4 sm:space-y-5">
-              <div className="space-y-1">
-                <p className="text-xl sm:text-3xl lg:text-[2.5rem] font-black uppercase tracking-tight leading-none text-[#F5B400] drop-shadow-xs">
-                  {currentHero.eyebrow}
-                </p>
-                <h1 className="text-2xl sm:text-4xl lg:text-[3.25rem] font-black uppercase tracking-tight leading-[1.05] text-white drop-shadow-xs">
-                  {currentHero.headline}
-                </h1>
+                <div className="absolute inset-0 bg-gradient-to-r from-[#062C6E]/60 via-[#0B57B8]/80 to-[#0B57B8]" />
               </div>
 
-              <p className="text-xs sm:text-sm text-blue-100/95 leading-relaxed max-w-2xl">
-                {currentHero.description}
-              </p>
-
-              {/* 3-Column Event / Institutional Highlights Strip (Matches Reference Cluster + Time/Venue Row) */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-1">
-                <div className="space-y-1.5">
-                  <span className="inline-block bg-[#F5B400] text-[#062C6E] px-2.5 py-1 text-[11px] font-black uppercase tracking-wider shadow-xs">
-                    {currentHero.highlight1Badge}
-                  </span>
-                  <p className="text-xs sm:text-[13px] font-semibold text-white leading-snug">
-                    {currentHero.highlight1Text}
-                  </p>
-                </div>
-
-                <div className="space-y-1.5">
-                  <span className="inline-block bg-[#F5B400] text-[#062C6E] px-2.5 py-1 text-[11px] font-black uppercase tracking-wider shadow-xs">
-                    {currentHero.highlight2Badge}
-                  </span>
-                  <p className="text-xs sm:text-[13px] font-semibold text-white leading-snug">
-                    {currentHero.highlight2Text}
-                  </p>
-                </div>
-
-                <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-white">
-                    <Clock className="h-4 w-4 text-[#F5B400] shrink-0" />
-                    <span>{currentHero.timeLabel}</span>
+              <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-10 lg:px-14 pt-6 sm:pt-8 pb-8 sm:pb-12">
+                {/* Top Crest Identity Bar + Gold/White Square Divider Line */}
+                <div className="flex items-center gap-3.5 sm:gap-5 mb-6 sm:mb-8">
+                  <div className="flex items-center gap-3 shrink-0">
+                    <div className="h-11 w-11 sm:h-13 sm:w-13 rounded-full bg-white p-0.5 shadow-md flex items-center justify-center overflow-hidden">
+                      <img
+                        src="/images/saut/saut-crest.png"
+                        alt="SAUT Arusha Official Crest"
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <div className="leading-tight">
+                      <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] text-white">
+                        ST. AUGUSTINE UNIVERSITY
+                      </p>
+                      <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-blue-100">
+                        OF TANZANIA · ARUSHA CENTRE
+                      </p>
+                    </div>
                   </div>
-                  <div className="inline-block rounded-md bg-white px-3 py-1.5 text-[#062C6E] shadow-xs">
-                    <p className="text-[9px] font-black uppercase tracking-widest text-[#0A47A9]">VENUE:</p>
-                    <p className="text-[11px] font-extrabold uppercase leading-tight">
-                      {currentHero.venueLabel}
+
+                  {/* Signature Horizontal Line with Gold & White Square Accents */}
+                  <div className="hidden md:flex flex-1 max-w-md items-center gap-2 ml-2" aria-hidden="true">
+                    <span className="h-px flex-1 bg-white/45" />
+                    <span className="h-2.5 w-2.5 bg-[#F5B400] shadow-xs" />
+                    <span className="h-2.5 w-2.5 bg-white shadow-xs" />
+                    <span className="h-px flex-1 bg-white/45" />
+                  </div>
+                </div>
+
+                {/* Main 2-Column Banner Layout */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+                  {/* Left Column: Prominent Graduate / Campus Photo */}
+                  <div className="lg:col-span-5 order-2 lg:order-1">
+                    <div className="relative mx-auto max-w-md lg:max-w-none overflow-hidden rounded-lg border-2 border-white/20 shadow-[0_24px_54px_rgba(4,20,56,0.45)] bg-[#07265C]">
+                      <img
+                        src={slide.imageUrl}
+                        alt={slide.imageAlt}
+                        className="w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3.2] object-cover object-top"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#062C6E]/80 to-transparent"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Right Column: Bold Gold + White Display Typography & Info Strip */}
+                  <div className="lg:col-span-7 order-1 lg:order-2 space-y-4 sm:space-y-5">
+                    <div className="space-y-1">
+                      <p className="text-xl sm:text-3xl lg:text-[2.5rem] font-black uppercase tracking-tight leading-none text-[#F5B400] drop-shadow-xs">
+                        {slide.eyebrow}
+                      </p>
+                      <h2 className="text-2xl sm:text-4xl lg:text-[3.25rem] font-black uppercase tracking-tight leading-[1.05] text-white drop-shadow-xs">
+                        {slide.headline}
+                      </h2>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-blue-100/95 leading-relaxed max-w-2xl">
+                      {slide.description}
                     </p>
+
+                    {/* 3-Column Event / Institutional Highlights Strip */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-1">
+                      <div className="space-y-1.5">
+                        <span className="inline-block bg-[#F5B400] text-[#062C6E] px-2.5 py-1 text-[11px] font-black uppercase tracking-wider shadow-xs">
+                          {slide.highlight1Badge}
+                        </span>
+                        <p className="text-xs sm:text-[13px] font-semibold text-white leading-snug">
+                          {slide.highlight1Text}
+                        </p>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <span className="inline-block bg-[#F5B400] text-[#062C6E] px-2.5 py-1 text-[11px] font-black uppercase tracking-wider shadow-xs">
+                          {slide.highlight2Badge}
+                        </span>
+                        <p className="text-xs sm:text-[13px] font-semibold text-white leading-snug">
+                          {slide.highlight2Text}
+                        </p>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-white">
+                          <Clock className="h-4 w-4 text-[#F5B400] shrink-0" />
+                          <span>{slide.timeLabel}</span>
+                        </div>
+                        <div className="inline-block rounded-md bg-white px-3 py-1.5 text-[#062C6E] shadow-xs">
+                          <p className="text-[9px] font-black uppercase tracking-widest text-[#0B66C3]">VENUE:</p>
+                          <p className="text-[11px] font-extrabold uppercase leading-tight">
+                            {slide.venueLabel}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Clean Institutional Action Buttons */}
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                      {hp.hero.primaryCtaExternal || /^https?:\/\//i.test(hp.hero.primaryCtaUrl) ? (
+                        <a
+                          href={hp.hero.primaryCtaUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-sm bg-[#F5B400] px-5 py-2.5 sm:px-6 sm:py-3 text-xs font-extrabold uppercase tracking-wide text-[#062C6E] hover:bg-[#ffd046] transition-colors shadow-sm"
+                        >
+                          {hp.hero.primaryCtaLabel}
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      ) : (
+                        <Link
+                          to={hp.hero.primaryCtaUrl}
+                          className="inline-flex items-center gap-1.5 rounded-sm bg-[#F5B400] px-5 py-2.5 sm:px-6 sm:py-3 text-xs font-extrabold uppercase tracking-wide text-[#062C6E] hover:bg-[#ffd046] transition-colors shadow-sm"
+                        >
+                          {hp.hero.primaryCtaLabel}
+                          <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                      )}
+                      <Link
+                        to={hp.hero.secondaryCtaUrl || '/academics'}
+                        className="inline-flex items-center gap-1.5 rounded-sm border border-white/40 bg-white/10 backdrop-blur-xs px-5 py-2.5 sm:px-6 sm:py-3 text-xs font-extrabold uppercase tracking-wide text-white hover:bg-white/20 transition-colors"
+                      >
+                        {hp.hero.secondaryCtaLabel}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
-
-              {/* Clean Institutional Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                {hp.hero.primaryCtaExternal || /^https?:\/\//i.test(hp.hero.primaryCtaUrl) ? (
-                  <a
-                    href={hp.hero.primaryCtaUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-sm bg-[#F5B400] px-5 py-2.5 sm:px-6 sm:py-3 text-xs font-extrabold uppercase tracking-wide text-[#062C6E] hover:bg-[#ffd046] transition-colors shadow-sm"
-                  >
-                    {hp.hero.primaryCtaLabel}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                ) : (
-                  <Link
-                    to={hp.hero.primaryCtaUrl}
-                    className="inline-flex items-center gap-1.5 rounded-sm bg-[#F5B400] px-5 py-2.5 sm:px-6 sm:py-3 text-xs font-extrabold uppercase tracking-wide text-[#062C6E] hover:bg-[#ffd046] transition-colors shadow-sm"
-                  >
-                    {hp.hero.primaryCtaLabel}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                )}
-                <Link
-                  to={hp.hero.secondaryCtaUrl || '/academics'}
-                  className="inline-flex items-center gap-1.5 rounded-sm border border-white/40 bg-white/10 backdrop-blur-xs px-5 py-2.5 sm:px-6 sm:py-3 text-xs font-extrabold uppercase tracking-wide text-white hover:bg-white/20 transition-colors"
-                >
-                  {hp.hero.secondaryCtaLabel}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
