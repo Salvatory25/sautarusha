@@ -16,11 +16,12 @@ import type { HomepageContent } from '../../types';
 
 interface HomepageCmsEditorProps {
   initialContent?: Partial<HomepageContent> | null;
+  initialSection?: EditorSection;
   onSaved: () => Promise<void>;
   notify: (type: 'ok' | 'err', text: string) => void;
 }
 
-type EditorSection =
+export type EditorSection =
   | 'hero'
   | 'graduation'
   | 'about'
@@ -31,6 +32,7 @@ type EditorSection =
 function ImageField({
   label,
   value,
+  fallbackSrc,
   onChange,
   onUpload,
   uploading,
@@ -38,21 +40,32 @@ function ImageField({
 }: {
   label: string;
   value: string;
+  fallbackSrc?: string;
   onChange: (url: string) => void;
   onUpload: (file: File) => Promise<void>;
   uploading: boolean;
   accept?: string;
 }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  useEffect(() => {
+    setImgFailed(false);
+  }, [value]);
+
   const isImage = !accept.includes('.pdf') || /\.(png|jpe?g|webp|gif|svg)$/i.test(value);
+  const previewUrl = imgFailed && fallbackSrc ? fallbackSrc : value;
+
   return (
     <div className="space-y-2">
       <label className="block text-xs font-bold uppercase text-slate-600">{label}</label>
-      <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
-        {isImage && value && (
+      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+        {isImage && previewUrl && (
           <img
-            src={value}
+            src={previewUrl}
             alt={label}
-            className="h-12 w-16 rounded object-cover border border-slate-200 bg-slate-100 shrink-0"
+            onError={() => {
+              if (!imgFailed && fallbackSrc) setImgFailed(true);
+            }}
+            className="h-16 w-24 rounded-md object-cover border border-slate-200 bg-slate-100 shrink-0 shadow-2xs"
           />
         )}
         <input
@@ -82,11 +95,20 @@ function ImageField({
   );
 }
 
-export function HomepageCmsEditor({ initialContent, onSaved, notify }: HomepageCmsEditorProps) {
+export function HomepageCmsEditor({
+  initialContent,
+  initialSection = 'hero',
+  onSaved,
+  notify,
+}: HomepageCmsEditorProps) {
   const [draft, setDraft] = useState<HomepageContent>(() => mergeHomepageContent(initialContent));
-  const [section, setSection] = useState<EditorSection>('hero');
+  const [section, setSection] = useState<EditorSection>(initialSection);
   const [saving, setSaving] = useState(false);
   const [uploadingKey, setUploadingKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSection(initialSection);
+  }, [initialSection]);
 
   useEffect(() => {
     setDraft(mergeHomepageContent(initialContent));
@@ -451,51 +473,108 @@ export function HomepageCmsEditor({ initialContent, onSaved, notify }: HomepageC
             </div>
           </div>
 
-          {/* Graduation Photos Manager */}
+          {/* Graduation Photos Manager — Visual Card Grid + One-Click Upload & Add */}
           <div className="pt-4 border-t border-slate-200 space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[#0B1F3A] flex items-center gap-2">
-                <ImageIcon className="h-4 w-4 text-[#6B1118]" />
-                Sliding Graduation Pictures ({draft.graduationShowcase.photos.length})
-              </h3>
-              <button
-                type="button"
-                onClick={() => {
-                  const nextNum = draft.graduationShowcase.photos.length + 1;
-                  setDraft({
-                    ...draft,
-                    graduationShowcase: {
-                      ...draft.graduationShowcase,
-                      photos: [
-                        ...draft.graduationShowcase.photos,
-                        {
-                          id: `grad-2026-${Date.now()}`,
-                          src: '/images/saut/IMG_0325-scaled.jpg',
-                          alt: `SAUT Arusha 10th Graduation Ceremony 2026 — Photo ${nextNum}`,
-                          caption: `10th Graduation Ceremony 2026 — Moment ${nextNum}`,
-                          tag: 'Class of 2026',
-                        },
-                      ],
-                    },
-                  });
-                }}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#0B1F3A] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#15345C] cursor-pointer"
-              >
-                <Plus className="h-3.5 w-3.5 text-[#E8C55A]" /> Add Graduation Photo
-              </button>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-bold text-[#0B1F3A] flex items-center gap-2">
+                  <ImageIcon className="h-4 w-4 text-[#6B1118]" />
+                  Sliding Graduation Pictures ({draft.graduationShowcase.photos.length})
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Upload new graduation photos directly or replace any existing slide below.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="inline-flex items-center gap-1.5 rounded-md bg-[#6B1118] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#83161F] cursor-pointer shadow-xs">
+                  <Upload className="h-3.5 w-3.5 text-[#E8C55A]" />
+                  {uploadingKey === 'grad-new' ? 'Uploading...' : 'Upload & Add New Photo'}
+                  <input
+                    type="file"
+                    accept=".png,.jpg,.jpeg,.webp"
+                    disabled={uploadingKey === 'grad-new'}
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const nextNum = draft.graduationShowcase.photos.length + 1;
+                      const url = await uploadMediaFile(
+                        file,
+                        `SAUT Arusha 10th Graduation Ceremony 2026 — Photo ${nextNum}`,
+                        'grad-new'
+                      );
+                      if (url) {
+                        setDraft((prev) => ({
+                          ...prev,
+                          graduationShowcase: {
+                            ...prev.graduationShowcase,
+                            photos: [
+                              ...prev.graduationShowcase.photos,
+                              {
+                                id: `grad-2026-${Date.now()}`,
+                                src: url,
+                                alt: `SAUT Arusha 10th Graduation Ceremony 2026 — Photo ${nextNum}`,
+                                caption: `10th Graduation Ceremony 2026 — Moment ${nextNum}`,
+                                tag: 'Class of 2026',
+                              },
+                            ],
+                          },
+                        }));
+                      }
+                      e.target.value = '';
+                    }}
+                    className="hidden"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const nextNum = draft.graduationShowcase.photos.length + 1;
+                    setDraft({
+                      ...draft,
+                      graduationShowcase: {
+                        ...draft.graduationShowcase,
+                        photos: [
+                          ...draft.graduationShowcase.photos,
+                          {
+                            id: `grad-2026-${Date.now()}`,
+                            src: '/images/saut/IMG_0325-scaled.jpg',
+                            alt: `SAUT Arusha 10th Graduation Ceremony 2026 — Photo ${nextNum}`,
+                            caption: `10th Graduation Ceremony 2026 — Moment ${nextNum}`,
+                            tag: 'Class of 2026',
+                          },
+                        ],
+                      },
+                    });
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#0B1F3A] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#15345C] cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5 text-[#E8C55A]" /> Add by URL
+                </button>
+              </div>
             </div>
 
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {draft.graduationShowcase.photos.map((photo, idx) => (
                 <div
                   key={photo.id}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-3"
+                  className="rounded-lg border border-slate-200 bg-slate-50/70 overflow-hidden flex flex-col"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#6B1118]">
+                  {/* Large Visual Photo Preview Header */}
+                  <div className="relative h-48 bg-slate-200 overflow-hidden">
+                    <img
+                      src={photo.src}
+                      onError={(e) => {
+                        if (photo.fallbackSrc && e.currentTarget.src !== window.location.origin + photo.fallbackSrc) {
+                          e.currentTarget.src = photo.fallbackSrc;
+                        }
+                      }}
+                      alt={photo.alt}
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="absolute top-2.5 left-2.5 rounded-full bg-[#0B1F3A]/90 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#E8C55A]">
                       Slide #{idx + 1}
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="absolute top-2.5 right-2.5 flex items-center gap-1">
                       <button
                         type="button"
                         disabled={idx === 0}
@@ -507,8 +586,8 @@ export function HomepageCmsEditor({ initialContent, onSaved, notify }: HomepageC
                             graduationShowcase: { ...draft.graduationShowcase, photos: list },
                           });
                         }}
-                        className="rounded border border-slate-300 bg-white p-1.5 text-slate-600 disabled:opacity-30 hover:text-[#0B1F3A] cursor-pointer"
-                        title="Move Up"
+                        className="rounded-full bg-white/95 p-1.5 text-slate-700 disabled:opacity-35 hover:text-[#0B1F3A] shadow-xs cursor-pointer"
+                        title="Move Earlier"
                       >
                         <ArrowUp className="h-3.5 w-3.5" />
                       </button>
@@ -523,8 +602,8 @@ export function HomepageCmsEditor({ initialContent, onSaved, notify }: HomepageC
                             graduationShowcase: { ...draft.graduationShowcase, photos: list },
                           });
                         }}
-                        className="rounded border border-slate-300 bg-white p-1.5 text-slate-600 disabled:opacity-30 hover:text-[#0B1F3A] cursor-pointer"
-                        title="Move Down"
+                        className="rounded-full bg-white/95 p-1.5 text-slate-700 disabled:opacity-35 hover:text-[#0B1F3A] shadow-xs cursor-pointer"
+                        title="Move Later"
                       >
                         <ArrowDown className="h-3.5 w-3.5" />
                       </button>
@@ -538,7 +617,7 @@ export function HomepageCmsEditor({ initialContent, onSaved, notify }: HomepageC
                             graduationShowcase: { ...draft.graduationShowcase, photos: list },
                           });
                         }}
-                        className="rounded border border-red-200 bg-white p-1.5 text-red-700 disabled:opacity-30 hover:bg-red-50 cursor-pointer"
+                        className="rounded-full bg-white/95 p-1.5 text-red-700 disabled:opacity-35 hover:bg-red-50 shadow-xs cursor-pointer"
                         title="Remove Photo"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -546,54 +625,57 @@ export function HomepageCmsEditor({ initialContent, onSaved, notify }: HomepageC
                     </div>
                   </div>
 
-                  <ImageField
-                    label="Graduation Photo Image"
-                    value={photo.src}
-                    uploading={uploadingKey === `grad-${idx}`}
-                    onChange={(url) => {
-                      const list = [...draft.graduationShowcase.photos];
-                      list[idx] = { ...list[idx], src: url };
-                      setDraft({ ...draft, graduationShowcase: { ...draft.graduationShowcase, photos: list } });
-                    }}
-                    onUpload={async (file) => {
-                      const url = await uploadMediaFile(file, photo.caption || '10th Graduation 2026', `grad-${idx}`);
-                      if (url) {
-                        setDraft((prev) => {
-                          const list = [...prev.graduationShowcase.photos];
-                          list[idx] = { ...list[idx], src: url, fallbackSrc: undefined };
-                          return { ...prev, graduationShowcase: { ...prev.graduationShowcase, photos: list } };
-                        });
-                      }
-                    }}
-                  />
+                  <div className="p-4 space-y-3">
+                    <ImageField
+                      label="Replace Photo or URL"
+                      value={photo.src}
+                      fallbackSrc={photo.fallbackSrc}
+                      uploading={uploadingKey === `grad-${idx}`}
+                      onChange={(url) => {
+                        const list = [...draft.graduationShowcase.photos];
+                        list[idx] = { ...list[idx], src: url };
+                        setDraft({ ...draft, graduationShowcase: { ...draft.graduationShowcase, photos: list } });
+                      }}
+                      onUpload={async (file) => {
+                        const url = await uploadMediaFile(file, photo.caption || '10th Graduation 2026', `grad-${idx}`);
+                        if (url) {
+                          setDraft((prev) => {
+                            const list = [...prev.graduationShowcase.photos];
+                            list[idx] = { ...list[idx], src: url, fallbackSrc: undefined };
+                            return { ...prev, graduationShowcase: { ...prev.graduationShowcase, photos: list } };
+                          });
+                        }
+                      }}
+                    />
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">Tag Label</label>
-                      <input
-                        type="text"
-                        value={photo.tag || ''}
-                        onChange={(e) => {
-                          const list = [...draft.graduationShowcase.photos];
-                          list[idx] = { ...list[idx], tag: e.target.value };
-                          setDraft({ ...draft, graduationShowcase: { ...draft.graduationShowcase, photos: list } });
-                        }}
-                        placeholder="e.g. Class of 2026"
-                        className="w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs"
-                      />
-                    </div>
-                    <div className="md:col-span-2">
-                      <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">Caption</label>
-                      <input
-                        type="text"
-                        value={photo.caption}
-                        onChange={(e) => {
-                          const list = [...draft.graduationShowcase.photos];
-                          list[idx] = { ...list[idx], caption: e.target.value, alt: e.target.value };
-                          setDraft({ ...draft, graduationShowcase: { ...draft.graduationShowcase, photos: list } });
-                        }}
-                        className="w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs"
-                      />
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">Tag</label>
+                        <input
+                          type="text"
+                          value={photo.tag || ''}
+                          onChange={(e) => {
+                            const list = [...draft.graduationShowcase.photos];
+                            list[idx] = { ...list[idx], tag: e.target.value };
+                            setDraft({ ...draft, graduationShowcase: { ...draft.graduationShowcase, photos: list } });
+                          }}
+                          placeholder="Class of 2026"
+                          className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                        />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">Caption</label>
+                        <input
+                          type="text"
+                          value={photo.caption}
+                          onChange={(e) => {
+                            const list = [...draft.graduationShowcase.photos];
+                            list[idx] = { ...list[idx], caption: e.target.value, alt: e.target.value };
+                            setDraft({ ...draft, graduationShowcase: { ...draft.graduationShowcase, photos: list } });
+                          }}
+                          className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -683,11 +765,33 @@ export function HomepageCmsEditor({ initialContent, onSaved, notify }: HomepageC
           </div>
 
           <div className="pt-4 border-t border-slate-100 space-y-3">
-            <h3 className="text-sm font-bold text-[#0B1F3A]">4 Institutional Pillars</h3>
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-[#0B1F3A]">
+                Institutional Pillars ({draft.aboutSplit.pillars.length})
+              </h3>
+              <button
+                type="button"
+                onClick={() =>
+                  setDraft({
+                    ...draft,
+                    aboutSplit: {
+                      ...draft.aboutSplit,
+                      pillars: [
+                        ...draft.aboutSplit.pillars,
+                        { eyebrow: 'New Pillar', title: 'Pillar Title', text: 'Describe this institutional strength.' },
+                      ],
+                    },
+                  })
+                }
+                className="inline-flex items-center gap-1 rounded-md bg-[#0B1F3A] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#15345C] cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5 text-[#E8C55A]" /> Add Pillar
+              </button>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {draft.aboutSplit.pillars.map((pillar, idx) => (
                 <div key={idx} className="rounded-md border border-slate-200 bg-slate-50/70 p-3.5 space-y-2">
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="flex items-center gap-2">
                     <input
                       type="text"
                       value={pillar.eyebrow}
@@ -697,7 +801,7 @@ export function HomepageCmsEditor({ initialContent, onSaved, notify }: HomepageC
                         list[idx] = { ...list[idx], eyebrow: e.target.value };
                         setDraft({ ...draft, aboutSplit: { ...draft.aboutSplit, pillars: list } });
                       }}
-                      className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold"
+                      className="flex-1 rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold"
                     />
                     <input
                       type="text"
@@ -708,8 +812,21 @@ export function HomepageCmsEditor({ initialContent, onSaved, notify }: HomepageC
                         list[idx] = { ...list[idx], title: e.target.value };
                         setDraft({ ...draft, aboutSplit: { ...draft.aboutSplit, pillars: list } });
                       }}
-                      className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold"
+                      className="flex-1 rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold"
                     />
+                    {draft.aboutSplit.pillars.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const list = draft.aboutSplit.pillars.filter((_, i) => i !== idx);
+                          setDraft({ ...draft, aboutSplit: { ...draft.aboutSplit, pillars: list } });
+                        }}
+                        className="rounded border border-red-200 bg-white p-1.5 text-red-700 hover:bg-red-50 cursor-pointer"
+                        title="Remove Pillar"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                   </div>
                   <textarea
                     rows={2}
@@ -906,9 +1023,57 @@ export function HomepageCmsEditor({ initialContent, onSaved, notify }: HomepageC
               </div>
             </div>
 
+            <div className="flex items-center justify-between pt-2">
+              <h3 className="text-sm font-bold text-[#0B1F3A]">
+                Pathway Tabs ({draft.pathways.tabs.length})
+              </h3>
+              <button
+                type="button"
+                onClick={() =>
+                  setDraft({
+                    ...draft,
+                    pathways: {
+                      ...draft.pathways,
+                      tabs: [
+                        ...draft.pathways.tabs,
+                        {
+                          id: `tab-${Date.now()}`,
+                          tabLabel: 'New Pathway',
+                          eyebrow: 'Academic Highlight',
+                          title: 'New Pathway Heading',
+                          body: 'Describe this academic pathway or opportunity for prospective students.',
+                          ctaLabel: 'Learn More',
+                          ctaUrl: '/academics',
+                          imageUrl: '/images/saut/IMG_0325-scaled.jpg',
+                          imageAlt: 'SAUT Arusha academic pathway',
+                        },
+                      ],
+                    },
+                  })
+                }
+                className="inline-flex items-center gap-1 rounded-md bg-[#0B1F3A] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#15345C] cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5 text-[#E8C55A]" /> Add Pathway Tab
+              </button>
+            </div>
+
             {draft.pathways.tabs.map((tabItem, idx) => (
               <div key={tabItem.id} className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-3">
-                <p className="text-xs font-extrabold uppercase text-[#6B1118]">Pathway Tab #{idx + 1}</p>
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-extrabold uppercase text-[#6B1118]">Pathway Tab #{idx + 1}</p>
+                  {draft.pathways.tabs.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const tabs = draft.pathways.tabs.filter((_, i) => i !== idx);
+                        setDraft({ ...draft, pathways: { ...draft.pathways, tabs } });
+                      }}
+                      className="rounded border border-red-200 bg-white px-2 py-1 text-[11px] font-bold text-red-700 hover:bg-red-50 cursor-pointer"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <input
                     type="text"

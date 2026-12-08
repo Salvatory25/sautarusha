@@ -27,6 +27,7 @@ import {
   Search,
   Save,
   Home,
+  Images,
 } from 'lucide-react';
 import { apiRequest, formatDate, setCsrfToken } from '../../lib/api';
 import { loadMergedCrmSubmissions, removeLocalCrmEntry, updateLocalCrmEntry } from '../../lib/crmClient';
@@ -48,6 +49,7 @@ import type {
 type TabId =
   | 'dashboard'
   | 'homepage'
+  | 'graduation'
   | 'submissions'
   | 'programmes'
   | 'news'
@@ -314,7 +316,7 @@ export function AdminDashboardPage() {
       } else if (currentTab === 'media') {
         const res = await apiRequest<{ media: MediaAsset[] }>('/api/v1/admin/media');
         setMedia(res.media);
-      } else if ((currentTab === 'settings' || currentTab === 'homepage') && ['super_admin', 'publisher'].includes(currentUser.role)) {
+      } else if ((currentTab === 'settings' || currentTab === 'homepage' || currentTab === 'graduation') && ['super_admin', 'publisher'].includes(currentUser.role)) {
         const res = await apiRequest<{ settings: Record<string, unknown> }>('/api/v1/admin/settings');
         setSettingsDraft(res.settings);
       } else if (currentTab === 'users' && currentUser.role === 'super_admin') {
@@ -757,6 +759,7 @@ export function AdminDashboardPage() {
   }> = [
     { id: 'dashboard', label: 'Overview', icon: LayoutDashboard, visible: true },
     { id: 'homepage', label: 'Homepage CMS', icon: Home, visible: canPublish },
+    { id: 'graduation', label: '10th Graduation Gallery', icon: Images, visible: canPublish },
     { id: 'submissions', label: 'CRM & Inquiries', icon: Inbox, visible: canPublish, badge: unreadCount },
     { id: 'programmes', label: 'Programmes', icon: GraduationCap, visible: true },
     { id: 'news', label: 'News & Articles', icon: Newspaper, visible: true },
@@ -2037,16 +2040,17 @@ export function AdminDashboardPage() {
           </div>
         )}
 
-        {/* TAB 1B: HOMEPAGE DYNAMIC CMS EDITOR */}
-        {tab === 'homepage' && canPublish && (
+        {/* TAB 1B: HOMEPAGE DYNAMIC CMS EDITOR & 10TH GRADUATION GALLERY */}
+        {(tab === 'homepage' || tab === 'graduation') && canPublish && (
           <HomepageCmsEditor
+            initialSection={tab === 'graduation' ? 'graduation' : 'hero'}
             initialContent={
               (settingsDraft.homepage_content as Partial<HomepageContent> | undefined) ||
               site?.settings?.homepage_content
             }
             onSaved={async () => {
               await refreshSite();
-              await loadTabData('homepage', user);
+              await loadTabData(tab, user);
             }}
             notify={notify}
           />
