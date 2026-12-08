@@ -240,6 +240,12 @@ export interface HomepageContent {
     secondaryCtaUrl: string;
     inquiryTitle: string;
     inquirySubtitle: string;
+    highlight1Badge?: string;
+    highlight1Text?: string;
+    highlight2Badge?: string;
+    highlight2Text?: string;
+    timeLabel?: string;
+    venueLabel?: string;
   };
   graduationShowcase: {
     enabled: boolean;

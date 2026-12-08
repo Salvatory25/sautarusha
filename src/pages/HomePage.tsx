@@ -5,18 +5,18 @@ import {
   ArrowUpRight,
   Building2,
   Calendar,
-  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
   ExternalLink,
   FileText,
   GraduationCap,
   MapPin,
   Scale,
   Compass,
-  AlertCircle,
 } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { apiRequest, formatDate, formatTsh, levelLabel } from '../lib/api';
-import { submitPublicInquiry } from '../lib/crmClient';
 import { mergeHomepageContent } from '../lib/defaultHomepageContent';
 import { FALLBACK_DIRECTOR, FALLBACK_EVENTS, FALLBACK_NEWS, FALLBACK_PROGRAMMES } from '../lib/fallbackData';
 import { SeoHead } from '../components/SeoHead';
@@ -30,6 +30,7 @@ export function HomePage() {
   const [programmes, setProgrammes] = useState<Programme[]>(FALLBACK_PROGRAMMES);
   const [progFilter, setProgFilter] = useState<string>('all');
   const [activeTabId, setActiveTabId] = useState<string>('undergraduate');
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
   const [news, setNews] = useState<NewsArticle[]>(FALLBACK_NEWS.slice(0, 3));
   const [events, setEvents] = useState<UniversityEvent[]>(FALLBACK_EVENTS.slice(0, 3));
 
@@ -44,20 +45,47 @@ export function HomePage() {
     [site?.settings?.homepage_content]
   );
 
-  // Hero Floating Quick-Admissions Inquiry Card (wired directly to CRM via submitPublicInquiry)
-  const [inquiry, setInquiry] = useState({
-    full_name: '',
-    email: '',
-    phone: '',
-    department: 'Admissions Office',
-    programme_interest: '',
-    subject: `${academicYear} Admissions Guidance Request`,
-    message: '',
-    consent: true,
-    website: '', // honeypot
-  });
-  const [inquirySubmitting, setInquirySubmitting] = useState(false);
-  const [inquiryResult, setInquiryResult] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+  const heroSlides = useMemo(
+    () => [
+      {
+        eyebrow: hp.hero.eyebrow,
+        headline: hp.hero.headline,
+        description: hp.hero.description,
+        imageUrl: hp.hero.imageUrl || '/images/saut/IMG_0325-scaled.jpg',
+        imageAlt: hp.hero.imageAlt,
+        highlight1Badge: hp.hero.highlight1Badge || '10TH CONGREGATION',
+        highlight1Text: hp.hero.highlight1Text || 'Class of 2026 · Arusha Centre',
+        highlight2Badge: hp.hero.highlight2Badge || `${academicYear} INTAKE`,
+        highlight2Text: hp.hero.highlight2Text || 'Cert · Diploma · Degree · Master’s',
+        timeLabel: hp.hero.timeLabel || '8:00 AM',
+        venueLabel: hp.hero.venueLabel || 'NGARENARO CAMPUS, ARUSHA',
+      },
+      {
+        eyebrow: `ADMISSIONS OPEN · ${academicYear}`,
+        headline: 'EMPOWERING FUTURE LEADERS IN ARUSHA',
+        description:
+          'Apply now through the Official Online Application System (OAS) for TCU-accredited Law, Accounting & Finance, Education, and Tourism & Hospitality programmes.',
+        imageUrl: '/images/saut/IMG_5839-scaled.jpg',
+        imageAlt: 'St. Augustine University of Tanzania — Arusha Centre convocation',
+        highlight1Badge: 'UNDERGRADUATE & MASTER’S',
+        highlight1Text: 'SAA01 · SAA02 · SAA03 · SAA04 · SAAM01',
+        highlight2Badge: 'EVENING PROGRAMMES',
+        highlight2Text: 'Certificates & Diplomas in Law & Business',
+        timeLabel: 'MON – FRI',
+        venueLabel: 'FATHER BABU 1 ST, NGARENARO',
+      },
+    ],
+    [hp.hero, academicYear]
+  );
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setHeroSlideIdx((prev) => (prev + 1) % heroSlides.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [heroSlides.length]);
+
+  const currentHero = heroSlides[heroSlideIdx] || heroSlides[0];
 
   useEffect(() => {
     Promise.all([
@@ -81,49 +109,6 @@ export function HomePage() {
   const activePathwayTab = useMemo(() => {
     return hp.pathways.tabs.find((t) => t.id === activeTabId) || hp.pathways.tabs[0];
   }, [hp.pathways.tabs, activeTabId]);
-
-  const handleInquirySubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!inquiry.consent) return;
-    setInquirySubmitting(true);
-    setInquiryResult(null);
-    try {
-      const res = await submitPublicInquiry({
-        full_name: inquiry.full_name,
-        email: inquiry.email,
-        phone: inquiry.phone,
-        department: inquiry.department,
-        programme_interest: inquiry.programme_interest,
-        subject: inquiry.programme_interest
-          ? `Admissions Guidance: ${inquiry.programme_interest}`
-          : inquiry.subject,
-        source: 'admissions_guidance',
-        message:
-          inquiry.message ||
-          `Prospective student inquiry regarding ${inquiry.programme_interest || inquiry.department} for ${academicYear} intake.`,
-        website: inquiry.website,
-      });
-      setInquiryResult({ type: 'ok', text: res.message });
-      setInquiry({
-        full_name: '',
-        email: '',
-        phone: '',
-        department: 'Admissions Office',
-        programme_interest: '',
-        subject: `${academicYear} Admissions Guidance Request`,
-        message: '',
-        consent: true,
-        website: '',
-      });
-    } catch (err) {
-      setInquiryResult({
-        type: 'err',
-        text: err instanceof Error ? err.message : 'Unable to send inquiry. Please check all required fields.',
-      });
-    } finally {
-      setInquirySubmitting(false);
-    }
-  };
 
   const orgJsonLd = {
     '@context': 'https://schema.org',
@@ -153,218 +138,171 @@ export function HomePage() {
       />
 
       {/* ====================================================================
-          1. HERO WITH COMPACT MOBILE ADMISSIONS GUIDANCE CARD (CMS-DYNAMIC)
+          1. UNIVERSITY CEREMONY & INSTITUTIONAL HERO BANNER (ADMIN DESIGN)
       ==================================================================== */}
-      <section className="relative w-full bg-[#0B1F3A] text-white overflow-hidden">
-        <div className="absolute inset-0">
+      <section className="relative w-full bg-gradient-to-br from-[#062C6E] via-[#0A47A9] to-[#083B92] text-white overflow-hidden">
+        {/* Subtle Geometric University Pattern Overlay */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.09]"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 20% 25%, rgba(255,255,255,0.45) 0%, transparent 45%), repeating-linear-gradient(60deg, rgba(255,255,255,0.35) 0, rgba(255,255,255,0.35) 1px, transparent 1px, transparent 36px), repeating-linear-gradient(-60deg, rgba(255,255,255,0.25) 0, rgba(255,255,255,0.25) 1px, transparent 1px, transparent 36px)',
+          }}
+        />
+
+        {/* Faint Campus Photo Backdrop Blend on Left */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-1/2 opacity-15">
           <img
-            src={hp.hero.imageUrl || '/images/saut/IMG_0325-scaled.jpg'}
-            alt={hp.hero.imageAlt}
+            src={currentHero.imageUrl}
+            alt=""
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071426]/92 via-[#0B1F3A]/80 to-[#0B1F3A]/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#062C6E]/60 via-[#0A47A9]/80 to-[#0A47A9]" />
         </div>
 
-        <div className="relative w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-7 space-y-3.5 sm:space-y-6">
-              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#E8C55A]">
-                {hp.hero.eyebrow}
+        {/* Left / Right Banner Slide Chevrons */}
+        <button
+          type="button"
+          onClick={() => setHeroSlideIdx((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
+          aria-label="Previous hero slide"
+          className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full text-white/75 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+        >
+          <ChevronLeft className="h-7 w-7" />
+        </button>
+        <button
+          type="button"
+          onClick={() => setHeroSlideIdx((prev) => (prev + 1) % heroSlides.length)}
+          aria-label="Next hero slide"
+          className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full text-white/75 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+        >
+          <ChevronRight className="h-7 w-7" />
+        </button>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-10 lg:px-14 pt-6 sm:pt-8 pb-8 sm:pb-12">
+          {/* Top Crest Identity Bar + Gold/White Square Divider Line */}
+          <div className="flex items-center gap-3.5 sm:gap-5 mb-6 sm:mb-8">
+            <div className="flex items-center gap-3 shrink-0">
+              <div className="h-11 w-11 sm:h-13 sm:w-13 rounded-full bg-white p-1 shadow-md flex items-center justify-center overflow-hidden">
+                <img
+                  src={inst?.logoUrl || '/images/saut/logo.png'}
+                  alt={inst?.shortName || 'SAUT Arusha'}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div className="leading-tight">
+                <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] text-white">
+                  ST. AUGUSTINE UNIVERSITY
+                </p>
+                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-blue-100">
+                  OF TANZANIA · ARUSHA CENTRE
+                </p>
+              </div>
+            </div>
+
+            {/* Signature Horizontal Line with Gold & White Square Accents */}
+            <div className="hidden md:flex flex-1 max-w-md items-center gap-2 ml-2" aria-hidden="true">
+              <span className="h-px flex-1 bg-white/45" />
+              <span className="h-2.5 w-2.5 bg-[#F5B400] shadow-xs" />
+              <span className="h-2.5 w-2.5 bg-white shadow-xs" />
+              <span className="h-px flex-1 bg-white/45" />
+            </div>
+          </div>
+
+          {/* Main 2-Column Hero Layout: Left Graduate Showcase Photo | Right Bold Gold & White Ceremony Typography */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+            {/* Left Column: Prominent Graduate / Campus Photo */}
+            <div className="lg:col-span-5 order-2 lg:order-1">
+              <div className="relative mx-auto max-w-md lg:max-w-none overflow-hidden rounded-lg border-2 border-white/20 shadow-[0_24px_54px_rgba(4,20,56,0.45)] bg-[#07265C]">
+                <img
+                  src={currentHero.imageUrl}
+                  alt={currentHero.imageAlt}
+                  className="w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3.2] object-cover object-top"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#062C6E]/80 to-transparent"
+                />
+              </div>
+            </div>
+
+            {/* Right Column: High-Impact Gold + White Display Typography & Info Strip */}
+            <div className="lg:col-span-7 order-1 lg:order-2 space-y-4 sm:space-y-5">
+              <div className="space-y-1">
+                <p className="text-xl sm:text-3xl lg:text-[2.5rem] font-black uppercase tracking-tight leading-none text-[#F5B400] drop-shadow-xs">
+                  {currentHero.eyebrow}
+                </p>
+                <h1 className="text-2xl sm:text-4xl lg:text-[3.25rem] font-black uppercase tracking-tight leading-[1.05] text-white drop-shadow-xs">
+                  {currentHero.headline}
+                </h1>
+              </div>
+
+              <p className="text-xs sm:text-sm text-blue-100/95 leading-relaxed max-w-2xl">
+                {currentHero.description}
               </p>
 
-              <h1 className="text-2xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.12] sm:leading-[1.08] tracking-tight text-white">
-                {hp.hero.headline}
-              </h1>
+              {/* 3-Column Event / Institutional Highlights Strip (Matches Reference Cluster + Time/Venue Row) */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-1">
+                <div className="space-y-1.5">
+                  <span className="inline-block bg-[#F5B400] text-[#062C6E] px-2.5 py-1 text-[11px] font-black uppercase tracking-wider shadow-xs">
+                    {currentHero.highlight1Badge}
+                  </span>
+                  <p className="text-xs sm:text-[13px] font-semibold text-white leading-snug">
+                    {currentHero.highlight1Text}
+                  </p>
+                </div>
 
-              <p className="text-xs sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-                {hp.hero.description}
-              </p>
+                <div className="space-y-1.5">
+                  <span className="inline-block bg-[#F5B400] text-[#062C6E] px-2.5 py-1 text-[11px] font-black uppercase tracking-wider shadow-xs">
+                    {currentHero.highlight2Badge}
+                  </span>
+                  <p className="text-xs sm:text-[13px] font-semibold text-white leading-snug">
+                    {currentHero.highlight2Text}
+                  </p>
+                </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1">
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-white">
+                    <Clock className="h-4 w-4 text-[#F5B400] shrink-0" />
+                    <span>{currentHero.timeLabel}</span>
+                  </div>
+                  <div className="inline-block rounded-md bg-white px-3 py-1.5 text-[#062C6E] shadow-xs">
+                    <p className="text-[9px] font-black uppercase tracking-widest text-[#0A47A9]">VENUE:</p>
+                    <p className="text-[11px] font-extrabold uppercase leading-tight">
+                      {currentHero.venueLabel}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Clean Institutional Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 {hp.hero.primaryCtaExternal || /^https?:\/\//i.test(hp.hero.primaryCtaUrl) ? (
                   <a
                     href={hp.hero.primaryCtaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-[1%] bg-white px-4 py-2.5 sm:px-6 sm:py-3 text-xs font-bold text-[#0B1F3A] hover:bg-[#F6F7F9] transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 rounded-sm bg-[#F5B400] px-5 py-2.5 sm:px-6 sm:py-3 text-xs font-extrabold uppercase tracking-wide text-[#062C6E] hover:bg-[#ffd046] transition-colors shadow-sm"
                   >
                     {hp.hero.primaryCtaLabel}
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#6B1118]" />
+                    <ArrowUpRight className="h-4 w-4" />
                   </a>
                 ) : (
                   <Link
                     to={hp.hero.primaryCtaUrl}
-                    className="inline-flex items-center gap-1.5 rounded-[1%] bg-white px-4 py-2.5 sm:px-6 sm:py-3 text-xs font-bold text-[#0B1F3A] hover:bg-[#F6F7F9] transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 rounded-sm bg-[#F5B400] px-5 py-2.5 sm:px-6 sm:py-3 text-xs font-extrabold uppercase tracking-wide text-[#062C6E] hover:bg-[#ffd046] transition-colors shadow-sm"
                   >
                     {hp.hero.primaryCtaLabel}
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#6B1118]" />
+                    <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 )}
                 <Link
                   to={hp.hero.secondaryCtaUrl || '/academics'}
-                  className="inline-flex items-center gap-1.5 rounded-[1%] border border-white/35 bg-white/10 backdrop-blur-xs px-4 py-2.5 sm:px-6 sm:py-3 text-xs font-bold text-white hover:bg-white/20 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-white/40 bg-white/10 backdrop-blur-xs px-5 py-2.5 sm:px-6 sm:py-3 text-xs font-extrabold uppercase tracking-wide text-white hover:bg-white/20 transition-colors"
                 >
                   {hp.hero.secondaryCtaLabel}
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
-              </div>
-            </div>
-
-            {/* Right Admissions Inquiry Card — Compact 2x2 Layout on Mobile, Full Stamp Card on Desktop */}
-            <div className="lg:col-span-5">
-              <div className="drop-shadow-[0_18px_36px_rgba(7,20,38,0.40)] max-w-md mx-auto lg:max-w-none">
-                <div className="stamp-card text-[#141A24] p-4 sm:p-7 lg:p-8">
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-sm sm:text-lg font-bold text-[#0B1F3A]">{hp.hero.inquiryTitle}</h2>
-                    <span className="rounded bg-[#F6F7F9] px-2 py-0.5 text-[10px] font-bold text-[#6B1118] shrink-0">
-                      {academicYear}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-slate-500 leading-snug">
-                    {hp.hero.inquirySubtitle}
-                  </p>
-
-                  <form onSubmit={handleInquirySubmit} className="mt-3 sm:mt-5 space-y-2.5 sm:space-y-3.5">
-                    <input
-                      type="text"
-                      name="website"
-                      value={inquiry.website}
-                      onChange={(e) => setInquiry({ ...inquiry, website: e.target.value })}
-                      tabIndex={-1}
-                      autoComplete="off"
-                      className="hidden"
-                      aria-hidden="true"
-                    />
-
-                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
-                      <div>
-                        <label htmlFor="hero-name" className="sr-only">Full Name</label>
-                        <input
-                          id="hero-name"
-                          type="text"
-                          required
-                          minLength={2}
-                          placeholder="Full name *"
-                          value={inquiry.full_name}
-                          onChange={(e) => setInquiry({ ...inquiry, full_name: e.target.value })}
-                          className="w-full border-b border-slate-300 bg-transparent py-1.5 sm:py-2 text-[11px] sm:text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#6B1118] focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="hero-phone" className="sr-only">Phone Number</label>
-                        <input
-                          id="hero-phone"
-                          type="tel"
-                          placeholder="Phone (+255...)"
-                          value={inquiry.phone}
-                          onChange={(e) => setInquiry({ ...inquiry, phone: e.target.value })}
-                          className="w-full border-b border-slate-300 bg-transparent py-1.5 sm:py-2 text-[11px] sm:text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#6B1118] focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
-                      <div>
-                        <label htmlFor="hero-email" className="sr-only">Email Address</label>
-                        <input
-                          id="hero-email"
-                          type="email"
-                          required
-                          placeholder="Email address *"
-                          value={inquiry.email}
-                          onChange={(e) => setInquiry({ ...inquiry, email: e.target.value })}
-                          className="w-full border-b border-slate-300 bg-transparent py-1.5 sm:py-2 text-[11px] sm:text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#6B1118] focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="hero-interest" className="sr-only">Course / Department</label>
-                        <select
-                          id="hero-interest"
-                          value={inquiry.programme_interest}
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            const matched = programmes.find(
-                              (p) => (p.tcu_code ? `${p.title} (${p.tcu_code})` : p.title) === val
-                            );
-                            setInquiry({
-                              ...inquiry,
-                              programme_interest: val,
-                              department: matched?.department_name || 'Admissions Office',
-                            });
-                          }}
-                          className="w-full border-b border-slate-300 bg-transparent py-1.5 sm:py-2 text-[11px] sm:text-xs text-slate-700 focus:border-[#6B1118] focus:outline-none"
-                        >
-                          <option value="">Select Course / General</option>
-                          {programmes.map((p) => {
-                            const label = p.tcu_code ? `${p.title} (${p.tcu_code})` : p.title;
-                            return (
-                              <option key={p.slug} value={label}>
-                                {p.tcu_code ? `${p.code} (${p.tcu_code})` : p.title}
-                              </option>
-                            );
-                          })}
-                        </select>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label htmlFor="hero-msg" className="sr-only">Your Question</label>
-                      <textarea
-                        id="hero-msg"
-                        rows={2}
-                        required
-                        minLength={10}
-                        placeholder="How can our admissions team help you? *"
-                        value={inquiry.message}
-                        onChange={(e) => setInquiry({ ...inquiry, message: e.target.value })}
-                        className="w-full border-b border-slate-300 bg-transparent py-1.5 sm:py-2 text-[11px] sm:text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#6B1118] focus:outline-none resize-none"
-                      />
-                    </div>
-
-                    <label className="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-500 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={inquiry.consent}
-                        onChange={(e) => setInquiry({ ...inquiry, consent: e.target.checked })}
-                        required
-                        className="mt-0.5 rounded-[1%] border-slate-300 accent-[#6B1118]"
-                      />
-                      <span>
-                        I agree to the{' '}
-                        <Link to="/privacy-policy" className="underline text-[#0B1F3A] font-medium">
-                          Privacy Policy
-                        </Link>
-                        .
-                      </span>
-                    </label>
-
-                    {inquiryResult && (
-                      <div
-                        role="status"
-                        className={`flex items-start gap-2 rounded-[1%] p-2 text-[11px] ${
-                          inquiryResult.type === 'ok'
-                            ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
-                            : 'bg-red-50 text-red-900 border border-red-200'
-                        }`}
-                      >
-                        {inquiryResult.type === 'ok' ? (
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-                        ) : (
-                          <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-                        )}
-                        <span>{inquiryResult.text}</span>
-                      </div>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={inquirySubmitting}
-                      className="w-full rounded-[1%] bg-[#6B1118] py-2 sm:py-3 text-xs font-bold text-white hover:bg-[#83161F] disabled:opacity-60 transition-colors"
-                    >
-                      {inquirySubmitting ? 'Sending Inquiry...' : 'Submit Inquiry'}
-                    </button>
-                  </form>
-                </div>
               </div>
             </div>
           </div>

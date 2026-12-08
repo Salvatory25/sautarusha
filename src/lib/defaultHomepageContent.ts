@@ -2,10 +2,10 @@ import type { HomepageContent } from '../types';
 
 export const DEFAULT_HOMEPAGE_CONTENT: HomepageContent = {
   hero: {
-    eyebrow: 'St. Augustine University of Tanzania · Arusha Centre',
-    headline: 'Empowering Future Leaders Through Academic Excellence.',
+    eyebrow: 'WELCOME TO THE',
+    headline: '10TH GRADUATION CEREMONY 2026',
     description:
-      'Delivering accredited, value-based university education in Law, Accounting & Finance, Education, and Tourism & Hospitality Management in Arusha City. Admissions for 2026/2027 are open.',
+      'St. Augustine University of Tanzania — Arusha Centre celebrates academic excellence in Law, Accounting & Finance, Education, and Tourism & Hospitality Management.',
     imageUrl: '/images/saut/IMG_0325-scaled.jpg',
     imageAlt: 'Graduating scholars of St. Augustine University of Tanzania — Arusha Centre',
     primaryCtaLabel: 'Apply Online (OAS)',
@@ -16,6 +16,12 @@ export const DEFAULT_HOMEPAGE_CONTENT: HomepageContent = {
     inquiryTitle: 'Request Admissions Guidance',
     inquirySubtitle:
       'Questions on entry requirements, fees, or courses? Message our Admissions Desk directly.',
+    highlight1Badge: '10TH CONGREGATION',
+    highlight1Text: 'Class of 2026 · Arusha Centre',
+    highlight2Badge: '2026/2027 INTAKE',
+    highlight2Text: 'Cert · Diploma · Degree · Master’s',
+    timeLabel: '8:00 AM',
+    venueLabel: 'NGARENARO CAMPUS, ARUSHA',
   },
   graduationShowcase: {
     enabled: true,

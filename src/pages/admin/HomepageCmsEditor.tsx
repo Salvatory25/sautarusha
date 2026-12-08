@@ -321,20 +321,62 @@ export function HomepageCmsEditor({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Inquiry Card Heading</label>
+              <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Highlight 1 Badge (Gold)</label>
               <input
                 type="text"
-                value={draft.hero.inquiryTitle}
-                onChange={(e) => setDraft({ ...draft, hero: { ...draft.hero, inquiryTitle: e.target.value } })}
+                value={draft.hero.highlight1Badge || ''}
+                onChange={(e) => setDraft({ ...draft, hero: { ...draft.hero, highlight1Badge: e.target.value } })}
+                placeholder="e.g. 10TH CONGREGATION"
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Inquiry Card Subtitle</label>
+              <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Highlight 1 Details</label>
               <input
                 type="text"
-                value={draft.hero.inquirySubtitle}
-                onChange={(e) => setDraft({ ...draft, hero: { ...draft.hero, inquirySubtitle: e.target.value } })}
+                value={draft.hero.highlight1Text || ''}
+                onChange={(e) => setDraft({ ...draft, hero: { ...draft.hero, highlight1Text: e.target.value } })}
+                placeholder="e.g. Class of 2026 · Arusha Centre"
+                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Highlight 2 Badge (Gold)</label>
+              <input
+                type="text"
+                value={draft.hero.highlight2Badge || ''}
+                onChange={(e) => setDraft({ ...draft, hero: { ...draft.hero, highlight2Badge: e.target.value } })}
+                placeholder="e.g. 2026/2027 INTAKE"
+                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Highlight 2 Details</label>
+              <input
+                type="text"
+                value={draft.hero.highlight2Text || ''}
+                onChange={(e) => setDraft({ ...draft, hero: { ...draft.hero, highlight2Text: e.target.value } })}
+                placeholder="e.g. Cert · Diploma · Degree · Master's"
+                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Time / Schedule Label</label>
+              <input
+                type="text"
+                value={draft.hero.timeLabel || ''}
+                onChange={(e) => setDraft({ ...draft, hero: { ...draft.hero, timeLabel: e.target.value } })}
+                placeholder="e.g. 8:00 AM"
+                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Venue Pill Text</label>
+              <input
+                type="text"
+                value={draft.hero.venueLabel || ''}
+                onChange={(e) => setDraft({ ...draft, hero: { ...draft.hero, venueLabel: e.target.value } })}
+                placeholder="e.g. NGARENARO CAMPUS, ARUSHA"
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
