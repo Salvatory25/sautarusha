@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -6,8 +6,6 @@ import {
   ChevronRight,
   GraduationCap,
   Maximize2,
-  Pause,
-  Play,
   X,
 } from 'lucide-react';
 
@@ -94,10 +92,8 @@ export function GraduationShowcaseSection({
   const total = slides.length;
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
-  const touchStartX = useRef<number | null>(null);
 
   const goNext = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % total);
@@ -107,12 +103,12 @@ export function GraduationShowcaseSection({
     setActiveIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  // Smooth auto-sliding (pauses on hover, manual pause, or open lightbox)
+  // Continuous automatic sliding
   useEffect(() => {
-    if (isPaused || lightboxOpen || total <= 1) return;
+    if (lightboxOpen || total <= 1) return;
     const timer = window.setInterval(goNext, autoPlayMs);
     return () => window.clearInterval(timer);
-  }, [isPaused, lightboxOpen, total, autoPlayMs, goNext]);
+  }, [lightboxOpen, total, autoPlayMs, goNext]);
 
   // Keyboard navigation when lightbox is open
   useEffect(() => {
@@ -125,20 +121,6 @@ export function GraduationShowcaseSection({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [lightboxOpen, goNext, goPrev]);
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) goNext();
-      else goPrev();
-    }
-    touchStartX.current = null;
-  };
 
   const getSlideSrc = (slide: GraduationPhoto) => {
     if (failedSrcs[slide.id] && slide.fallbackSrc) return slide.fallbackSrc;
@@ -165,16 +147,8 @@ export function GraduationShowcaseSection({
           {/* ==============================================================
               LEFT: 3D STACKED / COVERFLOW PORTRAIT PHOTO SLIDER
           ============================================================== */}
-          <div
-            className="lg:col-span-6 flex flex-col items-center"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-          >
-            <div
-              className="relative w-full max-w-[460px] h-[380px] sm:h-[450px] flex items-center justify-center select-none"
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-            >
+          <div className="lg:col-span-6 flex flex-col items-center">
+            <div className="relative w-full max-w-[460px] h-[380px] sm:h-[450px] flex items-center justify-center select-none">
               {slides.map((slide, idx) => {
                 const isActive = idx === activeIndex;
                 const isPrev = idx === prevIndex && total > 1;
@@ -188,39 +162,30 @@ export function GraduationShowcaseSection({
                     'opacity-100 scale-100 translate-x-0 z-20 cursor-pointer shadow-[0_24px_54px_rgba(11,31,58,0.24)]';
                 } else if (isPrev) {
                   positionClasses =
-                    'opacity-80 scale-[0.84] -translate-x-[48%] sm:-translate-x-[54%] z-10 cursor-pointer hover:opacity-95 shadow-lg';
+                    'opacity-80 scale-[0.84] -translate-x-[48%] sm:-translate-x-[54%] z-10 pointer-events-none shadow-lg';
                 } else if (isNext) {
                   positionClasses =
-                    'opacity-80 scale-[0.84] translate-x-[48%] sm:translate-x-[54%] z-10 cursor-pointer hover:opacity-95 shadow-lg';
+                    'opacity-80 scale-[0.84] translate-x-[48%] sm:translate-x-[54%] z-10 pointer-events-none shadow-lg';
                 }
 
                 return (
                   <div
                     key={slide.id}
-                    role="button"
-                    tabIndex={isActive || isPrev || isNext ? 0 : -1}
-                    aria-label={
+                    role={isActive ? 'button' : undefined}
+                    tabIndex={isActive ? 0 : -1}
+                    aria-label={isActive ? `View full photo: ${slide.caption}` : undefined}
+                    aria-hidden={!isActive ? true : undefined}
+                    onClick={isActive ? () => setLightboxOpen(true) : undefined}
+                    onKeyDown={
                       isActive
-                        ? `View full photo: ${slide.caption}`
-                        : isPrev
-                          ? 'Previous graduation photo'
-                          : isNext
-                            ? 'Next graduation photo'
-                            : slide.caption
+                        ? (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setLightboxOpen(true);
+                            }
+                          }
+                        : undefined
                     }
-                    onClick={() => {
-                      if (isActive) setLightboxOpen(true);
-                      else if (isPrev) goPrev();
-                      else if (isNext) goNext();
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        if (isActive) setLightboxOpen(true);
-                        else if (isPrev) goPrev();
-                        else if (isNext) goNext();
-                      }
-                    }}
                     className={`group absolute w-[225px] sm:w-[275px] md:w-[295px] aspect-[3/4] overflow-hidden bg-[#F6F7F9] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${positionClasses}`}
                   >
                     <img
@@ -271,55 +236,6 @@ export function GraduationShowcaseSection({
                 aria-hidden="true"
                 className="pointer-events-none absolute top-4 sm:top-5 right-[calc(50%-130px)] sm:right-[calc(50%-160px)] md:right-[calc(50%-170px)] z-30 h-4 w-4 rounded-full bg-[#0B1F3A] ring-4 ring-white shadow-sm"
               />
-            </div>
-
-            {/* Clean Slider Controls Row */}
-            <div className="mt-5 flex items-center gap-4">
-              <button
-                type="button"
-                onClick={goPrev}
-                aria-label="Previous graduation photo"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#ECEEF3] bg-white text-[#0B1F3A] hover:border-[#6B1118] hover:bg-[#6B1118] hover:text-white transition-colors shadow-xs cursor-pointer"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Select graduation photo">
-                {slides.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === activeIndex}
-                    aria-label={`Slide ${idx + 1}: ${slide.caption}`}
-                    onClick={() => setActiveIndex(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === activeIndex
-                        ? 'w-7 bg-[#6B1118]'
-                        : 'w-2 bg-slate-300 hover:bg-[#0B1F3A]/50'
-                    }`}
-                  />
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={goNext}
-                aria-label="Next graduation photo"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#ECEEF3] bg-white text-[#0B1F3A] hover:border-[#6B1118] hover:bg-[#6B1118] hover:text-white transition-colors shadow-xs cursor-pointer"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsPaused((p) => !p)}
-                aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:text-[#0B1F3A] transition-colors cursor-pointer"
-                title={isPaused ? 'Play slideshow' : 'Pause slideshow'}
-              >
-                {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-              </button>
             </div>
           </div>
 
