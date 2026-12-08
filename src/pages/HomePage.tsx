@@ -19,6 +19,7 @@ import { apiRequest, formatDate, formatTsh, levelLabel } from '../lib/api';
 import { submitPublicInquiry } from '../lib/crmClient';
 import { FALLBACK_DIRECTOR, FALLBACK_EVENTS, FALLBACK_NEWS, FALLBACK_PROGRAMMES } from '../lib/fallbackData';
 import { SeoHead } from '../components/SeoHead';
+import { GraduationShowcaseSection } from '../components/GraduationShowcaseSection';
 import type { NewsArticle, Programme, UniversityEvent } from '../types';
 
 const DEPT_ICONS = [Scale, Building2, GraduationCap, Compass];
@@ -348,6 +349,11 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ====================================================================
+          1B. 10TH GRADUATION CEREMONY 2026 — SLIDING PHOTO SHOWCASE
+      ==================================================================== */}
+      <GraduationShowcaseSection />
 
       {/* ====================================================================
           2. ABOUT SPLIT + COMPACT 2x2 MOBILE PILLARS (MISSION, VISION, VALUES, LOCATION)
