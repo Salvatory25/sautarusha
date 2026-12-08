@@ -194,11 +194,132 @@ export interface CrmSubmission {
   updated_at?: string;
 }
 
+export interface GraduationPhotoItem {
+  id: string;
+  src: string;
+  fallbackSrc?: string;
+  alt: string;
+  caption: string;
+  tag?: string;
+}
+
+export interface HomepagePillar {
+  eyebrow: string;
+  title: string;
+  text: string;
+}
+
+export interface HomepageStat {
+  value: string;
+  label: string;
+}
+
+export interface HomepagePathwayTab {
+  id: string;
+  tabLabel: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  ctaLabel: string;
+  ctaUrl: string;
+  imageUrl: string;
+  imageAlt: string;
+}
+
+export interface HomepageContent {
+  hero: {
+    eyebrow: string;
+    headline: string;
+    description: string;
+    imageUrl: string;
+    imageAlt: string;
+    primaryCtaLabel: string;
+    primaryCtaUrl: string;
+    primaryCtaExternal?: boolean;
+    secondaryCtaLabel: string;
+    secondaryCtaUrl: string;
+    inquiryTitle: string;
+    inquirySubtitle: string;
+  };
+  graduationShowcase: {
+    enabled: boolean;
+    badge: string;
+    heading: string;
+    description: string;
+    ctaLabel: string;
+    ctaUrl: string;
+    autoPlayMs: number;
+    photos: GraduationPhotoItem[];
+  };
+  aboutSplit: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    ctaLabel: string;
+    ctaUrl: string;
+    imageUrl: string;
+    imageAlt: string;
+    quoteBox: string;
+    pillars: HomepagePillar[];
+  };
+  metricsBanner: {
+    eyebrow: string;
+    heading: string;
+    stats: HomepageStat[];
+    pdfLabel: string;
+    pdfSublabel: string;
+    pdfUrl: string;
+  };
+  programmesSection: {
+    eyebrow: string;
+    heading: string;
+    ctaLabel: string;
+  };
+  pathways: {
+    eyebrow: string;
+    heading: string;
+    tabs: HomepagePathwayTab[];
+    industrySplit: {
+      eyebrow: string;
+      title: string;
+      body: string;
+      ctaLabel: string;
+      ctaUrl: string;
+      imageUrl: string;
+      imageAlt: string;
+    };
+  };
+  directorSection: {
+    eyebrow: string;
+    heading: string;
+    quoteOverride: string;
+    pdfLabel: string;
+    pdfUrl: string;
+  };
+  portalsSection: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    imageUrl: string;
+    imageAlt: string;
+  };
+  departmentsSection: {
+    eyebrow: string;
+    heading: string;
+  };
+  newsSection: {
+    heading: string;
+    subtitle: string;
+    ctaLabel: string;
+  };
+}
+
 export interface SiteData {
   settings: {
     institution: InstitutionSettings;
     hero_slides: HeroSlide[];
     external_services: ExternalService[];
+    homepage_content?: Partial<HomepageContent>;
   };
   director: LeadershipProfile | null;
   departments: Department[];

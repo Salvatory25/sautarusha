@@ -26,14 +26,17 @@ import {
   MessageCircle,
   Search,
   Save,
+  Home,
 } from 'lucide-react';
 import { apiRequest, formatDate, setCsrfToken } from '../../lib/api';
 import { loadMergedCrmSubmissions, removeLocalCrmEntry, updateLocalCrmEntry } from '../../lib/crmClient';
 import { useSite } from '../../context/SiteContext';
 import { AdminAuthView } from './AdminAuthView';
+import { HomepageCmsEditor } from './HomepageCmsEditor';
 import type {
   CmsUser,
   CrmSubmission,
+  HomepageContent,
   LeadershipProfile,
   NewsArticle,
   Programme,
@@ -44,6 +47,7 @@ import type {
 
 type TabId =
   | 'dashboard'
+  | 'homepage'
   | 'submissions'
   | 'programmes'
   | 'news'
@@ -310,7 +314,7 @@ export function AdminDashboardPage() {
       } else if (currentTab === 'media') {
         const res = await apiRequest<{ media: MediaAsset[] }>('/api/v1/admin/media');
         setMedia(res.media);
-      } else if (currentTab === 'settings' && currentUser.role === 'super_admin') {
+      } else if ((currentTab === 'settings' || currentTab === 'homepage') && ['super_admin', 'publisher'].includes(currentUser.role)) {
         const res = await apiRequest<{ settings: Record<string, unknown> }>('/api/v1/admin/settings');
         setSettingsDraft(res.settings);
       } else if (currentTab === 'users' && currentUser.role === 'super_admin') {
@@ -752,6 +756,7 @@ export function AdminDashboardPage() {
     badge?: number;
   }> = [
     { id: 'dashboard', label: 'Overview', icon: LayoutDashboard, visible: true },
+    { id: 'homepage', label: 'Homepage CMS', icon: Home, visible: canPublish },
     { id: 'submissions', label: 'CRM & Inquiries', icon: Inbox, visible: canPublish, badge: unreadCount },
     { id: 'programmes', label: 'Programmes', icon: GraduationCap, visible: true },
     { id: 'news', label: 'News & Articles', icon: Newspaper, visible: true },
@@ -2030,6 +2035,21 @@ export function AdminDashboardPage() {
               ))}
             </div>
           </div>
+        )}
+
+        {/* TAB 1B: HOMEPAGE DYNAMIC CMS EDITOR */}
+        {tab === 'homepage' && canPublish && (
+          <HomepageCmsEditor
+            initialContent={
+              (settingsDraft.homepage_content as Partial<HomepageContent> | undefined) ||
+              site?.settings?.homepage_content
+            }
+            onSaved={async () => {
+              await refreshSite();
+              await loadTabData('homepage', user);
+            }}
+            notify={notify}
+          />
         )}
 
         {/* TAB 10: DYNAMIC SITE SETTINGS (SUPER ADMIN) */}

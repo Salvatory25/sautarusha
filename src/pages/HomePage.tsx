@@ -17,6 +17,7 @@ import {
 import { useSite } from '../context/SiteContext';
 import { apiRequest, formatDate, formatTsh, levelLabel } from '../lib/api';
 import { submitPublicInquiry } from '../lib/crmClient';
+import { mergeHomepageContent } from '../lib/defaultHomepageContent';
 import { FALLBACK_DIRECTOR, FALLBACK_EVENTS, FALLBACK_NEWS, FALLBACK_PROGRAMMES } from '../lib/fallbackData';
 import { SeoHead } from '../components/SeoHead';
 import { GraduationShowcaseSection } from '../components/GraduationShowcaseSection';
@@ -28,9 +29,20 @@ export function HomePage() {
   const { site } = useSite();
   const [programmes, setProgrammes] = useState<Programme[]>(FALLBACK_PROGRAMMES);
   const [progFilter, setProgFilter] = useState<string>('all');
-  const [activeTab, setActiveTab] = useState<'undergraduate' | 'evening' | 'fees'>('undergraduate');
+  const [activeTabId, setActiveTabId] = useState<string>('undergraduate');
   const [news, setNews] = useState<NewsArticle[]>(FALLBACK_NEWS.slice(0, 3));
   const [events, setEvents] = useState<UniversityEvent[]>(FALLBACK_EVENTS.slice(0, 3));
+
+  const inst = site?.settings?.institution;
+  const director = site?.director || FALLBACK_DIRECTOR;
+  const departments = site?.departments || [];
+  const services = site?.settings?.external_services || [];
+  const academicYear = inst?.academicYear || '2026/2027';
+
+  const hp = useMemo(
+    () => mergeHomepageContent(site?.settings?.homepage_content),
+    [site?.settings?.homepage_content]
+  );
 
   // Hero Floating Quick-Admissions Inquiry Card (wired directly to CRM via submitPublicInquiry)
   const [inquiry, setInquiry] = useState({
@@ -39,18 +51,13 @@ export function HomePage() {
     phone: '',
     department: 'Admissions Office',
     programme_interest: '',
-    subject: '2026/2027 Admissions Guidance Request',
+    subject: `${academicYear} Admissions Guidance Request`,
     message: '',
     consent: true,
     website: '', // honeypot
   });
   const [inquirySubmitting, setInquirySubmitting] = useState(false);
   const [inquiryResult, setInquiryResult] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
-
-  const inst = site?.settings?.institution;
-  const director = site?.director || FALLBACK_DIRECTOR;
-  const departments = site?.departments || [];
-  const services = site?.settings?.external_services || [];
 
   useEffect(() => {
     Promise.all([
@@ -71,6 +78,10 @@ export function HomePage() {
     return list.slice(0, 6);
   }, [programmes, progFilter]);
 
+  const activePathwayTab = useMemo(() => {
+    return hp.pathways.tabs.find((t) => t.id === activeTabId) || hp.pathways.tabs[0];
+  }, [hp.pathways.tabs, activeTabId]);
+
   const handleInquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!inquiry.consent) return;
@@ -89,7 +100,7 @@ export function HomePage() {
         source: 'admissions_guidance',
         message:
           inquiry.message ||
-          `Prospective student inquiry regarding ${inquiry.programme_interest || inquiry.department} for 2026/2027 intake.`,
+          `Prospective student inquiry regarding ${inquiry.programme_interest || inquiry.department} for ${academicYear} intake.`,
         website: inquiry.website,
       });
       setInquiryResult({ type: 'ok', text: res.message });
@@ -99,7 +110,7 @@ export function HomePage() {
         phone: '',
         department: 'Admissions Office',
         programme_interest: '',
-        subject: '2026/2027 Admissions Guidance Request',
+        subject: `${academicYear} Admissions Guidance Request`,
         message: '',
         consent: true,
         website: '',
@@ -117,16 +128,16 @@ export function HomePage() {
   const orgJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollegeOrUniversity',
-    name: 'St. Augustine University of Tanzania — Arusha Centre',
-    alternateName: 'SAUT Arusha',
+    name: inst?.name || 'St. Augustine University of Tanzania — Arusha Centre',
+    alternateName: inst?.shortName || 'SAUT Arusha',
     url: 'https://sautarusha.ac.tz/',
-    logo: 'https://sautarusha.ac.tz/images/saut/logo.png',
+    logo: `https://sautarusha.ac.tz${inst?.logoUrl || '/images/saut/logo.png'}`,
     email: inst?.emailGeneral || 'sautarusha@saut.ac.tz',
     telephone: inst?.phones?.[0] || '+255 768 669 696',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Ngarenaro Area, Father Babu 1 Street',
-      postOfficeBoxNumber: 'P.O. Box 12385',
+      streetAddress: inst?.physicalAddress || 'Ngarenaro Area, Father Babu 1 Street',
+      postOfficeBoxNumber: inst?.postalAddress || 'P.O. Box 12385',
       addressLocality: 'Arusha',
       addressCountry: 'TZ',
     },
@@ -135,20 +146,20 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="SAUT Arusha — St. Augustine University of Tanzania, Arusha Centre"
-        description="Official website of St. Augustine University of Tanzania (SAUT) — Arusha Centre. Explore accredited Certificate, Diploma, Undergraduate, and Master's programmes and apply for 2026/2027 admissions."
+        title={`${inst?.shortName || 'SAUT Arusha'} — ${inst?.name || 'St. Augustine University of Tanzania, Arusha Centre'}`}
+        description={hp.hero.description}
         path="/"
         jsonLd={orgJsonLd}
       />
 
       {/* ====================================================================
-          1. HERO WITH COMPACT MOBILE ADMISSIONS GUIDANCE CARD (CRM-CONNECTED)
+          1. HERO WITH COMPACT MOBILE ADMISSIONS GUIDANCE CARD (CMS-DYNAMIC)
       ==================================================================== */}
       <section className="relative w-full bg-[#0B1F3A] text-white overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/images/saut/IMG_0325-scaled.jpg"
-            alt="Graduating scholars of St. Augustine University of Tanzania — Arusha Centre"
+            src={hp.hero.imageUrl || '/images/saut/IMG_0325-scaled.jpg'}
+            alt={hp.hero.imageAlt}
             className="h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#071426]/92 via-[#0B1F3A]/80 to-[#0B1F3A]/60" />
@@ -158,32 +169,42 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7 space-y-3.5 sm:space-y-6">
               <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#E8C55A]">
-                St. Augustine University of Tanzania · Arusha Centre
+                {hp.hero.eyebrow}
               </p>
 
               <h1 className="text-2xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.12] sm:leading-[1.08] tracking-tight text-white">
-                Empowering Future Leaders Through Academic Excellence.
+                {hp.hero.headline}
               </h1>
 
               <p className="text-xs sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-                Delivering accredited, value-based university education in Law, Accounting &amp; Finance, Education, and Tourism &amp; Hospitality Management in Arusha City. Admissions for {inst?.academicYear || '2026/2027'} are open.
+                {hp.hero.description}
               </p>
 
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1">
-                <a
-                  href="https://oas.sautarusha.ac.tz/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[1%] bg-white px-4 py-2.5 sm:px-6 sm:py-3 text-xs font-bold text-[#0B1F3A] hover:bg-[#F6F7F9] transition-colors shadow-sm"
-                >
-                  Apply Online (OAS)
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#6B1118]" />
-                </a>
+                {hp.hero.primaryCtaExternal || /^https?:\/\//i.test(hp.hero.primaryCtaUrl) ? (
+                  <a
+                    href={hp.hero.primaryCtaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-[1%] bg-white px-4 py-2.5 sm:px-6 sm:py-3 text-xs font-bold text-[#0B1F3A] hover:bg-[#F6F7F9] transition-colors shadow-sm"
+                  >
+                    {hp.hero.primaryCtaLabel}
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#6B1118]" />
+                  </a>
+                ) : (
+                  <Link
+                    to={hp.hero.primaryCtaUrl}
+                    className="inline-flex items-center gap-1.5 rounded-[1%] bg-white px-4 py-2.5 sm:px-6 sm:py-3 text-xs font-bold text-[#0B1F3A] hover:bg-[#F6F7F9] transition-colors shadow-sm"
+                  >
+                    {hp.hero.primaryCtaLabel}
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#6B1118]" />
+                  </Link>
+                )}
                 <Link
-                  to="/academics"
+                  to={hp.hero.secondaryCtaUrl || '/academics'}
                   className="inline-flex items-center gap-1.5 rounded-[1%] border border-white/35 bg-white/10 backdrop-blur-xs px-4 py-2.5 sm:px-6 sm:py-3 text-xs font-bold text-white hover:bg-white/20 transition-colors"
                 >
-                  Explore Programmes
+                  {hp.hero.secondaryCtaLabel}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -194,13 +215,13 @@ export function HomePage() {
               <div className="drop-shadow-[0_18px_36px_rgba(7,20,38,0.40)] max-w-md mx-auto lg:max-w-none">
                 <div className="stamp-card text-[#141A24] p-4 sm:p-7 lg:p-8">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-sm sm:text-lg font-bold text-[#0B1F3A]">Request Admissions Guidance</h2>
+                    <h2 className="text-sm sm:text-lg font-bold text-[#0B1F3A]">{hp.hero.inquiryTitle}</h2>
                     <span className="rounded bg-[#F6F7F9] px-2 py-0.5 text-[10px] font-bold text-[#6B1118] shrink-0">
-                      {inst?.academicYear || '2026/2027'}
+                      {academicYear}
                     </span>
                   </div>
                   <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-slate-500 leading-snug">
-                    Questions on entry requirements, fees, or courses? Message our Admissions Desk directly.
+                    {hp.hero.inquirySubtitle}
                   </p>
 
                   <form onSubmit={handleInquirySubmit} className="mt-3 sm:mt-5 space-y-2.5 sm:space-y-3.5">
@@ -351,32 +372,108 @@ export function HomePage() {
       </section>
 
       {/* ====================================================================
-          1B. 10TH GRADUATION CEREMONY 2026 — SLIDING PHOTO SHOWCASE
+          1B. 10TH GRADUATION CEREMONY 2026 — SLIDING PHOTO SHOWCASE (CMS-DYNAMIC)
       ==================================================================== */}
-      <GraduationShowcaseSection />
+      {hp.graduationShowcase.enabled !== false && (
+        <GraduationShowcaseSection
+          badge={hp.graduationShowcase.badge}
+          heading={hp.graduationShowcase.heading}
+          description={hp.graduationShowcase.description}
+          ctaLabel={hp.graduationShowcase.ctaLabel}
+          ctaUrl={hp.graduationShowcase.ctaUrl || undefined}
+          photos={hp.graduationShowcase.photos}
+          autoPlayMs={hp.graduationShowcase.autoPlayMs || 4500}
+        />
+      )}
 
       {/* ====================================================================
-          2. ABOUT SPLIT + COMPACT 2x2 MOBILE PILLARS (MISSION, VISION, VALUES, LOCATION)
+          1C. CENTRE DIRECTOR QUOTE & PORTRAIT (DIRECTLY AFTER GRADUATION)
+      ==================================================================== */}
+      <section className="w-full py-10 sm:py-20 lg:py-24 bg-white border-b border-[#ECEEF3]">
+        <div className="w-full px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-6 sm:mb-12">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
+              {hp.directorSection.eyebrow}
+            </p>
+            <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#0B1F3A]">
+              {hp.directorSection.heading}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-12 items-center">
+            <div className="md:col-span-5 md:order-2 flex items-center gap-4 md:justify-center bg-[#FAFBFD] md:bg-transparent p-3.5 md:p-0 rounded-lg border border-[#ECEEF3] md:border-0">
+              <div className="relative p-1.5 sm:p-2 rounded-full border-2 border-[#6B1118]/25 bg-gradient-to-tr from-[#0B1F3A]/10 via-[#F6F7F9] to-[#C89B1E]/20 shrink-0">
+                <img
+                  src={director.portrait_url || '/images/saut/PIC-2.jpg'}
+                  alt={director.full_name}
+                  className="h-20 w-20 sm:h-56 sm:w-56 md:h-64 md:w-64 rounded-full object-cover object-top shadow-md"
+                />
+              </div>
+              <div className="md:hidden min-w-0">
+                <p className="text-xs font-bold text-[#0B1F3A] leading-snug">{director.full_name}</p>
+                <p className="text-[11px] font-semibold text-[#6B1118] mt-0.5">{director.designation}</p>
+                {director.qualifications && (
+                  <p className="text-[10px] text-slate-500 mt-0.5">{director.qualifications}</p>
+                )}
+              </div>
+            </div>
+
+            <div className="md:col-span-7 md:order-1 space-y-3 sm:space-y-4">
+              <span className="hidden sm:block text-5xl font-serif leading-none text-[#6B1118]" aria-hidden="true">
+                “
+              </span>
+              <p className="text-xs sm:text-lg leading-relaxed text-slate-700 font-medium">
+                {(hp.directorSection.quoteOverride || director.welcome_message || director.bio).replace(/^[“"]+|[”"]+$/g, '')}
+              </p>
+              <div className="hidden md:block pt-2">
+                <p className="text-sm font-bold text-[#0B1F3A]">{director.full_name}</p>
+                <p className="text-xs font-semibold text-[#6B1118]">{director.designation}</p>
+                {director.qualifications && (
+                  <p className="text-[11px] text-slate-500 mt-0.5">{director.qualifications}</p>
+                )}
+              </div>
+              <div className="pt-1 sm:pt-2 flex flex-wrap gap-4 text-xs font-bold">
+                <Link to="/about#leadership" className="text-[#0B1F3A] hover:text-[#6B1118] underline">
+                  Read Full Welcome Address →
+                </Link>
+                {hp.directorSection.pdfUrl && (
+                  <a
+                    href={hp.directorSection.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#6B1118] hover:text-[#0B1F3A] underline"
+                  >
+                    {hp.directorSection.pdfLabel || 'Signed Director’s Note (PDF)'}
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          2. ABOUT SPLIT + COMPACT 2x2 MOBILE PILLARS (CMS-DYNAMIC)
       ==================================================================== */}
       <section className="w-full py-10 sm:py-20 lg:py-24 bg-white">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-12 xl:gap-16 items-center">
             <div className="lg:col-span-5 space-y-3 sm:space-y-5">
               <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#6B1118]">
-                About SAUT Arusha Centre
+                {hp.aboutSplit.eyebrow}
               </p>
               <h2 className="text-2xl sm:text-4xl font-bold text-[#0B1F3A] leading-tight">
-                Value-Based Education. Built for Impact.
+                {hp.aboutSplit.heading}
               </h2>
               <p className="text-xs sm:text-base leading-relaxed text-slate-600">
-                As a campus of St. Augustine University of Tanzania, SAUT Arusha Centre warmly welcomes students of all beliefs and cultures at our Ngarenaro Campus in the heart of Arusha City.
+                {hp.aboutSplit.body}
               </p>
               <div className="pt-0.5">
                 <Link
-                  to="/about"
+                  to={hp.aboutSplit.ctaUrl || '/about'}
                   className="inline-flex items-center gap-2 rounded-[1%] bg-[#6B1118] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#83161F] transition-colors"
                 >
-                  About Us <ArrowRight className="h-3.5 w-3.5" />
+                  {hp.aboutSplit.ctaLabel} <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>
@@ -384,46 +481,25 @@ export function HomePage() {
             <div className="lg:col-span-7 relative sm:pb-8">
               <div className="overflow-hidden card-radius bg-[#F6F7F9]">
                 <img
-                  src="/images/saut/IMG_5839-scaled.jpg"
-                  alt="St. Augustine University of Tanzania leadership presiding over convocation"
+                  src={hp.aboutSplit.imageUrl || '/images/saut/IMG_5839-scaled.jpg'}
+                  alt={hp.aboutSplit.imageAlt}
                   className="w-full aspect-[16/9] max-h-52 sm:max-h-none object-cover"
                   loading="lazy"
                 />
               </div>
-              <div className="mt-2.5 sm:mt-0 sm:absolute sm:bottom-0 sm:right-6 bg-[#6B1118] text-white p-3.5 sm:p-6 card-radius shadow-lg sm:max-w-sm">
-                <p className="text-xs sm:text-sm font-semibold leading-snug">
-                  “Building the City of God — transforming society to become sustainable and inclusive.”
-                </p>
-              </div>
+              {hp.aboutSplit.quoteBox && (
+                <div className="mt-2.5 sm:mt-0 sm:absolute sm:bottom-0 sm:right-6 bg-[#6B1118] text-white p-3.5 sm:p-6 card-radius shadow-lg sm:max-w-sm">
+                  <p className="text-xs sm:text-sm font-semibold leading-snug">{hp.aboutSplit.quoteBox}</p>
+                </div>
+              )}
             </div>
           </div>
 
           {/* 2x2 Grid on Mobile -> 4 Columns on Desktop */}
           <div className="mt-8 sm:mt-16 pt-6 sm:pt-10 border-t border-[#ECEEF3] grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-8">
-            {[
-              {
-                eyebrow: 'Mission',
-                title: 'Quality Education',
-                text: 'Delivering strategic, practical, and contemporary curricula in an enriching Arusha learning environment.',
-              },
-              {
-                eyebrow: 'Vision',
-                title: 'Global Professionals',
-                text: 'Forming graduates who contribute actively on local, national, and international scales.',
-              },
-              {
-                eyebrow: 'Core Values',
-                title: 'Integrity & Inclusivity',
-                text: 'Grounded in moral heritage while warmly welcoming students of all beliefs and backgrounds.',
-              },
-              {
-                eyebrow: 'Location',
-                title: 'Heart of Arusha',
-                text: 'Situated at Ngarenaro along Father Babu 1 Street, connected to East Africa’s legal & tourism hub.',
-              },
-            ].map((item) => (
+            {hp.aboutSplit.pillars.map((item, idx) => (
               <div
-                key={item.eyebrow}
+                key={`${item.eyebrow}-${idx}`}
                 className="rounded-md sm:rounded-none bg-[#FAFBFD] sm:bg-transparent border border-[#ECEEF3] sm:border-0 sm:border-l-2 sm:border-[#ECEEF3] p-3 sm:p-0 sm:pl-5 hover:border-[#6B1118] transition-colors"
               >
                 <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-[#6B1118] sm:text-slate-400">
@@ -440,40 +516,30 @@ export function HomePage() {
       </section>
 
       {/* ====================================================================
-          3. COMPACT INSTITUTIONAL STATS BANNER (4-ACROSS ON MOBILE)
+          3. COMPACT INSTITUTIONAL STATS BANNER (CMS-DYNAMIC)
       ==================================================================== */}
       <section className="w-full bg-gradient-to-r from-[#5E0E15] via-[#6B1118] to-[#0B1F3A] text-white">
         <div className="w-full px-4 sm:px-6 lg:px-8 py-7 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
           <div className="lg:col-span-8">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E8C55A]">
-              Verified Institutional Profile · {inst?.academicYear || '2026/2027'}
+              {hp.metricsBanner.eyebrow} · {academicYear}
             </p>
             <h2 className="mt-1 sm:mt-2 text-lg sm:text-3xl font-bold text-white">
-              Accredited Higher Learning in Arusha
+              {hp.metricsBanner.heading}
             </h2>
             <div className="mt-4 sm:mt-7 grid grid-cols-4 gap-2 sm:gap-6">
-              <div>
-                <p className="text-lg sm:text-3xl font-extrabold text-white">{programmes.length || 11}</p>
-                <p className="text-[10px] sm:text-[11px] text-slate-200 mt-0.5">Programmes</p>
-              </div>
-              <div>
-                <p className="text-lg sm:text-3xl font-extrabold text-white">{departments.length || 4}</p>
-                <p className="text-[10px] sm:text-[11px] text-slate-200 mt-0.5">Departments</p>
-              </div>
-              <div>
-                <p className="text-lg sm:text-3xl font-extrabold text-white">2,000+</p>
-                <p className="text-[10px] sm:text-[11px] text-slate-200 mt-0.5">Alumni</p>
-              </div>
-              <div>
-                <p className="text-lg sm:text-3xl font-extrabold text-white">4 Tiers</p>
-                <p className="text-[10px] sm:text-[11px] text-slate-200 mt-0.5">Cert–Master’s</p>
-              </div>
+              {hp.metricsBanner.stats.map((st, idx) => (
+                <div key={`${st.label}-${idx}`}>
+                  <p className="text-lg sm:text-3xl font-extrabold text-white">{st.value}</p>
+                  <p className="text-[10px] sm:text-[11px] text-slate-200 mt-0.5">{st.label}</p>
+                </div>
+              ))}
             </div>
           </div>
 
           <div className="lg:col-span-4 flex lg:justify-end">
             <a
-              href="/documents/SAUT-ARUSHA-CENTRE-FEES-STRUCTURE-2026-2027.pdf"
+              href={hp.metricsBanner.pdfUrl || '/documents/SAUT-ARUSHA-CENTRE-FEES-STRUCTURE-2026-2027.pdf'}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 rounded-full bg-white/10 border border-white/20 pr-5 pl-1.5 py-1.5 hover:bg-white/20 transition-colors"
@@ -482,8 +548,8 @@ export function HomePage() {
                 <FileText className="h-4 w-4 sm:h-5 sm:w-5" />
               </span>
               <div className="text-left">
-                <p className="text-xs font-bold text-white">2026/2027 Fee Schedule</p>
-                <p className="text-[10px] text-slate-200">Download Official PDF</p>
+                <p className="text-xs font-bold text-white">{hp.metricsBanner.pdfLabel}</p>
+                <p className="text-[10px] text-slate-200">{hp.metricsBanner.pdfSublabel}</p>
               </div>
             </a>
           </div>
@@ -491,16 +557,16 @@ export function HomePage() {
       </section>
 
       {/* ====================================================================
-          4. FILTERABLE ACADEMIC PROGRAMMES GRID (2-COLUMN COMPACT ON MOBILE)
+          4. FILTERABLE ACADEMIC PROGRAMMES GRID (CMS-DYNAMIC)
       ==================================================================== */}
       <section className="w-full py-10 sm:py-20 lg:py-24 bg-white">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
-              Academic Catalog
+              {hp.programmesSection.eyebrow}
             </p>
             <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#0B1F3A]">
-              Our Academic Programmes
+              {hp.programmesSection.heading}
             </h2>
 
             <div className="mt-4 sm:mt-6 flex flex-wrap justify-center gap-1.5 sm:gap-2" role="tablist" aria-label="Filter programmes">
@@ -567,171 +633,101 @@ export function HomePage() {
               to="/academics"
               className="inline-flex items-center gap-2 rounded-[1%] bg-[#6B1118] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#83161F] transition-colors"
             >
-              View All {programmes.length || 11} Programmes <ArrowRight className="h-3.5 w-3.5" />
+              {hp.programmesSection.ctaLabel} ({programmes.length || 11}) <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* ====================================================================
-          5. COMPACT ACADEMIC PATHWAYS + PRACTICAL INDUSTRY EXPOSURE
+          5. COMPACT ACADEMIC PATHWAYS + PRACTICAL INDUSTRY EXPOSURE (CMS-DYNAMIC)
       ==================================================================== */}
       <section className="w-full py-10 sm:py-20 bg-[#FAFBFD] border-y border-[#ECEEF3]">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
-              Academic Pathways
+              {hp.pathways.eyebrow}
             </p>
             <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#0B1F3A]">
-              How SAUT Arusha Prepares You
+              {hp.pathways.heading}
             </h2>
           </div>
 
           <div className="mt-5 sm:mt-8 border-b border-[#E2E5EC] flex justify-start sm:justify-center gap-5 sm:gap-14 overflow-x-auto no-scrollbar">
-            {[
-              { id: 'undergraduate' as const, label: 'Degrees (SAA01–SAAM01)' },
-              { id: 'evening' as const, label: 'Evening Cert & Diploma' },
-              { id: 'fees' as const, label: '2026/2027 Fees & HESLB' },
-            ].map((t) => (
+            {hp.pathways.tabs.map((t) => (
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setActiveTab(t.id)}
+                onClick={() => setActiveTabId(t.id)}
                 className={`pb-2.5 sm:pb-3.5 text-xs sm:text-sm font-bold whitespace-nowrap border-b-2 transition-colors ${
-                  activeTab === t.id
+                  activePathwayTab?.id === t.id
                     ? 'border-[#6B1118] text-[#0B1F3A]'
                     : 'border-transparent text-slate-400 hover:text-slate-700'
                 }`}
               >
-                {t.label}
+                {t.tabLabel}
               </button>
             ))}
           </div>
 
-          <div className="mt-6 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-12 items-center">
-            {activeTab === 'undergraduate' && (
-              <>
-                <div className="lg:col-span-5 space-y-2.5 sm:space-y-4">
-                  <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#6B1118]">
-                    Degree Programmes
-                  </p>
-                  <h3 className="text-lg sm:text-3xl font-bold text-[#0B1F3A] leading-snug sm:leading-tight">
-                    Accredited Degrees in Law, Finance, Education &amp; Tourism.
-                  </h3>
-                  <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-                    Pursue Bachelor of Arts with Education (SAA01), BSc in Tourism &amp; Hospitality (SAA02), Bachelor of Laws (SAA03), Bachelor of Accounting &amp; Finance (SAA04), or Master of Arts in Education Management (SAAM01).
-                  </p>
-                  <div className="pt-1">
-                    <Link
-                      to="/academics?level=undergraduate"
-                      className="inline-flex items-center gap-1.5 rounded-[1%] bg-[#6B1118] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#83161F]"
-                    >
-                      Explore Degrees <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
+          {activePathwayTab && (
+            <div className="mt-6 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-12 items-center">
+              <div className="lg:col-span-5 space-y-2.5 sm:space-y-4">
+                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#6B1118]">
+                  {activePathwayTab.eyebrow}
+                </p>
+                <h3 className="text-lg sm:text-3xl font-bold text-[#0B1F3A] leading-snug sm:leading-tight">
+                  {activePathwayTab.title}
+                </h3>
+                <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
+                  {activePathwayTab.body}
+                </p>
+                <div className="pt-1">
+                  <Link
+                    to={activePathwayTab.ctaUrl || '/academics'}
+                    className="inline-flex items-center gap-1.5 rounded-[1%] bg-[#6B1118] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#83161F]"
+                  >
+                    {activePathwayTab.ctaLabel} <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
-                <div className="lg:col-span-7 bg-[#EFF1F5] p-2.5 sm:p-7 card-radius">
-                  <img
-                    src="/images/saut/Law-Day.jpg"
-                    alt="SAUT Arusha School of Law students with judicial officers"
-                    className="w-full card-radius aspect-[16/9] max-h-44 sm:max-h-none object-cover shadow-sm"
-                    loading="lazy"
-                  />
-                </div>
-              </>
-            )}
-
-            {activeTab === 'evening' && (
-              <>
-                <div className="lg:col-span-5 space-y-2.5 sm:space-y-4">
-                  <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#6B1118]">
-                    Department of Business Studies
-                  </p>
-                  <h3 className="text-lg sm:text-3xl font-bold text-[#0B1F3A] leading-snug sm:leading-tight">
-                    Flexible Evening Certificate &amp; Diploma Programmes.
-                  </h3>
-                  <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-                    Our 1-year Certificates and 2-year Diplomas in Business Administration, Accountancy, and Law run as evening semester modules—offering a direct pathway to degree studies.
-                  </p>
-                  <div className="pt-1">
-                    <Link
-                      to="/academics?level=diploma"
-                      className="inline-flex items-center gap-1.5 rounded-[1%] bg-[#6B1118] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#83161F]"
-                    >
-                      View Evening Courses <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-                <div className="lg:col-span-7 bg-[#EFF1F5] p-2.5 sm:p-7 card-radius">
-                  <img
-                    src="/images/saut/IMG_0325-scaled.jpg"
-                    alt="SAUT Arusha graduating students"
-                    className="w-full card-radius aspect-[16/9] max-h-44 sm:max-h-none object-cover shadow-sm"
-                    loading="lazy"
-                  />
-                </div>
-              </>
-            )}
-
-            {activeTab === 'fees' && (
-              <>
-                <div className="lg:col-span-5 space-y-2.5 sm:space-y-4">
-                  <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#6B1118]">
-                    Financial Clarity
-                  </p>
-                  <h3 className="text-lg sm:text-3xl font-bold text-[#0B1F3A] leading-snug sm:leading-tight">
-                    Transparent 2026/2027 Fees &amp; HESLB Student Loans.
-                  </h3>
-                  <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-                    Year 1 total fees start from TSh 1,100,600 (USD 480) for Certificate, TSh 1,550,600 (USD 680) for Bachelor’s, and TSh 2,560,600 (USD 1,110) for MEM, plus TSh 50,400 NHIF capitation.
-                  </p>
-                  <div className="pt-1">
-                    <Link
-                      to="/admissions#fees"
-                      className="inline-flex items-center gap-1.5 rounded-[1%] bg-[#6B1118] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#83161F]"
-                    >
-                      View Complete Fee Table <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-                <div className="lg:col-span-7 bg-[#EFF1F5] p-2.5 sm:p-7 card-radius">
-                  <img
-                    src="/images/saut/IMG_5839-scaled.jpg"
-                    alt="SAUT Arusha leadership convocation"
-                    className="w-full card-radius aspect-[16/9] max-h-44 sm:max-h-none object-cover shadow-sm"
-                    loading="lazy"
-                  />
-                </div>
-              </>
-            )}
-          </div>
+              </div>
+              <div className="lg:col-span-7 bg-[#EFF1F5] p-2.5 sm:p-7 card-radius">
+                <img
+                  src={activePathwayTab.imageUrl || '/images/saut/Law-Day.jpg'}
+                  alt={activePathwayTab.imageAlt}
+                  className="w-full card-radius aspect-[16/9] max-h-44 sm:max-h-none object-cover shadow-sm"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          )}
 
           {/* Practical Industry Exposure — Compact on Mobile */}
           <div className="mt-8 pt-8 border-t border-[#E2E5EC] sm:border-0 sm:pt-0 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-12 items-center">
             <div className="lg:col-span-6 bg-[#EFF1F5] p-2.5 sm:p-7 card-radius order-2 lg:order-1">
               <img
-                src="/images/saut/TourismLadies-1.jpg"
-                alt="Tourism and Hospitality Management students showcasing cultural heritage at SAUT Arusha"
+                src={hp.pathways.industrySplit.imageUrl || '/images/saut/TourismLadies-1.jpg'}
+                alt={hp.pathways.industrySplit.imageAlt}
                 className="w-full card-radius aspect-[16/9] max-h-44 sm:max-h-none object-cover shadow-sm"
                 loading="lazy"
               />
             </div>
             <div className="lg:col-span-6 space-y-2.5 sm:space-y-4 order-1 lg:order-2 lg:pl-6">
               <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#6B1118] sm:text-slate-400">
-                Practical Industry Exposure
+                {hp.pathways.industrySplit.eyebrow}
               </p>
               <h3 className="text-lg sm:text-3xl font-bold text-[#0B1F3A] leading-snug sm:leading-tight">
-                Hands-On Learning in East Africa’s Tourism &amp; Judicial Capital.
+                {hp.pathways.industrySplit.title}
               </h3>
               <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-                From annual School of Law judicial engagements to Tourism &amp; Hospitality cultural exhibitions, SAUT Arusha connects classroom theory directly with Arusha’s institutional and hospitality sectors.
+                {hp.pathways.industrySplit.body}
               </p>
               <div className="pt-1">
                 <Link
-                  to="/student-life"
+                  to={hp.pathways.industrySplit.ctaUrl || '/student-life'}
                   className="inline-flex items-center gap-1.5 rounded-[1%] bg-[#6B1118] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#83161F]"
                 >
-                  Explore Campus Life <ArrowRight className="h-3.5 w-3.5" />
+                  {hp.pathways.industrySplit.ctaLabel} <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>
@@ -740,80 +736,15 @@ export function HomePage() {
       </section>
 
       {/* ====================================================================
-          6. CENTRE DIRECTOR QUOTE & PORTRAIT (ALWAYS VISIBLE ON MOBILE & DESKTOP)
-      ==================================================================== */}
-      <section className="w-full py-10 sm:py-20 lg:py-24 bg-white">
-        <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-6 sm:mb-12">
-            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
-              Message from Leadership
-            </p>
-            <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#0B1F3A]">
-              A Word from the Centre Director
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-12 items-center">
-            {/* Director Portrait — Shown First on Mobile (Compact & Centered) and Right Column on Desktop */}
-            <div className="md:col-span-5 md:order-2 flex items-center gap-4 md:justify-center bg-[#FAFBFD] md:bg-transparent p-3.5 md:p-0 rounded-lg border border-[#ECEEF3] md:border-0">
-              <div className="relative p-1.5 sm:p-2 rounded-full border-2 border-[#6B1118]/25 bg-gradient-to-tr from-[#0B1F3A]/10 via-[#F6F7F9] to-[#C89B1E]/20 shrink-0">
-                <img
-                  src={director.portrait_url || '/images/saut/PIC-2.jpg'}
-                  alt={director.full_name}
-                  className="h-20 w-20 sm:h-56 sm:w-56 md:h-64 md:w-64 rounded-full object-cover object-top shadow-md"
-                />
-              </div>
-              <div className="md:hidden min-w-0">
-                <p className="text-xs font-bold text-[#0B1F3A] leading-snug">{director.full_name}</p>
-                <p className="text-[11px] font-semibold text-[#6B1118] mt-0.5">{director.designation}</p>
-                {director.qualifications && (
-                  <p className="text-[10px] text-slate-500 mt-0.5">{director.qualifications}</p>
-                )}
-              </div>
-            </div>
-
-            <div className="md:col-span-7 md:order-1 space-y-3 sm:space-y-4">
-              <span className="hidden sm:block text-5xl font-serif leading-none text-[#6B1118]" aria-hidden="true">
-                “
-              </span>
-              <p className="text-xs sm:text-lg leading-relaxed text-slate-700 font-medium">
-                “SAUT Arusha Centre has a friendly and welcoming environment where you experience the enthusiasm of a diverse university community. Our ethos of value-based education makes campus life feel like family life—equipping graduates to transform society locally and internationally.”
-              </p>
-              <div className="hidden md:block pt-2">
-                <p className="text-sm font-bold text-[#0B1F3A]">{director.full_name}</p>
-                <p className="text-xs font-semibold text-[#6B1118]">{director.designation}</p>
-                {director.qualifications && (
-                  <p className="text-[11px] text-slate-500 mt-0.5">{director.qualifications}</p>
-                )}
-              </div>
-              <div className="pt-1 sm:pt-2 flex flex-wrap gap-4 text-xs font-bold">
-                <Link to="/about#leadership" className="text-[#0B1F3A] hover:text-[#6B1118] underline">
-                  Read Full Welcome Address →
-                </Link>
-                <a
-                  href="/documents/Directors-Note.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#6B1118] hover:text-[#0B1F3A] underline"
-                >
-                  Signed Director’s Note (PDF)
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ====================================================================
-          7. COMPACT DIGITAL SERVICES GATEWAY (2x2 PORTAL GRID ON MOBILE)
+          7. COMPACT DIGITAL SERVICES GATEWAY (CMS-DYNAMIC)
       ==================================================================== */}
       <section className="w-full py-8 sm:py-16 bg-white border-t border-[#ECEEF3]">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-12 items-center">
             <div className="hidden sm:block lg:col-span-6 bg-[#EFF1F5] p-5 sm:p-7 card-radius">
               <img
-                src="/images/saut/IMG_0325-scaled.jpg"
-                alt="SAUT Arusha student community"
+                src={hp.portalsSection.imageUrl || '/images/saut/IMG_0325-scaled.jpg'}
+                alt={hp.portalsSection.imageAlt}
                 className="w-full card-radius aspect-[16/9] object-cover"
                 loading="lazy"
               />
@@ -821,13 +752,13 @@ export function HomePage() {
 
             <div className="lg:col-span-6 space-y-3.5 sm:space-y-5 lg:pl-4">
               <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
-                University Portals
+                {hp.portalsSection.eyebrow}
               </p>
               <h2 className="text-xl sm:text-3xl font-bold text-[#0B1F3A] leading-tight">
-                Connected Digital Services for Students &amp; Staff.
+                {hp.portalsSection.heading}
               </h2>
               <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-                Access all verified SAUT Arusha institutional systems directly from one secure gateway.
+                {hp.portalsSection.body}
               </p>
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3 pt-1">
                 {services.map((svc) => (
@@ -851,16 +782,16 @@ export function HomePage() {
       </section>
 
       {/* ====================================================================
-          8. SCHOOLS & DEPARTMENTS (2x2 GRID ON MOBILE, 4-COLUMN ON DESKTOP)
+          8. SCHOOLS & DEPARTMENTS (CMS-DYNAMIC)
       ==================================================================== */}
       <section className="w-full py-10 sm:py-20 bg-white border-t border-[#ECEEF3]">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-7 sm:mb-14">
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
-              Academic Structure
+              {hp.departmentsSection.eyebrow}
             </p>
             <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#0B1F3A]">
-              Our Schools &amp; Departments
+              {hp.departmentsSection.heading}
             </h2>
           </div>
 
@@ -888,24 +819,24 @@ export function HomePage() {
       </section>
 
       {/* ====================================================================
-          9. COMPACT NEWS & EVENTS BAND
+          9. COMPACT NEWS & EVENTS BAND (CMS-DYNAMIC)
       ==================================================================== */}
       <section className="w-full py-10 sm:py-20 bg-[#F4F6F9] border-t border-[#E6E8EE]">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-6 sm:mb-10">
             <div>
               <h2 className="text-xl sm:text-3xl font-bold text-[#0B1F3A]">
-                News &amp; Announcements
+                {hp.newsSection.heading}
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 max-w-lg leading-relaxed">
-              Verified SAUT Arusha Centre admissions notices, academic updates, and upcoming events.
+              {hp.newsSection.subtitle}
             </p>
             <Link
               to="/news"
               className="inline-flex items-center gap-1.5 rounded-[1%] bg-[#6B1118] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#83161F] shrink-0 self-start md:self-auto"
             >
-              Read All Articles
+              {hp.newsSection.ctaLabel}
             </Link>
           </div>
 

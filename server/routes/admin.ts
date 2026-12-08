@@ -889,10 +889,14 @@ adminRouter.get('/settings', requireRoles('super_admin', 'publisher'), (_req, re
   res.json({ settings });
 });
 
-adminRouter.put('/settings/:key', requireRoles('super_admin'), (req, res) => {
+adminRouter.put('/settings/:key', requireRoles('super_admin', 'publisher'), (req, res) => {
   const key = String(req.params.key);
-  if (!['institution', 'hero_slides', 'external_services'].includes(key)) {
+  if (!['institution', 'hero_slides', 'external_services', 'homepage_content'].includes(key)) {
     res.status(400).json({ error: 'Invalid settings key.' });
+    return;
+  }
+  if (key !== 'homepage_content' && req.user!.role !== 'super_admin') {
+    res.status(403).json({ error: 'Only Super Administrators can update core institutional settings.' });
     return;
   }
   const db = getDb();
