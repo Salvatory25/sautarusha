@@ -298,7 +298,7 @@ export function GraduationShowcaseSection({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="10th Graduation Ceremony 2026 Photo Viewer"
+          aria-label={`${heading} Photo Viewer`}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#071426]/92 backdrop-blur-sm p-4 sm:p-8"
           onClick={() => setLightboxOpen(false)}
         >
@@ -350,7 +350,7 @@ export function GraduationShowcaseSection({
               <div>
                 {activeSlide.tag && (
                   <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E8C55A]">
-                    {activeSlide.tag} · 10th Graduation 2026
+                    {activeSlide.tag} · {badge}
                   </span>
                 )}
                 <p className="text-sm font-semibold text-white">{activeSlide.caption}</p>

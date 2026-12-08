@@ -158,7 +158,7 @@ export function HomepageCmsEditor({
 
   const sectionTabs: Array<{ id: EditorSection; label: string }> = [
     { id: 'hero', label: '1. Hero Banner' },
-    { id: 'graduation', label: '2. 10th Graduation Slider' },
+    { id: 'graduation', label: '2. Graduation Gallery' },
     { id: 'about', label: '3. About & 4 Pillars' },
     { id: 'metrics', label: '4. Stats & Fee Banner' },
     { id: 'pathways', label: '5. Programmes & Pathways' },
@@ -172,7 +172,7 @@ export function HomepageCmsEditor({
         <div>
           <h1 className="text-2xl font-extrabold text-[#0B1F3A]">Homepage Dynamic CMS Editor</h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Update every heading, paragraph, button, stat, and picture on the live homepage — including the 10th Graduation 2026 photo slider.
+            Update every heading, paragraph, button, stat, and picture on the live homepage — including the Graduation Ceremony photo slider.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -348,10 +348,10 @@ export function HomepageCmsEditor({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
               <h2 className="text-base font-bold text-[#0B1F3A]">
-                10th Graduation Ceremony 2026 — Auto-Sliding Photo Showcase
+                Graduation Ceremony — Auto-Sliding Photo Showcase
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Upload graduation pictures, reorder them, or update the badge, heading, and description.
+                Update the ceremony edition (e.g. 10th, 11th), year, heading, description, and sliding graduation pictures anytime.
               </p>
             </div>
             <label className="inline-flex items-center gap-2 text-xs font-bold text-[#0B1F3A] cursor-pointer">
@@ -499,7 +499,7 @@ export function HomepageCmsEditor({
                       const nextNum = draft.graduationShowcase.photos.length + 1;
                       const url = await uploadMediaFile(
                         file,
-                        `SAUT Arusha 10th Graduation Ceremony 2026 — Photo ${nextNum}`,
+                        `${draft.graduationShowcase.heading || 'Graduation Ceremony'} — Photo ${nextNum}`,
                         'grad-new'
                       );
                       if (url) {
@@ -510,11 +510,11 @@ export function HomepageCmsEditor({
                             photos: [
                               ...prev.graduationShowcase.photos,
                               {
-                                id: `grad-2026-${Date.now()}`,
+                                id: `grad-${Date.now()}`,
                                 src: url,
-                                alt: `SAUT Arusha 10th Graduation Ceremony 2026 — Photo ${nextNum}`,
-                                caption: `10th Graduation Ceremony 2026 — Moment ${nextNum}`,
-                                tag: 'Class of 2026',
+                                alt: `${prev.graduationShowcase.heading || 'Graduation Ceremony'} — Photo ${nextNum}`,
+                                caption: `${prev.graduationShowcase.heading || 'Graduation Ceremony'} — Moment ${nextNum}`,
+                                tag: prev.graduationShowcase.badge || 'Graduation',
                               },
                             ],
                           },
@@ -536,11 +536,11 @@ export function HomepageCmsEditor({
                         photos: [
                           ...draft.graduationShowcase.photos,
                           {
-                            id: `grad-2026-${Date.now()}`,
+                            id: `grad-${Date.now()}`,
                             src: '/images/saut/IMG_0325-scaled.jpg',
-                            alt: `SAUT Arusha 10th Graduation Ceremony 2026 — Photo ${nextNum}`,
-                            caption: `10th Graduation Ceremony 2026 — Moment ${nextNum}`,
-                            tag: 'Class of 2026',
+                            alt: `${draft.graduationShowcase.heading || 'Graduation Ceremony'} — Photo ${nextNum}`,
+                            caption: `${draft.graduationShowcase.heading || 'Graduation Ceremony'} — Moment ${nextNum}`,
+                            tag: draft.graduationShowcase.badge || 'Graduation',
                           },
                         ],
                       },

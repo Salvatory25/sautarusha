@@ -759,7 +759,7 @@ export function AdminDashboardPage() {
   }> = [
     { id: 'dashboard', label: 'Overview', icon: LayoutDashboard, visible: true },
     { id: 'homepage', label: 'Homepage CMS', icon: Home, visible: canPublish },
-    { id: 'graduation', label: '10th Graduation Gallery', icon: Images, visible: canPublish },
+    { id: 'graduation', label: 'Graduation Gallery', icon: Images, visible: canPublish },
     { id: 'submissions', label: 'CRM & Inquiries', icon: Inbox, visible: canPublish, badge: unreadCount },
     { id: 'programmes', label: 'Programmes', icon: GraduationCap, visible: true },
     { id: 'news', label: 'News & Articles', icon: Newspaper, visible: true },
