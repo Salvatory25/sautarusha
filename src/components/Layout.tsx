@@ -104,77 +104,72 @@ export function Layout({ children }: { children: React.ReactNode }) {
           OFFICIAL 3-TIER UNIVERSITY HEADER (ROYAL BLUE UTILITY BAR + DUAL-CREST MASTHEAD + NAV)
       ==================================================================== */}
       <header className="sticky top-0 z-40 w-full bg-white shadow-[0_2px_8px_rgba(11,31,58,0.08)]">
-        {/* Tier 1: Solid Royal Blue Top Utility Bar (Strict Single-Line) */}
-        <div className="w-full bg-[#0B66C3] text-white">
-          <div className="w-full px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4 text-[11px] whitespace-nowrap overflow-hidden">
+        {/* Tier 1: Solid Royal Blue Top Utility Bar (Exact Single-Line Alignment) */}
+        <div className="w-full bg-[#0066CC] text-white">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-4 text-[12px] font-normal whitespace-nowrap">
             {/* Left Contact Info */}
-            <div className="flex items-center gap-3.5 xl:gap-5 min-w-0">
+            <div className="flex items-center gap-5 xl:gap-7">
               <a
                 href={`tel:${(inst?.phones?.[0] || '+255768669696').replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-1.5 hover:text-[#F5B400] transition-colors shrink-0"
+                className="inline-flex items-center gap-2 text-white hover:text-blue-100 transition-colors"
               >
-                <Phone className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span>Tel: {inst?.phones?.[0] || '+255 768 669 696'}</span>
+                <Phone className="h-3.5 w-3.5 shrink-0 fill-white/15" aria-hidden="true" />
+                <span>Tel: {inst?.phones?.[0] || '(+255) 768 669 696'}</span>
               </a>
-              <span
-                className="hidden xl:inline-flex items-center gap-1.5 text-blue-50 min-w-0"
-                title={inst?.physicalAddress || 'Ngarenaro Area, Father Babu 1 Street, Arusha, Tanzania'}
-              >
-                <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span className="truncate max-w-[270px] 2xl:max-w-[380px]">
-                  {inst?.physicalAddress || 'Ngarenaro, Father Babu 1 St, Arusha'}
-                </span>
+              <span className="hidden lg:inline-flex items-center gap-2 text-white">
+                <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Ngarenaro, Father Babu 1 Street, Arusha.</span>
               </span>
               <a
                 href={`mailto:${inst?.emailGeneral || 'sautarusha@saut.ac.tz'}`}
-                className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#F5B400] transition-colors shrink-0"
+                className="hidden sm:inline-flex items-center gap-2 text-white hover:text-blue-100 transition-colors"
               >
-                <Mail className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{inst?.emailGeneral || 'sautarusha@saut.ac.tz'}</span>
               </a>
             </div>
 
             {/* Right Quick Institutional Portals */}
-            <div className="hidden lg:flex items-center gap-3.5 xl:gap-4 font-medium shrink-0">
+            <div className="hidden lg:flex items-center gap-5 xl:gap-6">
               <a
                 href="https://saris.sautarusha.ac.tz/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#F5B400] transition-colors"
+                className="inline-flex items-center gap-1.5 text-white hover:text-blue-100 transition-colors"
               >
-                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span>SARIS</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>SARIS Portal</span>
               </a>
               <a
                 href="https://library.sautarusha.ac.tz/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#F5B400] transition-colors"
+                className="inline-flex items-center gap-1.5 text-white hover:text-blue-100 transition-colors"
               >
-                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>E-Library</span>
               </a>
               <a
                 href="https://oas.sautarusha.ac.tz/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-bold text-[#F5B400] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-white hover:text-blue-100 transition-colors"
               >
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Apply (OAS)</span>
+                <span>Apply Online</span>
               </a>
               <Link
                 to="/admin"
-                className="inline-flex items-center gap-1 hover:text-[#F5B400] transition-colors"
+                className="inline-flex items-center gap-1.5 text-white hover:text-blue-100 transition-colors"
               >
-                <ShieldCheck className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Staff Portal</span>
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-1 hover:text-[#F5B400] transition-colors"
+                className="inline-flex items-center gap-1.5 text-white hover:text-blue-100 transition-colors"
               >
-                <Mail className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Contact Us</span>
               </Link>
             </div>
