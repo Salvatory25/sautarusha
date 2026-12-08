@@ -140,15 +140,15 @@ export function GraduationShowcaseSection({
   return (
     <section
       aria-label="10th Graduation Ceremony 2026 Photo Showcase"
-      className="w-full py-16 sm:py-20 lg:py-28 bg-white border-b border-[#ECEEF3] overflow-hidden"
+      className="w-full py-12 sm:py-20 lg:py-28 bg-white border-b border-[#ECEEF3] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
           {/* ==============================================================
               LEFT: 3D STACKED / COVERFLOW PORTRAIT PHOTO SLIDER
           ============================================================== */}
           <div className="lg:col-span-6 flex flex-col items-center">
-            <div className="relative w-full max-w-[460px] h-[380px] sm:h-[450px] flex items-center justify-center select-none">
+            <div className="relative w-full max-w-[340px] sm:max-w-[460px] h-[300px] sm:h-[450px] flex items-center justify-center select-none">
               {slides.map((slide, idx) => {
                 const isActive = idx === activeIndex;
                 const isPrev = idx === prevIndex && total > 1;
@@ -159,13 +159,13 @@ export function GraduationShowcaseSection({
 
                 if (isActive) {
                   positionClasses =
-                    'opacity-100 scale-100 translate-x-0 z-20 cursor-pointer shadow-[0_24px_54px_rgba(11,31,58,0.24)]';
+                    'opacity-100 scale-100 translate-x-0 z-20 cursor-pointer shadow-[0_20px_44px_rgba(11,31,58,0.24)]';
                 } else if (isPrev) {
                   positionClasses =
-                    'opacity-80 scale-[0.84] -translate-x-[48%] sm:-translate-x-[54%] z-10 pointer-events-none shadow-lg';
+                    'opacity-80 scale-[0.82] sm:scale-[0.84] -translate-x-[40%] sm:-translate-x-[54%] z-10 pointer-events-none shadow-lg';
                 } else if (isNext) {
                   positionClasses =
-                    'opacity-80 scale-[0.84] translate-x-[48%] sm:translate-x-[54%] z-10 pointer-events-none shadow-lg';
+                    'opacity-80 scale-[0.82] sm:scale-[0.84] translate-x-[40%] sm:translate-x-[54%] z-10 pointer-events-none shadow-lg';
                 }
 
                 return (
@@ -186,7 +186,7 @@ export function GraduationShowcaseSection({
                           }
                         : undefined
                     }
-                    className={`group absolute w-[225px] sm:w-[275px] md:w-[295px] aspect-[3/4] overflow-hidden bg-[#F6F7F9] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${positionClasses}`}
+                    className={`group absolute w-[190px] sm:w-[275px] md:w-[295px] aspect-[3/4] overflow-hidden bg-[#F6F7F9] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${positionClasses}`}
                   >
                     <img
                       src={getSlideSrc(slide)}
@@ -234,7 +234,7 @@ export function GraduationShowcaseSection({
               {/* Signature Accent Dot at top-right of center card (from design inspiration) */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-4 sm:top-5 right-[calc(50%-130px)] sm:right-[calc(50%-160px)] md:right-[calc(50%-170px)] z-30 h-4 w-4 rounded-full bg-[#0B1F3A] ring-4 ring-white shadow-sm"
+                className="pointer-events-none absolute top-3 sm:top-5 right-[calc(50%-108px)] sm:right-[calc(50%-160px)] md:right-[calc(50%-170px)] z-30 h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-full bg-[#0B1F3A] ring-4 ring-white shadow-sm"
               />
             </div>
           </div>

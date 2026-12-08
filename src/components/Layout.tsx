@@ -106,14 +106,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-40 w-full bg-white shadow-[0_2px_8px_rgba(11,31,58,0.08)]">
         {/* Tier 1: Solid Royal Blue Top Utility Bar (Exact Single-Line Alignment) */}
         <div className="w-full bg-[#0066CC] text-white">
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-4 text-[12px] font-normal whitespace-nowrap">
+          <div className="max-w-[1400px] mx-auto px-3.5 sm:px-6 lg:px-8 h-9 sm:h-10 flex items-center justify-between gap-3 text-[11px] sm:text-[12px] font-normal whitespace-nowrap">
             {/* Left Contact Info */}
-            <div className="flex items-center gap-5 xl:gap-7">
+            <div className="flex items-center gap-4 sm:gap-5 xl:gap-7 min-w-0">
               <a
                 href={`tel:${(inst?.phones?.[0] || '+255768669696').replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-2 text-white hover:text-blue-100 transition-colors"
+                className="inline-flex items-center gap-1.5 sm:gap-2 text-white hover:text-blue-100 transition-colors shrink-0"
               >
-                <Phone className="h-3.5 w-3.5 shrink-0 fill-white/15" aria-hidden="true" />
+                <Phone className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 fill-white/15" aria-hidden="true" />
                 <span>Tel: {inst?.phones?.[0] || '(+255) 768 669 696'}</span>
               </a>
               <span className="hidden lg:inline-flex items-center gap-2 text-white">
@@ -129,7 +129,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </a>
             </div>
 
-            {/* Right Quick Institutional Portals */}
+            {/* Mobile Quick Apply CTA */}
+            <a
+              href="https://oas.sautarusha.ac.tz/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lg:hidden inline-flex items-center gap-1 font-bold text-[#F5B400] hover:text-white transition-colors shrink-0"
+            >
+              <span>Apply (OAS)</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </a>
+
+            {/* Desktop Right Quick Institutional Portals */}
             <div className="hidden lg:flex items-center gap-5 xl:gap-6">
               <a
                 href="https://saris.sautarusha.ac.tz/"
@@ -178,25 +189,25 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         {/* Tier 2: Crisp White Official University Masthead with SAUT Crest Logo on BOTH Sides */}
         <div className="w-full bg-white border-b border-[#ECEEF3]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between gap-3 sm:gap-6">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-4 flex items-center justify-between gap-2 sm:gap-6">
             {/* Left Official SAUT Crest */}
             <Link to="/" className="shrink-0" aria-label="SAUT Arusha Home">
               <img
                 src="/images/saut/saut-crest.png"
                 alt="St. Augustine University of Tanzania Official Crest"
-                className="h-12 w-12 sm:h-18 sm:w-18 lg:h-20 lg:w-20 object-contain"
+                className="h-11 w-11 sm:h-18 sm:w-18 lg:h-20 lg:w-20 object-contain"
               />
             </Link>
 
             {/* Center Classic Serif University Masthead */}
-            <Link to="/" className="flex-1 text-center min-w-0 px-1">
-              <p className="font-serif text-[11px] sm:text-base lg:text-lg text-[#141A24] leading-tight">
+            <Link to="/" className="flex-1 text-center min-w-0 px-0.5 sm:px-1">
+              <p className="font-serif text-[10px] sm:text-base lg:text-lg text-[#141A24] leading-tight truncate">
                 St. Augustine University of Tanzania
               </p>
-              <h1 className="font-serif font-bold text-base sm:text-2xl lg:text-[2rem] tracking-[0.06em] text-[#0B66C3] uppercase leading-tight mt-0.5">
+              <h1 className="font-serif font-bold text-[15px] sm:text-2xl lg:text-[2rem] tracking-[0.04em] sm:tracking-[0.06em] text-[#0B66C3] uppercase leading-tight mt-0.5">
                 SAUT — ARUSHA CENTRE
               </h1>
-              <p className="font-serif italic text-[11px] sm:text-sm text-slate-700 mt-0.5">
+              <p className="font-serif italic text-[10px] sm:text-sm text-slate-700 mt-0.5 truncate">
                 {inst?.motto || 'Building the City of God'}
               </p>
             </Link>
