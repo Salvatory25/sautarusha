@@ -128,7 +128,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                       key={term}
                       type="button"
                       onClick={() => setQuery(term)}
-                      className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-sm text-slate-700 hover:border-[#0B1F3A] hover:text-[#0B1F3A] transition-colors"
+                      className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-sm text-slate-700 hover:border-[#003580] hover:text-[#003580] transition-colors"
                     >
                       {term}
                     </button>
@@ -150,7 +150,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
               {results.programmes.length > 0 && (
                 <div>
                   <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                    <GraduationCap className="h-4 w-4 text-[#C89B1E]" /> Academic Programmes
+                    <GraduationCap className="h-4 w-4 text-[#F5B400]" /> Academic Programmes
                   </h3>
                   <ul className="divide-y divide-slate-100">
                     {results.programmes.map((p) => (
@@ -158,16 +158,16 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                         <Link
                           to={`/academics/${p.slug}`}
                           onClick={onClose}
-                          className="flex items-center justify-between py-2.5 hover:text-[#0B1F3A] group"
+                          className="flex items-center justify-between py-2.5 hover:text-[#003580] group"
                         >
                           <div>
-                            <p className="font-semibold text-slate-900 group-hover:text-[#0B1F3A]">{p.title}</p>
+                            <p className="font-semibold text-slate-900 group-hover:text-[#003580]">{p.title}</p>
                             <p className="text-xs text-slate-500">
                               {levelLabel(p.level)} · {p.duration}
                               {p.tcu_code ? ` · ${p.tcu_code}` : ` · ${p.code}`}
                             </p>
                           </div>
-                          <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#C89B1E]" />
+                          <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#F5B400]" />
                         </Link>
                       </li>
                     ))}
@@ -178,7 +178,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
               {results.news.length > 0 && (
                 <div>
                   <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                    <Newspaper className="h-4 w-4 text-[#C89B1E]" /> News & Announcements
+                    <Newspaper className="h-4 w-4 text-[#F5B400]" /> News & Announcements
                   </h3>
                   <ul className="divide-y divide-slate-100">
                     {results.news.map((n) => (
@@ -186,7 +186,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                         <Link
                           to={`/news/${n.slug}`}
                           onClick={onClose}
-                          className="block py-2.5 hover:text-[#0B1F3A]"
+                          className="block py-2.5 hover:text-[#003580]"
                         >
                           <p className="font-medium text-slate-900">{n.title}</p>
                           <p className="text-xs text-slate-500">
@@ -202,12 +202,12 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
               {results.events.length > 0 && (
                 <div>
                   <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                    <Calendar className="h-4 w-4 text-[#C89B1E]" /> Events
+                    <Calendar className="h-4 w-4 text-[#F5B400]" /> Events
                   </h3>
                   <ul className="divide-y divide-slate-100">
                     {results.events.map((ev) => (
                       <li key={ev.id}>
-                        <Link to={`/news#events`} onClick={onClose} className="block py-2.5 hover:text-[#0B1F3A]">
+                        <Link to={`/news#events`} onClick={onClose} className="block py-2.5 hover:text-[#003580]">
                           <p className="font-medium text-slate-900">{ev.title}</p>
                           <p className="text-xs text-slate-500">
                             {formatDate(ev.start_date)} · {ev.location}
@@ -222,7 +222,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
               {results.documents.length > 0 && (
                 <div>
                   <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                    <FileText className="h-4 w-4 text-[#C89B1E]" /> Official Documents
+                    <FileText className="h-4 w-4 text-[#F5B400]" /> Official Documents
                   </h3>
                   <ul className="divide-y divide-slate-100">
                     {results.documents.map((doc) => (
@@ -231,7 +231,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                           href={doc.file_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between py-2.5 text-sm font-medium text-slate-900 hover:text-[#0B1F3A]"
+                          className="flex items-center justify-between py-2.5 text-sm font-medium text-slate-900 hover:text-[#003580]"
                         >
                           <span>{doc.title}</span>
                           <span className="text-xs text-slate-500">PDF</span>
@@ -245,7 +245,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
               {results.publications.length > 0 && (
                 <div>
                   <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                    <BookOpen className="h-4 w-4 text-[#C89B1E]" /> Research Publications
+                    <BookOpen className="h-4 w-4 text-[#F5B400]" /> Research Publications
                   </h3>
                   <ul className="divide-y divide-slate-100">
                     {results.publications.map((pub) => (

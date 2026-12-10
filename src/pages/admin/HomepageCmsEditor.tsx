@@ -75,8 +75,8 @@ function ImageField({
           placeholder="/images/saut/..."
           className="flex-1 rounded-md border border-slate-300 px-3 py-2 text-xs font-mono"
         />
-        <label className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#0B1F3A] px-3.5 py-2 text-xs font-bold text-white cursor-pointer hover:bg-[#15345C] shrink-0">
-          <Upload className="h-3.5 w-3.5 text-[#E8C55A]" />
+        <label className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#003580] px-3.5 py-2 text-xs font-bold text-white cursor-pointer hover:bg-[#15345C] shrink-0">
+          <Upload className="h-3.5 w-3.5 text-[#F5B400]" />
           {uploading ? 'Uploading...' : 'Upload'}
           <input
             type="file"
@@ -170,7 +170,7 @@ export function HomepageCmsEditor({
       {/* Header + Save Action Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg bg-white border border-slate-200 p-5 shadow-2xs">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0B1F3A]">Homepage Dynamic CMS Editor</h1>
+          <h1 className="text-2xl font-extrabold text-[#003580]">Homepage Dynamic CMS Editor</h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Update every heading, paragraph, button, stat, and picture on the live homepage — including the Graduation Ceremony photo slider.
           </p>
@@ -180,7 +180,7 @@ export function HomepageCmsEditor({
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-3.5 py-2 text-xs font-bold text-[#0B1F3A] hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-3.5 py-2 text-xs font-bold text-[#003580] hover:bg-slate-50"
           >
             View Live <ExternalLink className="h-3.5 w-3.5" />
           </a>
@@ -195,7 +195,7 @@ export function HomepageCmsEditor({
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-md bg-[#6B1118] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#83161F] disabled:opacity-60 shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-md bg-[#0052B4] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#0066CC] disabled:opacity-60 shadow-xs cursor-pointer"
           >
             <Save className="h-4 w-4" />
             {saving ? 'Publishing...' : 'Save & Publish Homepage'}
@@ -212,7 +212,7 @@ export function HomepageCmsEditor({
             onClick={() => setSection(t.id)}
             className={`rounded-md px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
               section === t.id
-                ? 'bg-[#0B1F3A] text-[#E8C55A] shadow-xs'
+                ? 'bg-[#003580] text-[#F5B400] shadow-xs'
                 : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
             }`}
           >
@@ -224,7 +224,7 @@ export function HomepageCmsEditor({
       {/* ======================== SECTION 1: HERO BANNER ======================== */}
       {section === 'hero' && (
         <div className="rounded-lg bg-white border border-slate-200 p-6 space-y-5">
-          <h2 className="text-base font-bold text-[#0B1F3A] border-b border-slate-100 pb-3">
+          <h2 className="text-base font-bold text-[#003580] border-b border-slate-100 pb-3">
             Hero Section &amp; Admissions Inquiry Card
           </h2>
 
@@ -389,14 +389,14 @@ export function HomepageCmsEditor({
         <div className="rounded-lg bg-white border border-slate-200 p-6 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
-              <h2 className="text-base font-bold text-[#0B1F3A]">
+              <h2 className="text-base font-bold text-[#003580]">
                 Graduation Ceremony — Auto-Sliding Photo Showcase
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 Update the ceremony edition (e.g. 10th, 11th), year, heading, description, and sliding graduation pictures anytime.
               </p>
             </div>
-            <label className="inline-flex items-center gap-2 text-xs font-bold text-[#0B1F3A] cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs font-bold text-[#003580] cursor-pointer">
               <input
                 type="checkbox"
                 checked={draft.graduationShowcase.enabled !== false}
@@ -406,7 +406,7 @@ export function HomepageCmsEditor({
                     graduationShowcase: { ...draft.graduationShowcase, enabled: e.target.checked },
                   })
                 }
-                className="accent-[#6B1118]"
+                className="accent-[#0052B4]"
               />
               Show Section on Homepage
             </label>
@@ -519,8 +519,8 @@ export function HomepageCmsEditor({
           <div className="pt-4 border-t border-slate-200 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-sm font-bold text-[#0B1F3A] flex items-center gap-2">
-                  <ImageIcon className="h-4 w-4 text-[#6B1118]" />
+                <h3 className="text-sm font-bold text-[#003580] flex items-center gap-2">
+                  <ImageIcon className="h-4 w-4 text-[#0052B4]" />
                   Sliding Graduation Pictures ({draft.graduationShowcase.photos.length})
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -528,8 +528,8 @@ export function HomepageCmsEditor({
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <label className="inline-flex items-center gap-1.5 rounded-md bg-[#6B1118] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#83161F] cursor-pointer shadow-xs">
-                  <Upload className="h-3.5 w-3.5 text-[#E8C55A]" />
+                <label className="inline-flex items-center gap-1.5 rounded-md bg-[#0052B4] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0066CC] cursor-pointer shadow-xs">
+                  <Upload className="h-3.5 w-3.5 text-[#F5B400]" />
                   {uploadingKey === 'grad-new' ? 'Uploading...' : 'Upload & Add New Photo'}
                   <input
                     type="file"
@@ -588,9 +588,9 @@ export function HomepageCmsEditor({
                       },
                     });
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#0B1F3A] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#15345C] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#003580] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#15345C] cursor-pointer"
                 >
-                  <Plus className="h-3.5 w-3.5 text-[#E8C55A]" /> Add by URL
+                  <Plus className="h-3.5 w-3.5 text-[#F5B400]" /> Add by URL
                 </button>
               </div>
             </div>
@@ -613,7 +613,7 @@ export function HomepageCmsEditor({
                       alt={photo.alt}
                       className="h-full w-full object-cover"
                     />
-                    <span className="absolute top-2.5 left-2.5 rounded-full bg-[#0B1F3A]/90 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#E8C55A]">
+                    <span className="absolute top-2.5 left-2.5 rounded-full bg-[#003580]/90 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#F5B400]">
                       Slide #{idx + 1}
                     </span>
                     <div className="absolute top-2.5 right-2.5 flex items-center gap-1">
@@ -628,7 +628,7 @@ export function HomepageCmsEditor({
                             graduationShowcase: { ...draft.graduationShowcase, photos: list },
                           });
                         }}
-                        className="rounded-full bg-white/95 p-1.5 text-slate-700 disabled:opacity-35 hover:text-[#0B1F3A] shadow-xs cursor-pointer"
+                        className="rounded-full bg-white/95 p-1.5 text-slate-700 disabled:opacity-35 hover:text-[#003580] shadow-xs cursor-pointer"
                         title="Move Earlier"
                       >
                         <ArrowUp className="h-3.5 w-3.5" />
@@ -644,7 +644,7 @@ export function HomepageCmsEditor({
                             graduationShowcase: { ...draft.graduationShowcase, photos: list },
                           });
                         }}
-                        className="rounded-full bg-white/95 p-1.5 text-slate-700 disabled:opacity-35 hover:text-[#0B1F3A] shadow-xs cursor-pointer"
+                        className="rounded-full bg-white/95 p-1.5 text-slate-700 disabled:opacity-35 hover:text-[#003580] shadow-xs cursor-pointer"
                         title="Move Later"
                       >
                         <ArrowDown className="h-3.5 w-3.5" />
@@ -730,7 +730,7 @@ export function HomepageCmsEditor({
       {/* ======================== SECTION 3: ABOUT & 4 PILLARS ======================== */}
       {section === 'about' && (
         <div className="rounded-lg bg-white border border-slate-200 p-6 space-y-5">
-          <h2 className="text-base font-bold text-[#0B1F3A] border-b border-slate-100 pb-3">
+          <h2 className="text-base font-bold text-[#003580] border-b border-slate-100 pb-3">
             About Split, Campus Photo &amp; 4 Institutional Pillars
           </h2>
 
@@ -808,7 +808,7 @@ export function HomepageCmsEditor({
 
           <div className="pt-4 border-t border-slate-100 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[#0B1F3A]">
+              <h3 className="text-sm font-bold text-[#003580]">
                 Institutional Pillars ({draft.aboutSplit.pillars.length})
               </h3>
               <button
@@ -825,9 +825,9 @@ export function HomepageCmsEditor({
                     },
                   })
                 }
-                className="inline-flex items-center gap-1 rounded-md bg-[#0B1F3A] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#15345C] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-md bg-[#003580] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#15345C] cursor-pointer"
               >
-                <Plus className="h-3.5 w-3.5 text-[#E8C55A]" /> Add Pillar
+                <Plus className="h-3.5 w-3.5 text-[#F5B400]" /> Add Pillar
               </button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -890,7 +890,7 @@ export function HomepageCmsEditor({
       {/* ======================== SECTION 4: STATS & FEE BANNER ======================== */}
       {section === 'metrics' && (
         <div className="rounded-lg bg-white border border-slate-200 p-6 space-y-5">
-          <h2 className="text-base font-bold text-[#0B1F3A] border-b border-slate-100 pb-3">
+          <h2 className="text-base font-bold text-[#003580] border-b border-slate-100 pb-3">
             Institutional Stats Banner &amp; Fee Structure PDF
           </h2>
 
@@ -931,7 +931,7 @@ export function HomepageCmsEditor({
                     list[idx] = { ...list[idx], value: e.target.value };
                     setDraft({ ...draft, metricsBanner: { ...draft.metricsBanner, stats: list } });
                   }}
-                  className="w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-extrabold text-[#0B1F3A]"
+                  className="w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-extrabold text-[#003580]"
                 />
                 <input
                   type="text"
@@ -991,7 +991,7 @@ export function HomepageCmsEditor({
       {section === 'pathways' && (
         <div className="space-y-6">
           <div className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
-            <h2 className="text-base font-bold text-[#0B1F3A] border-b border-slate-100 pb-3">
+            <h2 className="text-base font-bold text-[#003580] border-b border-slate-100 pb-3">
               Academic Programmes Section Headings
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1041,7 +1041,7 @@ export function HomepageCmsEditor({
           </div>
 
           <div className="rounded-lg bg-white border border-slate-200 p-6 space-y-5">
-            <h2 className="text-base font-bold text-[#0B1F3A] border-b border-slate-100 pb-3">
+            <h2 className="text-base font-bold text-[#003580] border-b border-slate-100 pb-3">
               Academic Pathways Tabs &amp; Practical Industry Split
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1066,7 +1066,7 @@ export function HomepageCmsEditor({
             </div>
 
             <div className="flex items-center justify-between pt-2">
-              <h3 className="text-sm font-bold text-[#0B1F3A]">
+              <h3 className="text-sm font-bold text-[#003580]">
                 Pathway Tabs ({draft.pathways.tabs.length})
               </h3>
               <button
@@ -1093,16 +1093,16 @@ export function HomepageCmsEditor({
                     },
                   })
                 }
-                className="inline-flex items-center gap-1 rounded-md bg-[#0B1F3A] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#15345C] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-md bg-[#003580] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#15345C] cursor-pointer"
               >
-                <Plus className="h-3.5 w-3.5 text-[#E8C55A]" /> Add Pathway Tab
+                <Plus className="h-3.5 w-3.5 text-[#F5B400]" /> Add Pathway Tab
               </button>
             </div>
 
             {draft.pathways.tabs.map((tabItem, idx) => (
               <div key={tabItem.id} className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-extrabold uppercase text-[#6B1118]">Pathway Tab #{idx + 1}</p>
+                  <p className="text-xs font-extrabold uppercase text-[#0052B4]">Pathway Tab #{idx + 1}</p>
                   {draft.pathways.tabs.length > 1 && (
                     <button
                       type="button"
@@ -1210,7 +1210,7 @@ export function HomepageCmsEditor({
 
             {/* Industry Split */}
             <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-3">
-              <p className="text-xs font-extrabold uppercase text-[#0B1F3A]">Practical Industry Exposure Feature</p>
+              <p className="text-xs font-extrabold uppercase text-[#003580]">Practical Industry Exposure Feature</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <input
                   type="text"
@@ -1293,7 +1293,7 @@ export function HomepageCmsEditor({
         <div className="space-y-6">
           {/* Director Quote Section */}
           <div className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
-            <h2 className="text-base font-bold text-[#0B1F3A] border-b border-slate-100 pb-3">
+            <h2 className="text-base font-bold text-[#003580] border-b border-slate-100 pb-3">
               Centre Director Quote Section
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1362,7 +1362,7 @@ export function HomepageCmsEditor({
 
           {/* Digital Services Gateway */}
           <div className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
-            <h2 className="text-base font-bold text-[#0B1F3A] border-b border-slate-100 pb-3">
+            <h2 className="text-base font-bold text-[#003580] border-b border-slate-100 pb-3">
               Digital Services Gateway Section
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1416,7 +1416,7 @@ export function HomepageCmsEditor({
 
           {/* Departments & News Headings */}
           <div className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
-            <h2 className="text-base font-bold text-[#0B1F3A] border-b border-slate-100 pb-3">
+            <h2 className="text-base font-bold text-[#003580] border-b border-slate-100 pb-3">
               Departments &amp; News Section Headings
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

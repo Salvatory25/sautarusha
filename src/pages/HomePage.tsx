@@ -120,14 +120,14 @@ export function HomePage() {
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
               {hp.directorSection.eyebrow}
             </p>
-            <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#0B1F3A]">
+            <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#003580]">
               {hp.directorSection.heading}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-12 items-center">
             <div className="md:col-span-5 md:order-2 flex items-center gap-4 md:justify-center bg-[#FAFBFD] md:bg-transparent p-3.5 md:p-0 rounded-lg border border-[#ECEEF3] md:border-0">
-              <div className="relative p-1.5 sm:p-2 rounded-full border-2 border-[#6B1118]/25 bg-gradient-to-tr from-[#0B1F3A]/10 via-[#F6F7F9] to-[#C89B1E]/20 shrink-0">
+              <div className="relative p-1.5 sm:p-2 rounded-full border-2 border-[#0052B4]/25 bg-gradient-to-tr from-[#003580]/10 via-[#F6F7F9] to-[#F5B400]/20 shrink-0">
                 <img
                   src={director.portrait_url || '/images/saut/PIC-2.jpg'}
                   alt={director.full_name}
@@ -135,8 +135,8 @@ export function HomePage() {
                 />
               </div>
               <div className="md:hidden min-w-0">
-                <p className="text-xs font-bold text-[#0B1F3A] leading-snug">{director.full_name}</p>
-                <p className="text-[11px] font-semibold text-[#6B1118] mt-0.5">{director.designation}</p>
+                <p className="text-xs font-bold text-[#003580] leading-snug">{director.full_name}</p>
+                <p className="text-[11px] font-semibold text-[#0052B4] mt-0.5">{director.designation}</p>
                 {director.qualifications && (
                   <p className="text-[10px] text-slate-500 mt-0.5">{director.qualifications}</p>
                 )}
@@ -144,21 +144,21 @@ export function HomePage() {
             </div>
 
             <div className="md:col-span-7 md:order-1 space-y-3 sm:space-y-4">
-              <span className="hidden sm:block text-5xl font-serif leading-none text-[#6B1118]" aria-hidden="true">
+              <span className="hidden sm:block text-5xl font-serif leading-none text-[#0052B4]" aria-hidden="true">
                 “
               </span>
               <p className="text-xs sm:text-lg leading-relaxed text-slate-700 font-medium">
                 {(hp.directorSection.quoteOverride || director.welcome_message || director.bio).replace(/^[“"]+|[”"]+$/g, '')}
               </p>
               <div className="hidden md:block pt-2">
-                <p className="text-sm font-bold text-[#0B1F3A]">{director.full_name}</p>
-                <p className="text-xs font-semibold text-[#6B1118]">{director.designation}</p>
+                <p className="text-sm font-bold text-[#003580]">{director.full_name}</p>
+                <p className="text-xs font-semibold text-[#0052B4]">{director.designation}</p>
                 {director.qualifications && (
                   <p className="text-[11px] text-slate-500 mt-0.5">{director.qualifications}</p>
                 )}
               </div>
               <div className="pt-1 sm:pt-2 flex flex-wrap gap-4 text-xs font-bold">
-                <Link to="/about#leadership" className="text-[#0B1F3A] hover:text-[#6B1118] underline">
+                <Link to="/about#leadership" className="text-[#003580] hover:text-[#0052B4] underline">
                   Read Full Welcome Address →
                 </Link>
                 {hp.directorSection.pdfUrl && (
@@ -166,7 +166,7 @@ export function HomePage() {
                     href={hp.directorSection.pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#6B1118] hover:text-[#0B1F3A] underline"
+                    className="text-[#0052B4] hover:text-[#003580] underline"
                   >
                     {hp.directorSection.pdfLabel || 'Signed Director’s Note (PDF)'}
                   </a>
@@ -184,10 +184,10 @@ export function HomePage() {
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-12 xl:gap-16 items-center">
             <div className="lg:col-span-5 space-y-3 sm:space-y-5">
-              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#6B1118]">
+              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#0052B4]">
                 {hp.aboutSplit.eyebrow}
               </p>
-              <h2 className="text-2xl sm:text-4xl font-bold text-[#0B1F3A] leading-tight">
+              <h2 className="text-2xl sm:text-4xl font-bold text-[#003580] leading-tight">
                 {hp.aboutSplit.heading}
               </h2>
               <p className="text-xs sm:text-base leading-relaxed text-slate-600">
@@ -196,7 +196,7 @@ export function HomePage() {
               <div className="pt-0.5">
                 <Link
                   to={hp.aboutSplit.ctaUrl || '/about'}
-                  className="inline-flex items-center gap-2 rounded-[1%] bg-[#6B1118] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#83161F] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-[1%] bg-[#0052B4] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#0066CC] transition-colors"
                 >
                   {hp.aboutSplit.ctaLabel} <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -213,7 +213,7 @@ export function HomePage() {
                 />
               </div>
               {hp.aboutSplit.quoteBox && (
-                <div className="mt-2.5 sm:mt-0 sm:absolute sm:bottom-0 sm:right-6 bg-[#6B1118] text-white p-3.5 sm:p-6 card-radius shadow-lg sm:max-w-sm">
+                <div className="mt-2.5 sm:mt-0 sm:absolute sm:bottom-0 sm:right-6 bg-[#0052B4] text-white p-3.5 sm:p-6 card-radius shadow-lg sm:max-w-sm">
                   <p className="text-xs sm:text-sm font-semibold leading-snug">{hp.aboutSplit.quoteBox}</p>
                 </div>
               )}
@@ -225,12 +225,12 @@ export function HomePage() {
             {hp.aboutSplit.pillars.map((item, idx) => (
               <div
                 key={`${item.eyebrow}-${idx}`}
-                className="rounded-md sm:rounded-none bg-[#FAFBFD] sm:bg-transparent border border-[#ECEEF3] sm:border-0 sm:border-l-2 sm:border-[#ECEEF3] p-3 sm:p-0 sm:pl-5 hover:border-[#6B1118] transition-colors"
+                className="rounded-md sm:rounded-none bg-[#FAFBFD] sm:bg-transparent border border-[#ECEEF3] sm:border-0 sm:border-l-2 sm:border-[#ECEEF3] p-3 sm:p-0 sm:pl-5 hover:border-[#0052B4] transition-colors"
               >
-                <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-[#6B1118] sm:text-slate-400">
+                <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-[#0052B4] sm:text-slate-400">
                   {item.eyebrow}
                 </p>
-                <h3 className="mt-1 text-xs sm:text-sm font-bold text-[#0B1F3A]">{item.title}</h3>
+                <h3 className="mt-1 text-xs sm:text-sm font-bold text-[#003580]">{item.title}</h3>
                 <p className="mt-1 sm:mt-2 text-[11px] sm:text-xs leading-snug sm:leading-relaxed text-slate-500 line-clamp-3 sm:line-clamp-none">
                   {item.text}
                 </p>
@@ -243,10 +243,10 @@ export function HomePage() {
       {/* ====================================================================
           3. COMPACT INSTITUTIONAL STATS BANNER (CMS-DYNAMIC)
       ==================================================================== */}
-      <section className="w-full bg-gradient-to-r from-[#5E0E15] via-[#6B1118] to-[#0B1F3A] text-white">
+      <section className="w-full bg-gradient-to-r from-[#003580] via-[#0052B4] to-[#003580] text-white">
         <div className="w-full px-4 sm:px-6 lg:px-8 py-7 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
           <div className="lg:col-span-8">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E8C55A]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F5B400]">
               {hp.metricsBanner.eyebrow} · {academicYear}
             </p>
             <h2 className="mt-1 sm:mt-2 text-lg sm:text-3xl font-bold text-white">
@@ -269,7 +269,7 @@ export function HomePage() {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 rounded-full bg-white/10 border border-white/20 pr-5 pl-1.5 py-1.5 hover:bg-white/20 transition-colors"
             >
-              <span className="flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white text-[#6B1118] shadow-sm">
+              <span className="flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white text-[#0052B4] shadow-sm">
                 <FileText className="h-4 w-4 sm:h-5 sm:w-5" />
               </span>
               <div className="text-left">
@@ -290,7 +290,7 @@ export function HomePage() {
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
               {hp.programmesSection.eyebrow}
             </p>
-            <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#0B1F3A]">
+            <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#003580]">
               {hp.programmesSection.heading}
             </h2>
 
@@ -310,7 +310,7 @@ export function HomePage() {
                   onClick={() => setProgFilter(pill.id)}
                   className={`rounded-[1%] px-3 py-1.5 sm:px-4 text-[11px] sm:text-xs font-semibold transition-colors ${
                     progFilter === pill.id
-                      ? 'bg-[#6B1118] text-white'
+                      ? 'bg-[#0052B4] text-white'
                       : 'bg-[#F6F7F9] text-slate-600 hover:bg-slate-200/70'
                   }`}
                 >
@@ -335,13 +335,13 @@ export function HomePage() {
                     loading="lazy"
                   />
                   {prog.tcu_code && (
-                    <span className="absolute top-2 right-2 rounded bg-[#0B1F3A]/90 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold text-[#E8C55A]">
+                    <span className="absolute top-2 right-2 rounded bg-[#003580]/90 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold text-[#F5B400]">
                       {prog.tcu_code}
                     </span>
                   )}
                 </div>
                 <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between">
-                  <h3 className="text-xs sm:text-base font-bold text-[#0B1F3A] group-hover:text-[#6B1118] transition-colors leading-snug line-clamp-2">
+                  <h3 className="text-xs sm:text-base font-bold text-[#003580] group-hover:text-[#0052B4] transition-colors leading-snug line-clamp-2">
                     {prog.title}
                   </h3>
                   <p className="mt-1.5 text-[10px] sm:text-xs text-slate-500">
@@ -356,7 +356,7 @@ export function HomePage() {
           <div className="mt-7 sm:mt-10 text-center">
             <Link
               to="/academics"
-              className="inline-flex items-center gap-2 rounded-[1%] bg-[#6B1118] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#83161F] transition-colors"
+              className="inline-flex items-center gap-2 rounded-[1%] bg-[#0052B4] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#0066CC] transition-colors"
             >
               {hp.programmesSection.ctaLabel} ({programmes.length || 11}) <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -373,7 +373,7 @@ export function HomePage() {
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
               {hp.pathways.eyebrow}
             </p>
-            <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#0B1F3A]">
+            <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#003580]">
               {hp.pathways.heading}
             </h2>
           </div>
@@ -386,7 +386,7 @@ export function HomePage() {
                 onClick={() => setActiveTabId(t.id)}
                 className={`pb-2.5 sm:pb-3.5 text-xs sm:text-sm font-bold whitespace-nowrap border-b-2 transition-colors ${
                   activePathwayTab?.id === t.id
-                    ? 'border-[#6B1118] text-[#0B1F3A]'
+                    ? 'border-[#0052B4] text-[#003580]'
                     : 'border-transparent text-slate-400 hover:text-slate-700'
                 }`}
               >
@@ -398,10 +398,10 @@ export function HomePage() {
           {activePathwayTab && (
             <div className="mt-6 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-12 items-center">
               <div className="lg:col-span-5 space-y-2.5 sm:space-y-4">
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#6B1118]">
+                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052B4]">
                   {activePathwayTab.eyebrow}
                 </p>
-                <h3 className="text-lg sm:text-3xl font-bold text-[#0B1F3A] leading-snug sm:leading-tight">
+                <h3 className="text-lg sm:text-3xl font-bold text-[#003580] leading-snug sm:leading-tight">
                   {activePathwayTab.title}
                 </h3>
                 <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
@@ -410,7 +410,7 @@ export function HomePage() {
                 <div className="pt-1">
                   <Link
                     to={activePathwayTab.ctaUrl || '/academics'}
-                    className="inline-flex items-center gap-1.5 rounded-[1%] bg-[#6B1118] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#83161F]"
+                    className="inline-flex items-center gap-1.5 rounded-[1%] bg-[#0052B4] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#0066CC]"
                   >
                     {activePathwayTab.ctaLabel} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -438,10 +438,10 @@ export function HomePage() {
               />
             </div>
             <div className="lg:col-span-6 space-y-2.5 sm:space-y-4 order-1 lg:order-2 lg:pl-6">
-              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#6B1118] sm:text-slate-400">
+              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#0052B4] sm:text-slate-400">
                 {hp.pathways.industrySplit.eyebrow}
               </p>
-              <h3 className="text-lg sm:text-3xl font-bold text-[#0B1F3A] leading-snug sm:leading-tight">
+              <h3 className="text-lg sm:text-3xl font-bold text-[#003580] leading-snug sm:leading-tight">
                 {hp.pathways.industrySplit.title}
               </h3>
               <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
@@ -450,7 +450,7 @@ export function HomePage() {
               <div className="pt-1">
                 <Link
                   to={hp.pathways.industrySplit.ctaUrl || '/student-life'}
-                  className="inline-flex items-center gap-1.5 rounded-[1%] bg-[#6B1118] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#83161F]"
+                  className="inline-flex items-center gap-1.5 rounded-[1%] bg-[#0052B4] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#0066CC]"
                 >
                   {hp.pathways.industrySplit.ctaLabel} <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -479,7 +479,7 @@ export function HomePage() {
               <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
                 {hp.portalsSection.eyebrow}
               </p>
-              <h2 className="text-xl sm:text-3xl font-bold text-[#0B1F3A] leading-tight">
+              <h2 className="text-xl sm:text-3xl font-bold text-[#003580] leading-tight">
                 {hp.portalsSection.heading}
               </h2>
               <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
@@ -492,12 +492,12 @@ export function HomePage() {
                     href={svc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between card-radius border border-[#E6E8EE] bg-[#FAFBFD] px-3 py-2.5 sm:px-4 sm:py-3 hover:border-[#6B1118] hover:bg-white transition-colors"
+                    className="group flex items-center justify-between card-radius border border-[#E6E8EE] bg-[#FAFBFD] px-3 py-2.5 sm:px-4 sm:py-3 hover:border-[#0052B4] hover:bg-white transition-colors"
                   >
-                    <span className="text-[11px] sm:text-xs font-bold text-[#0B1F3A] group-hover:text-[#6B1118] truncate">
+                    <span className="text-[11px] sm:text-xs font-bold text-[#003580] group-hover:text-[#0052B4] truncate">
                       {svc.shortLabel}
                     </span>
-                    <ExternalLink className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-slate-400 group-hover:text-[#6B1118] shrink-0 ml-1" />
+                    <ExternalLink className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-slate-400 group-hover:text-[#0052B4] shrink-0 ml-1" />
                   </a>
                 ))}
               </div>
@@ -515,7 +515,7 @@ export function HomePage() {
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
               {hp.departmentsSection.eyebrow}
             </p>
-            <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#0B1F3A]">
+            <h2 className="mt-1 sm:mt-2 text-2xl sm:text-4xl font-bold text-[#003580]">
               {hp.departmentsSection.heading}
             </h2>
           </div>
@@ -529,10 +529,10 @@ export function HomePage() {
                   to={`/academics?department=${dept.slug}`}
                   className="group flex flex-col items-center p-2 sm:p-0"
                 >
-                  <div className="h-16 w-16 sm:h-28 sm:w-28 rounded-full bg-[#F6F7F9] border-2 border-[#E6E8EE] group-hover:border-[#6B1118] group-hover:bg-[#6B1118] flex items-center justify-center transition-all shadow-xs">
-                    <Icon className="h-6 w-6 sm:h-10 sm:w-10 text-[#0B1F3A] group-hover:text-white transition-colors" />
+                  <div className="h-16 w-16 sm:h-28 sm:w-28 rounded-full bg-[#F6F7F9] border-2 border-[#E6E8EE] group-hover:border-[#0052B4] group-hover:bg-[#0052B4] flex items-center justify-center transition-all shadow-xs">
+                    <Icon className="h-6 w-6 sm:h-10 sm:w-10 text-[#003580] group-hover:text-white transition-colors" />
                   </div>
-                  <h3 className="mt-2.5 sm:mt-5 text-xs sm:text-sm font-bold text-[#0B1F3A] group-hover:text-[#6B1118] transition-colors leading-snug">
+                  <h3 className="mt-2.5 sm:mt-5 text-xs sm:text-sm font-bold text-[#003580] group-hover:text-[#0052B4] transition-colors leading-snug">
                     {dept.name}
                   </h3>
                   <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs text-slate-500">{dept.faculty}</p>
@@ -550,7 +550,7 @@ export function HomePage() {
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-6 sm:mb-10">
             <div>
-              <h2 className="text-xl sm:text-3xl font-bold text-[#0B1F3A]">
+              <h2 className="text-xl sm:text-3xl font-bold text-[#003580]">
                 {hp.newsSection.heading}
               </h2>
             </div>
@@ -559,7 +559,7 @@ export function HomePage() {
             </p>
             <Link
               to="/news"
-              className="inline-flex items-center gap-1.5 rounded-[1%] bg-[#6B1118] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#83161F] shrink-0 self-start md:self-auto"
+              className="inline-flex items-center gap-1.5 rounded-[1%] bg-[#0052B4] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white hover:bg-[#0066CC] shrink-0 self-start md:self-auto"
             >
               {hp.newsSection.ctaLabel}
             </Link>
@@ -584,10 +584,10 @@ export function HomePage() {
                 </Link>
                 <div className="p-3.5 sm:p-6 flex-1 flex flex-col justify-between min-w-0">
                   <div>
-                    <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#6B1118] truncate">
+                    <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#0052B4] truncate">
                       {article.category} · <span className="text-slate-400 font-medium">{formatDate(article.published_at)}</span>
                     </p>
-                    <h3 className="mt-1 sm:mt-2 text-xs sm:text-base font-bold text-[#0B1F3A] leading-snug hover:text-[#6B1118] transition-colors line-clamp-2">
+                    <h3 className="mt-1 sm:mt-2 text-xs sm:text-base font-bold text-[#003580] leading-snug hover:text-[#0052B4] transition-colors line-clamp-2">
                       <Link to={`/news/${article.slug}`}>{article.title}</Link>
                     </h3>
                     <p className="hidden sm:block mt-2 text-xs sm:text-sm text-slate-500 line-clamp-3 leading-relaxed">
@@ -596,7 +596,7 @@ export function HomePage() {
                   </div>
                   <Link
                     to={`/news/${article.slug}`}
-                    className="mt-2 sm:mt-5 inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-[#0B1F3A] hover:text-[#6B1118]"
+                    className="mt-2 sm:mt-5 inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-[#003580] hover:text-[#0052B4]"
                   >
                     Read more <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   </Link>
@@ -608,18 +608,18 @@ export function HomePage() {
           {events.length > 0 && (
             <div className="mt-8 sm:mt-12 pt-6 sm:pt-10 border-t border-[#E2E5EC]">
               <div className="flex items-center justify-between mb-4 sm:mb-5">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B1F3A] flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-[#6B1118]" /> Upcoming Campus Events
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#003580] flex items-center gap-2">
+                  <Calendar className="h-4 w-4 text-[#0052B4]" /> Upcoming Campus Events
                 </p>
-                <Link to="/news#events" className="text-xs font-bold text-[#6B1118] hover:underline">
+                <Link to="/news#events" className="text-xs font-bold text-[#0052B4] hover:underline">
                   Full Calendar →
                 </Link>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
                 {events.map((ev) => (
                   <div key={ev.id} className="card-radius bg-white border border-[#E6E8EE] p-3.5 sm:p-5 flex items-start gap-3.5">
-                    <div className="rounded-[1%] bg-[#0B1F3A] text-white px-2.5 py-1.5 sm:px-3 sm:py-2 text-center shrink-0 min-w-[46px] sm:min-w-[54px]">
-                      <p className="text-[9px] sm:text-[10px] font-bold uppercase text-[#E8C55A]">
+                    <div className="rounded-[1%] bg-[#003580] text-white px-2.5 py-1.5 sm:px-3 sm:py-2 text-center shrink-0 min-w-[46px] sm:min-w-[54px]">
+                      <p className="text-[9px] sm:text-[10px] font-bold uppercase text-[#F5B400]">
                         {new Date(ev.start_date).toLocaleDateString('en-US', { month: 'short' })}
                       </p>
                       <p className="text-sm sm:text-base font-extrabold leading-none mt-0.5">
@@ -627,9 +627,9 @@ export function HomePage() {
                       </p>
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-xs sm:text-sm font-bold text-[#0B1F3A] leading-snug line-clamp-2">{ev.title}</h3>
+                      <h3 className="text-xs sm:text-sm font-bold text-[#003580] leading-snug line-clamp-2">{ev.title}</h3>
                       <p className="mt-1 text-[11px] sm:text-xs text-slate-500 flex items-center gap-1 truncate">
-                        <MapPin className="h-3 w-3 text-[#6B1118] shrink-0" /> {ev.location}
+                        <MapPin className="h-3 w-3 text-[#0052B4] shrink-0" /> {ev.location}
                       </p>
                     </div>
                   </div>

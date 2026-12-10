@@ -206,11 +206,11 @@ export function GraduationShowcaseSection({
 
                     {/* Subtle caption overlay on active card */}
                     {isActive && (
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071426]/90 via-[#071426]/45 to-transparent p-4 pt-12 text-white">
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#042159]/90 via-[#042159]/45 to-transparent p-4 pt-12 text-white">
                         <div className="flex items-end justify-between gap-2">
                           <div className="min-w-0">
                             {slide.tag && (
-                              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.16em] text-[#E8C55A]">
+                              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5B400]">
                                 {slide.tag}
                               </span>
                             )}
@@ -219,7 +219,7 @@ export function GraduationShowcaseSection({
                             </p>
                           </div>
                           <span
-                            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur-xs text-white opacity-80 group-hover:opacity-100 group-hover:bg-[#6B1118] transition-all"
+                            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur-xs text-white opacity-80 group-hover:opacity-100 group-hover:bg-[#0052B4] transition-all"
                             aria-hidden="true"
                           >
                             <Maximize2 className="h-3.5 w-3.5" />
@@ -234,7 +234,7 @@ export function GraduationShowcaseSection({
               {/* Signature Accent Dot at top-right of center card (from design inspiration) */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-3 sm:top-5 right-[calc(50%-108px)] sm:right-[calc(50%-160px)] md:right-[calc(50%-170px)] z-30 h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-full bg-[#0B1F3A] ring-4 ring-white shadow-sm"
+                className="pointer-events-none absolute top-3 sm:top-5 right-[calc(50%-108px)] sm:right-[calc(50%-160px)] md:right-[calc(50%-170px)] z-30 h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-full bg-[#003580] ring-4 ring-white shadow-sm"
               />
             </div>
           </div>
@@ -245,14 +245,14 @@ export function GraduationShowcaseSection({
           <div className="lg:col-span-6 space-y-5 sm:space-y-6 lg:pl-6">
             {/* Outlined Pill Eyebrow Badge */}
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#0B1F3A]/30 bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0B1F3A]">
-                <GraduationCap className="h-3.5 w-3.5 text-[#6B1118]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#003580]/30 bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#003580]">
+                <GraduationCap className="h-3.5 w-3.5 text-[#0052B4]" aria-hidden="true" />
                 {badge}
               </span>
             </div>
 
             {/* Bold Modern Headline */}
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0B1F3A] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#003580] leading-[1.12] tracking-tight">
               {heading}
             </h2>
 
@@ -266,7 +266,7 @@ export function GraduationShowcaseSection({
               {ctaUrl ? (
                 <Link
                   to={ctaUrl}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#0B1F3A] px-7 py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#6B1118] transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#003580] px-7 py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#0052B4] transition-colors shadow-sm"
                 >
                   {ctaLabel}
                   <ArrowRight className="h-4 w-4" />
@@ -275,7 +275,7 @@ export function GraduationShowcaseSection({
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(true)}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#0B1F3A] px-7 py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#6B1118] transition-colors shadow-sm cursor-pointer"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#003580] px-7 py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#0052B4] transition-colors shadow-sm cursor-pointer"
                 >
                   {ctaLabel}
                   <ArrowRight className="h-4 w-4" />
@@ -299,7 +299,7 @@ export function GraduationShowcaseSection({
           role="dialog"
           aria-modal="true"
           aria-label={`${heading} Photo Viewer`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#071426]/92 backdrop-blur-sm p-4 sm:p-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#042159]/92 backdrop-blur-sm p-4 sm:p-8"
           onClick={() => setLightboxOpen(false)}
         >
           <div
@@ -311,7 +311,7 @@ export function GraduationShowcaseSection({
               type="button"
               onClick={() => setLightboxOpen(false)}
               aria-label="Close photo viewer"
-              className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-[#6B1118] transition-colors cursor-pointer"
+              className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-[#0052B4] transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -330,7 +330,7 @@ export function GraduationShowcaseSection({
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous photo"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-[#6B1118] transition-colors cursor-pointer"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-[#0052B4] transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -338,7 +338,7 @@ export function GraduationShowcaseSection({
                     type="button"
                     onClick={goNext}
                     aria-label="Next photo"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-[#6B1118] transition-colors cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-[#0052B4] transition-colors cursor-pointer"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -349,7 +349,7 @@ export function GraduationShowcaseSection({
             <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full text-white px-1">
               <div>
                 {activeSlide.tag && (
-                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E8C55A]">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5B400]">
                     {activeSlide.tag} · {badge}
                   </span>
                 )}

@@ -95,7 +95,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col bg-white text-[#141A24]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#0B1F3A] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#003580] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
       >
         Skip to main content
       </a>
@@ -296,7 +296,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                                 className="flex items-start justify-between gap-2 rounded px-3 py-2 hover:bg-[#F6F7F9] transition-colors"
                               >
                                 <div>
-                                  <p className="text-xs font-bold text-[#0B1F3A]">{sub.label}</p>
+                                  <p className="text-xs font-bold text-[#003580]">{sub.label}</p>
                                   <p className="text-[11px] text-slate-500 mt-0.5">{sub.description}</p>
                                 </div>
                                 <ExternalLink className="h-3 w-3 text-[#0B66C3] shrink-0 mt-0.5" />
@@ -308,7 +308,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                                 onClick={() => setOpenMenu(null)}
                                 className="block rounded px-3 py-2 hover:bg-[#F6F7F9] transition-colors"
                               >
-                                <p className="text-xs font-bold text-[#0B1F3A]">{sub.label}</p>
+                                <p className="text-xs font-bold text-[#003580]">{sub.label}</p>
                                 <p className="text-[11px] text-slate-500 mt-0.5">{sub.description}</p>
                               </Link>
                             )
@@ -344,14 +344,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       <button
                         type="button"
                         onClick={() => setMobileSubmenu(mobileSubmenu === item.label ? null : item.label)}
-                        className="flex w-full items-center justify-between py-3 text-sm font-bold text-[#0B1F3A]"
+                        className="flex w-full items-center justify-between py-3 text-sm font-bold text-[#003580]"
                         aria-expanded={mobileSubmenu === item.label}
                       >
                         {item.label}
-                        <ChevronDown className={`h-4 w-4 ${mobileSubmenu === item.label ? 'rotate-180 text-[#6B1118]' : ''}`} />
+                        <ChevronDown className={`h-4 w-4 ${mobileSubmenu === item.label ? 'rotate-180 text-[#0052B4]' : ''}`} />
                       </button>
                       {mobileSubmenu === item.label && (
-                        <div className="pl-3 pb-3 space-y-1.5 border-l-2 border-[#6B1118] ml-1 mb-2">
+                        <div className="pl-3 pb-3 space-y-1.5 border-l-2 border-[#0052B4] ml-1 mb-2">
                           {item.children.map((sub) =>
                             sub.external ? (
                               <a
@@ -368,7 +368,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                                 key={sub.label}
                                 to={sub.to}
                                 onClick={() => setMobileOpen(false)}
-                                className="block py-1 text-xs font-medium text-slate-600 hover:text-[#6B1118]"
+                                className="block py-1 text-xs font-medium text-slate-600 hover:text-[#0052B4]"
                               >
                                 {sub.label}
                               </Link>
@@ -381,7 +381,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     <Link
                       to={item.to}
                       onClick={() => setMobileOpen(false)}
-                      className="block py-3 text-sm font-bold text-[#0B1F3A]"
+                      className="block py-3 text-sm font-bold text-[#003580]"
                     >
                       {item.label}
                     </Link>
@@ -393,7 +393,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   href="https://oas.sautarusha.ac.tz/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 text-center rounded bg-[#6B1118] py-2.5 text-xs font-bold text-white"
+                  className="flex-1 text-center rounded bg-[#0052B4] py-2.5 text-xs font-bold text-white"
                 >
                   Apply Online (OAS)
                 </a>
@@ -401,7 +401,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   href="https://saris.sautarusha.ac.tz/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded border border-[#0B1F3A] px-4 py-2.5 text-xs font-bold text-[#0B1F3A]"
+                  className="rounded border border-[#003580] px-4 py-2.5 text-xs font-bold text-[#003580]"
                 >
                   SARIS
                 </a>
@@ -418,7 +418,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* ====================================================================
           INSPIRATION-ALIGNED DEEP BURGUNDY / NAVY CTA + COMPACT 2x2 MOBILE FOOTER
       ==================================================================== */}
-      <footer className="bg-gradient-to-br from-[#0B1F3A] via-[#0B1F3A] to-[#4A0C12] text-slate-300">
+      <footer className="bg-gradient-to-br from-[#003580] via-[#003580] to-[#4A0C12] text-slate-300">
         {/* Top Integrated CTA Row (Compact on Mobile, Full Width) */}
         <div className="border-b border-white/10 w-full">
           <div className="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-11 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
@@ -433,9 +433,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 href="https://oas.sautarusha.ac.tz/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded bg-white px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-[#0B1F3A] hover:bg-[#F6F7F9] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded bg-white px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-[#003580] hover:bg-[#F6F7F9] transition-colors"
               >
-                Apply Now (OAS) <ArrowUpRight className="h-3.5 w-3.5 text-[#6B1118]" />
+                Apply Now (OAS) <ArrowUpRight className="h-3.5 w-3.5 text-[#0052B4]" />
               </a>
               <Link
                 to="/contact"
@@ -467,7 +467,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     href={inst.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 font-semibold text-white hover:bg-[#6B1118] transition-colors"
+                    className="rounded bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 font-semibold text-white hover:bg-[#0052B4] transition-colors"
                   >
                     Facebook
                   </a>
@@ -477,7 +477,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     href={inst.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 font-semibold text-white hover:bg-[#6B1118] transition-colors"
+                    className="rounded bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 font-semibold text-white hover:bg-[#0052B4] transition-colors"
                   >
                     Instagram
                   </a>
@@ -520,7 +520,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 ))}
                 <li className="pt-1.5 sm:pt-2 border-t border-white/10">
                   <Link to="/admin" className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#E8C55A] shrink-0" /> Staff CMS &amp; CRM
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#F5B400] shrink-0" /> Staff CMS &amp; CRM
                   </Link>
                 </li>
               </ul>

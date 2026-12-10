@@ -259,10 +259,10 @@ export function AcademicsPage() {
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#A61B22]">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0052B4]">
                 Verified Institutional Course List
               </p>
-              <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold text-[#0B1F3A]">
+              <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold text-[#003580]">
                 Programmes Offered at SAUT Arusha Centre
               </h2>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">
@@ -274,18 +274,18 @@ export function AcademicsPage() {
                 href="https://oas.sautarusha.ac.tz/uploads/docs/17210459947265.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-[#F8F7F4] px-3.5 py-2 text-[#0B1F3A] hover:border-[#0B1F3A] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-[#F8F7F4] px-3.5 py-2 text-[#003580] hover:border-[#003580] transition-colors"
               >
-                <FileText className="h-3.5 w-3.5 text-[#A61B22]" />
+                <FileText className="h-3.5 w-3.5 text-[#0052B4]" />
                 Bachelor’s Guide (SAA01–SAA04) ↗
               </a>
               <a
                 href="https://oas.sautarusha.ac.tz/uploads/docs/17189583914074.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-[#F8F7F4] px-3.5 py-2 text-[#0B1F3A] hover:border-[#0B1F3A] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-[#F8F7F4] px-3.5 py-2 text-[#003580] hover:border-[#003580] transition-colors"
               >
-                <FileText className="h-3.5 w-3.5 text-[#A61B22]" />
+                <FileText className="h-3.5 w-3.5 text-[#0052B4]" />
                 Master’s Guide (SAAM01) ↗
               </a>
             </div>
@@ -296,37 +296,37 @@ export function AcademicsPage() {
             <div className="card-radius border border-slate-200 bg-[#F8F7F4] p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="rounded bg-[#0B1F3A] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#E8C55A]">
+                  <span className="rounded bg-[#003580] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#F5B400]">
                     Certificate
                   </span>
                   <span className="text-[11px] font-semibold text-slate-500">1 Year · Evening</span>
                 </div>
-                <h3 className="text-base font-extrabold text-[#0B1F3A]">Certificate Programmes</h3>
+                <h3 className="text-base font-extrabold text-[#003580]">Certificate Programmes</h3>
                 <ul className="mt-3.5 space-y-2.5 text-sm">
                   <li>
                     <Link
                       to="/academics/certificate-in-business-administration"
-                      className="font-semibold text-slate-800 hover:text-[#A61B22] transition-colors flex items-start gap-2"
+                      className="font-semibold text-slate-800 hover:text-[#0052B4] transition-colors flex items-start gap-2"
                     >
-                      <BookOpen className="h-4 w-4 text-[#C89B1E] shrink-0 mt-0.5" />
+                      <BookOpen className="h-4 w-4 text-[#F5B400] shrink-0 mt-0.5" />
                       <span>Certificate in Business Administration</span>
                     </Link>
                   </li>
                   <li>
                     <Link
                       to="/academics/certificate-in-accountancy"
-                      className="font-semibold text-slate-800 hover:text-[#A61B22] transition-colors flex items-start gap-2"
+                      className="font-semibold text-slate-800 hover:text-[#0052B4] transition-colors flex items-start gap-2"
                     >
-                      <BookOpen className="h-4 w-4 text-[#C89B1E] shrink-0 mt-0.5" />
+                      <BookOpen className="h-4 w-4 text-[#F5B400] shrink-0 mt-0.5" />
                       <span>Certificate in Accountancy</span>
                     </Link>
                   </li>
                   <li>
                     <Link
                       to="/academics/certificate-in-law"
-                      className="font-semibold text-slate-800 hover:text-[#A61B22] transition-colors flex items-start gap-2"
+                      className="font-semibold text-slate-800 hover:text-[#0052B4] transition-colors flex items-start gap-2"
                     >
-                      <BookOpen className="h-4 w-4 text-[#C89B1E] shrink-0 mt-0.5" />
+                      <BookOpen className="h-4 w-4 text-[#F5B400] shrink-0 mt-0.5" />
                       <span>Certificate in Law</span>
                     </Link>
                   </li>
@@ -335,7 +335,7 @@ export function AcademicsPage() {
               <button
                 type="button"
                 onClick={() => handleLevelChange('certificate')}
-                className="mt-5 pt-3 border-t border-slate-200 text-left text-xs font-bold text-[#0B1F3A] hover:text-[#A61B22] inline-flex items-center gap-1"
+                className="mt-5 pt-3 border-t border-slate-200 text-left text-xs font-bold text-[#003580] hover:text-[#0052B4] inline-flex items-center gap-1"
               >
                 Filter Certificate Courses <ArrowRight className="h-3.5 w-3.5" />
               </button>
@@ -345,37 +345,37 @@ export function AcademicsPage() {
             <div className="card-radius border border-slate-200 bg-[#F8F7F4] p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="rounded bg-[#0B1F3A] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#E8C55A]">
+                  <span className="rounded bg-[#003580] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#F5B400]">
                     Diploma
                   </span>
                   <span className="text-[11px] font-semibold text-slate-500">2 Years · Evening</span>
                 </div>
-                <h3 className="text-base font-extrabold text-[#0B1F3A]">Diploma Programmes</h3>
+                <h3 className="text-base font-extrabold text-[#003580]">Diploma Programmes</h3>
                 <ul className="mt-3.5 space-y-2.5 text-sm">
                   <li>
                     <Link
                       to="/academics/diploma-in-business-administration"
-                      className="font-semibold text-slate-800 hover:text-[#A61B22] transition-colors flex items-start gap-2"
+                      className="font-semibold text-slate-800 hover:text-[#0052B4] transition-colors flex items-start gap-2"
                     >
-                      <BookOpen className="h-4 w-4 text-[#C89B1E] shrink-0 mt-0.5" />
+                      <BookOpen className="h-4 w-4 text-[#F5B400] shrink-0 mt-0.5" />
                       <span>Diploma in Business Administration</span>
                     </Link>
                   </li>
                   <li>
                     <Link
                       to="/academics/diploma-in-accountancy"
-                      className="font-semibold text-slate-800 hover:text-[#A61B22] transition-colors flex items-start gap-2"
+                      className="font-semibold text-slate-800 hover:text-[#0052B4] transition-colors flex items-start gap-2"
                     >
-                      <BookOpen className="h-4 w-4 text-[#C89B1E] shrink-0 mt-0.5" />
+                      <BookOpen className="h-4 w-4 text-[#F5B400] shrink-0 mt-0.5" />
                       <span>Diploma in Accountancy</span>
                     </Link>
                   </li>
                   <li>
                     <Link
                       to="/academics/diploma-in-law"
-                      className="font-semibold text-slate-800 hover:text-[#A61B22] transition-colors flex items-start gap-2"
+                      className="font-semibold text-slate-800 hover:text-[#0052B4] transition-colors flex items-start gap-2"
                     >
-                      <BookOpen className="h-4 w-4 text-[#C89B1E] shrink-0 mt-0.5" />
+                      <BookOpen className="h-4 w-4 text-[#F5B400] shrink-0 mt-0.5" />
                       <span>Diploma in Law</span>
                     </Link>
                   </li>
@@ -384,7 +384,7 @@ export function AcademicsPage() {
               <button
                 type="button"
                 onClick={() => handleLevelChange('diploma')}
-                className="mt-5 pt-3 border-t border-slate-200 text-left text-xs font-bold text-[#0B1F3A] hover:text-[#A61B22] inline-flex items-center gap-1"
+                className="mt-5 pt-3 border-t border-slate-200 text-left text-xs font-bold text-[#003580] hover:text-[#0052B4] inline-flex items-center gap-1"
               >
                 Filter Diploma Courses <ArrowRight className="h-3.5 w-3.5" />
               </button>
@@ -394,55 +394,55 @@ export function AcademicsPage() {
             <div className="card-radius border border-slate-200 bg-[#F8F7F4] p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="rounded bg-[#0B1F3A] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#E8C55A]">
+                  <span className="rounded bg-[#003580] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#F5B400]">
                     Bachelor’s Degree
                   </span>
                   <span className="text-[11px] font-semibold text-slate-500">3–4 Years · Full-Time</span>
                 </div>
-                <h3 className="text-base font-extrabold text-[#0B1F3A]">Bachelor’s Degree Programmes</h3>
+                <h3 className="text-base font-extrabold text-[#003580]">Bachelor’s Degree Programmes</h3>
                 <ul className="mt-3.5 space-y-2.5 text-sm">
                   <li>
                     <Link
                       to="/academics/bachelor-of-arts-with-education"
-                      className="font-semibold text-slate-800 hover:text-[#A61B22] transition-colors flex items-start gap-2"
+                      className="font-semibold text-slate-800 hover:text-[#0052B4] transition-colors flex items-start gap-2"
                     >
-                      <GraduationCap className="h-4 w-4 text-[#C89B1E] shrink-0 mt-0.5" />
+                      <GraduationCap className="h-4 w-4 text-[#F5B400] shrink-0 mt-0.5" />
                       <span>
-                        Bachelor of Arts with Education <strong className="text-[#0B1F3A]">(SAA01)</strong> – 3 years
+                        Bachelor of Arts with Education <strong className="text-[#003580]">(SAA01)</strong> – 3 years
                       </span>
                     </Link>
                   </li>
                   <li>
                     <Link
                       to="/academics/bachelor-of-science-in-tourism-and-hospitality-management"
-                      className="font-semibold text-slate-800 hover:text-[#A61B22] transition-colors flex items-start gap-2"
+                      className="font-semibold text-slate-800 hover:text-[#0052B4] transition-colors flex items-start gap-2"
                     >
-                      <GraduationCap className="h-4 w-4 text-[#C89B1E] shrink-0 mt-0.5" />
+                      <GraduationCap className="h-4 w-4 text-[#F5B400] shrink-0 mt-0.5" />
                       <span>
                         Bachelor of Science in Tourism / Tourism &amp; Hospitality Management{' '}
-                        <strong className="text-[#0B1F3A]">(SAA02)</strong> – 3 years
+                        <strong className="text-[#003580]">(SAA02)</strong> – 3 years
                       </span>
                     </Link>
                   </li>
                   <li>
                     <Link
                       to="/academics/bachelor-of-laws"
-                      className="font-semibold text-slate-800 hover:text-[#A61B22] transition-colors flex items-start gap-2"
+                      className="font-semibold text-slate-800 hover:text-[#0052B4] transition-colors flex items-start gap-2"
                     >
-                      <GraduationCap className="h-4 w-4 text-[#C89B1E] shrink-0 mt-0.5" />
+                      <GraduationCap className="h-4 w-4 text-[#F5B400] shrink-0 mt-0.5" />
                       <span>
-                        Bachelor of Laws <strong className="text-[#0B1F3A]">(SAA03)</strong> – 4 years
+                        Bachelor of Laws <strong className="text-[#003580]">(SAA03)</strong> – 4 years
                       </span>
                     </Link>
                   </li>
                   <li>
                     <Link
                       to="/academics/bachelor-of-accounting-and-finance"
-                      className="font-semibold text-slate-800 hover:text-[#A61B22] transition-colors flex items-start gap-2"
+                      className="font-semibold text-slate-800 hover:text-[#0052B4] transition-colors flex items-start gap-2"
                     >
-                      <GraduationCap className="h-4 w-4 text-[#C89B1E] shrink-0 mt-0.5" />
+                      <GraduationCap className="h-4 w-4 text-[#F5B400] shrink-0 mt-0.5" />
                       <span>
-                        Bachelor of Accounting and Finance <strong className="text-[#0B1F3A]">(SAA04)</strong> – 3 years
+                        Bachelor of Accounting and Finance <strong className="text-[#003580]">(SAA04)</strong> – 3 years
                       </span>
                     </Link>
                   </li>
@@ -451,7 +451,7 @@ export function AcademicsPage() {
               <button
                 type="button"
                 onClick={() => handleLevelChange('undergraduate')}
-                className="mt-5 pt-3 border-t border-slate-200 text-left text-xs font-bold text-[#0B1F3A] hover:text-[#A61B22] inline-flex items-center gap-1"
+                className="mt-5 pt-3 border-t border-slate-200 text-left text-xs font-bold text-[#003580] hover:text-[#0052B4] inline-flex items-center gap-1"
               >
                 Filter Bachelor’s Degrees <ArrowRight className="h-3.5 w-3.5" />
               </button>
@@ -461,21 +461,21 @@ export function AcademicsPage() {
             <div className="card-radius border border-slate-200 bg-[#F8F7F4] p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="rounded bg-[#6B1118] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                  <span className="rounded bg-[#0052B4] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                     Master’s Degree
                   </span>
                   <span className="text-[11px] font-semibold text-slate-500">2 Years · Postgraduate</span>
                 </div>
-                <h3 className="text-base font-extrabold text-[#0B1F3A]">Master’s Degree Programme</h3>
+                <h3 className="text-base font-extrabold text-[#003580]">Master’s Degree Programme</h3>
                 <ul className="mt-3.5 space-y-2.5 text-sm">
                   <li>
                     <Link
                       to="/academics/master-of-arts-in-education-management"
-                      className="font-semibold text-slate-800 hover:text-[#A61B22] transition-colors flex items-start gap-2"
+                      className="font-semibold text-slate-800 hover:text-[#0052B4] transition-colors flex items-start gap-2"
                     >
-                      <GraduationCap className="h-4 w-4 text-[#C89B1E] shrink-0 mt-0.5" />
+                      <GraduationCap className="h-4 w-4 text-[#F5B400] shrink-0 mt-0.5" />
                       <span>
-                        Master of Arts in Education Management <strong className="text-[#0B1F3A]">(SAAM01)</strong> – 2 years
+                        Master of Arts in Education Management <strong className="text-[#003580]">(SAAM01)</strong> – 2 years
                       </span>
                     </Link>
                   </li>
@@ -486,12 +486,12 @@ export function AcademicsPage() {
                     href="https://oas.sautarusha.ac.tz/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-[#0B1F3A] underline hover:text-[#A61B22]"
+                    className="font-bold text-[#003580] underline hover:text-[#0052B4]"
                   >
                     SAUT Arusha Online Application System (OAS)
                   </a>{' '}
                   or review{' '}
-                  <Link to="/admissions" className="font-bold text-[#0B1F3A] underline hover:text-[#A61B22]">
+                  <Link to="/admissions" className="font-bold text-[#003580] underline hover:text-[#0052B4]">
                     Admissions &amp; Entry Requirements
                   </Link>
                   .
@@ -500,7 +500,7 @@ export function AcademicsPage() {
               <button
                 type="button"
                 onClick={() => handleLevelChange('postgraduate')}
-                className="mt-5 pt-3 border-t border-slate-200 text-left text-xs font-bold text-[#0B1F3A] hover:text-[#A61B22] inline-flex items-center gap-1"
+                className="mt-5 pt-3 border-t border-slate-200 text-left text-xs font-bold text-[#003580] hover:text-[#0052B4] inline-flex items-center gap-1"
               >
                 View Master’s Programme <ArrowRight className="h-3.5 w-3.5" />
               </button>
@@ -520,8 +520,8 @@ export function AcademicsPage() {
                 onClick={() => handleLevelChange(l.id)}
                 className={`rounded-md px-4 py-2 text-xs font-bold transition-colors ${
                   level === l.id
-                    ? 'bg-[#0B1F3A] text-white'
-                    : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0B1F3A]'
+                    ? 'bg-[#003580] text-white'
+                    : 'bg-white text-slate-700 border border-slate-200 hover:border-[#003580]'
                 }`}
               >
                 {l.label}
@@ -538,7 +538,7 @@ export function AcademicsPage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filter by title or code (e.g., SAA01, SAA03, SAAM01, LLB, BAF, MEM)..."
                 aria-label="Filter programmes"
-                className="w-full rounded-md border border-slate-300 bg-white pl-10 pr-4 py-2.5 text-sm focus:border-[#0B1F3A] focus:outline-none"
+                className="w-full rounded-md border border-slate-300 bg-white pl-10 pr-4 py-2.5 text-sm focus:border-[#003580] focus:outline-none"
               />
             </div>
 
@@ -552,7 +552,7 @@ export function AcademicsPage() {
                 setSearchParams(p);
               }}
               aria-label="Filter by academic department"
-              className="rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 focus:border-[#0B1F3A] focus:outline-none"
+              className="rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 focus:border-[#003580] focus:outline-none"
             >
               <option value="">All Academic Departments</option>
               {departments.map((d) => (
@@ -573,7 +573,7 @@ export function AcademicsPage() {
           ) : programmes.length === 0 ? (
             <div className="card-radius border border-slate-200 bg-[#F8F7F4] p-12 text-center">
               <GraduationCap className="h-10 w-10 text-slate-400 mx-auto mb-3" />
-              <p className="font-bold text-[#0B1F3A]">No programmes matched your filter.</p>
+              <p className="font-bold text-[#003580]">No programmes matched your filter.</p>
               <button
                 type="button"
                 onClick={() => {
@@ -582,7 +582,7 @@ export function AcademicsPage() {
                   setQuery('');
                   setSearchParams({});
                 }}
-                className="mt-4 rounded-md bg-[#0B1F3A] px-4 py-2 text-xs font-bold text-white"
+                className="mt-4 rounded-md bg-[#003580] px-4 py-2 text-xs font-bold text-white"
               >
                 Reset Filters
               </button>
@@ -592,19 +592,19 @@ export function AcademicsPage() {
               {programmes.map((p) => (
                 <article
                   key={p.id}
-                  className="flex flex-col justify-between card-radius border border-slate-200 bg-white overflow-hidden hover:border-[#0B1F3A]/40 hover:shadow-md transition-all"
+                  className="flex flex-col justify-between card-radius border border-slate-200 bg-white overflow-hidden hover:border-[#003580]/40 hover:shadow-md transition-all"
                 >
                   <div className="p-6">
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="rounded bg-[#0B1F3A] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#E8C55A]">
+                      <span className="rounded bg-[#003580] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F5B400]">
                         {levelLabel(p.level)}
                       </span>
                       <span className="text-xs font-bold text-slate-600">
                         {p.tcu_code ? `${p.code} · ${p.tcu_code}` : p.code}
                       </span>
                     </div>
-                    <h2 className="text-xl font-bold text-[#0B1F3A] leading-snug">
-                      <Link to={`/academics/${p.slug}`} className="hover:text-[#A61B22] transition-colors">
+                    <h2 className="text-xl font-bold text-[#003580] leading-snug">
+                      <Link to={`/academics/${p.slug}`} className="hover:text-[#0052B4] transition-colors">
                         {p.title}
                       </Link>
                     </h2>
@@ -617,7 +617,7 @@ export function AcademicsPage() {
                       <div>
                         <p className="text-slate-400 font-medium">Duration</p>
                         <p className="font-bold text-slate-800 mt-0.5 inline-flex items-center gap-1">
-                          <Clock className="h-3.5 w-3.5 text-[#C89B1E]" /> {p.duration}
+                          <Clock className="h-3.5 w-3.5 text-[#F5B400]" /> {p.duration}
                         </p>
                       </div>
                       <div>
@@ -630,7 +630,7 @@ export function AcademicsPage() {
                   <div className="px-6 py-4 bg-[#F8F7F4] border-t border-slate-200 flex items-center justify-between text-xs font-bold">
                     <Link
                       to={`/academics/${p.slug}`}
-                      className="inline-flex items-center gap-1 text-[#0B1F3A] hover:text-[#A61B22]"
+                      className="inline-flex items-center gap-1 text-[#003580] hover:text-[#0052B4]"
                     >
                       Programme Details <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
@@ -638,7 +638,7 @@ export function AcademicsPage() {
                       href={p.apply_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-slate-600 hover:text-[#0B1F3A]"
+                      className="inline-flex items-center gap-1 text-slate-600 hover:text-[#003580]"
                     >
                       Apply Online <ExternalLink className="h-3 w-3" />
                     </a>
@@ -651,11 +651,11 @@ export function AcademicsPage() {
       </section>
 
       {/* Interactive Eligibility & Entry Requirements Checker */}
-      <section id="eligibility-checker" className="py-16 bg-[#0B1F3A] text-white border-t border-slate-200">
+      <section id="eligibility-checker" className="py-16 bg-[#003580] text-white border-t border-slate-200">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-5">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E8C55A]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B400]">
                 Self-Assessment Tool
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight">
@@ -674,7 +674,7 @@ export function AcademicsPage() {
                     id="elig-level"
                     value={eligLevel}
                     onChange={(e) => handleEligLevelChange(e.target.value as EligibilityLevel)}
-                    className="w-full rounded-md border border-white/25 bg-[#122B4D] px-4 py-2.5 text-sm text-white focus:border-[#E8C55A] focus:outline-none"
+                    className="w-full rounded-md border border-white/25 bg-[#122B4D] px-4 py-2.5 text-sm text-white focus:border-[#F5B400] focus:outline-none"
                   >
                     <option value="certificate">Certificate Programmes (1 Year, Evening)</option>
                     <option value="diploma">Diploma Programmes (2 Years, Evening)</option>
@@ -691,7 +691,7 @@ export function AcademicsPage() {
                     id="elig-route"
                     value={qualRoute}
                     onChange={(e) => setQualRoute(e.target.value as QualificationRoute)}
-                    className="w-full rounded-md border border-white/25 bg-[#122B4D] px-4 py-2.5 text-sm text-white focus:border-[#E8C55A] focus:outline-none"
+                    className="w-full rounded-md border border-white/25 bg-[#122B4D] px-4 py-2.5 text-sm text-white focus:border-[#F5B400] focus:outline-none"
                   >
                     {ROUTE_OPTIONS[eligLevel].map((opt) => (
                       <option key={opt.id} value={opt.id}>
@@ -715,7 +715,7 @@ export function AcademicsPage() {
                         max={12}
                         value={cseePasses}
                         onChange={(e) => setCseePasses(Number(e.target.value) || 0)}
-                        className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#E8C55A] focus:outline-none"
+                        className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#F5B400] focus:outline-none"
                       />
                     </div>
                     <div className="flex items-end pb-2">
@@ -724,7 +724,7 @@ export function AcademicsPage() {
                           type="checkbox"
                           checked={cseeEnglishPass}
                           onChange={(e) => setCseeEnglishPass(e.target.checked)}
-                          className="accent-[#E8C55A] h-4 w-4"
+                          className="accent-[#F5B400] h-4 w-4"
                         />
                         Grade D or better in CSEE English
                       </label>
@@ -745,7 +745,7 @@ export function AcademicsPage() {
                         max={5}
                         value={acseePrincipals}
                         onChange={(e) => setAcseePrincipals(Number(e.target.value) || 0)}
-                        className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#E8C55A] focus:outline-none"
+                        className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#F5B400] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -759,7 +759,7 @@ export function AcademicsPage() {
                         max={5}
                         value={acseeSubsidiaries}
                         onChange={(e) => setAcseeSubsidiaries(Number(e.target.value) || 0)}
-                        className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#E8C55A] focus:outline-none"
+                        className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#F5B400] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -771,7 +771,7 @@ export function AcademicsPage() {
                       type="checkbox"
                       checked={hasNta4}
                       onChange={(e) => setHasNta4(e.target.checked)}
-                      className="accent-[#E8C55A] h-4 w-4"
+                      className="accent-[#F5B400] h-4 w-4"
                     />
                     I hold an accredited Basic Technician Certificate (NTA Level 4) in a relevant field
                   </label>
@@ -790,7 +790,7 @@ export function AcademicsPage() {
                         max={5}
                         value={acseePrincipals}
                         onChange={(e) => setAcseePrincipals(Number(e.target.value) || 0)}
-                        className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#E8C55A] focus:outline-none"
+                        className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#F5B400] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -805,7 +805,7 @@ export function AcademicsPage() {
                         max={15}
                         value={acseePoints}
                         onChange={(e) => setAcseePoints(Number(e.target.value) || 0)}
-                        className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#E8C55A] focus:outline-none"
+                        className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#F5B400] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -824,7 +824,7 @@ export function AcademicsPage() {
                       max={5}
                       value={diplomaGpa}
                       onChange={(e) => setDiplomaGpa(Number(e.target.value) || 0)}
-                      className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#E8C55A] focus:outline-none"
+                      className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#F5B400] focus:outline-none"
                     />
                   </div>
                 )}
@@ -835,7 +835,7 @@ export function AcademicsPage() {
                       type="checkbox"
                       checked={hasOutFoundation}
                       onChange={(e) => setHasOutFoundation(e.target.checked)}
-                      className="accent-[#E8C55A] h-4 w-4"
+                      className="accent-[#F5B400] h-4 w-4"
                     />
                     I hold a recognized Open Foundation Programme certificate from OUT
                   </label>
@@ -854,7 +854,7 @@ export function AcademicsPage() {
                       max={5}
                       value={bachelorGpa}
                       onChange={(e) => setBachelorGpa(Number(e.target.value) || 0)}
-                      className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#E8C55A] focus:outline-none"
+                      className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#F5B400] focus:outline-none"
                     />
                   </div>
                 )}
@@ -872,7 +872,7 @@ export function AcademicsPage() {
                       max={5}
                       value={pgdeGpa}
                       onChange={(e) => setPgdeGpa(Number(e.target.value) || 0)}
-                      className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#E8C55A] focus:outline-none"
+                      className="w-full rounded-md border border-white/25 bg-[#122B4D] px-3.5 py-2 text-sm text-white focus:border-[#F5B400] focus:outline-none"
                     />
                   </div>
                 )}
@@ -902,14 +902,14 @@ export function AcademicsPage() {
               </div>
 
               <div>
-                <h3 className="text-sm font-extrabold text-[#0B1F3A] uppercase tracking-wider">
+                <h3 className="text-sm font-extrabold text-[#003580] uppercase tracking-wider">
                   Official Entry Requirements for This Level
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{eligibilityOutcome.requirementSummary}</p>
               </div>
 
               <div>
-                <h3 className="text-sm font-extrabold text-[#0B1F3A] uppercase tracking-wider">
+                <h3 className="text-sm font-extrabold text-[#003580] uppercase tracking-wider">
                   Applicable SAUT Arusha Programmes
                 </h3>
                 <ul className="mt-2.5 space-y-2">
@@ -917,10 +917,10 @@ export function AcademicsPage() {
                     <li key={c.slug}>
                       <Link
                         to={`/academics/${c.slug}`}
-                        className="flex items-center justify-between rounded-md border border-slate-200 bg-[#F8F7F4] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0B1F3A] hover:border-[#0B1F3A] transition-colors"
+                        className="flex items-center justify-between rounded-md border border-slate-200 bg-[#F8F7F4] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#003580] hover:border-[#003580] transition-colors"
                       >
                         <span>{c.label}</span>
-                        <ArrowRight className="h-4 w-4 text-[#A61B22] shrink-0" />
+                        <ArrowRight className="h-4 w-4 text-[#0052B4] shrink-0" />
                       </Link>
                     </li>
                   ))}
@@ -936,13 +936,13 @@ export function AcademicsPage() {
                     href="https://oas.sautarusha.ac.tz/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#0B1F3A] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#15345C] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[#003580] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#15345C] transition-colors"
                   >
-                    Apply on OAS Portal <ExternalLink className="h-3.5 w-3.5 text-[#E8C55A]" />
+                    Apply on OAS Portal <ExternalLink className="h-3.5 w-3.5 text-[#F5B400]" />
                   </a>
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-4 py-2.5 text-xs font-bold text-[#0B1F3A] hover:border-[#0B1F3A] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-4 py-2.5 text-xs font-bold text-[#003580] hover:border-[#003580] transition-colors"
                   >
                     Ask Admissions Desk
                   </Link>
@@ -957,8 +957,8 @@ export function AcademicsPage() {
       <section id="documents" className="py-16 bg-[#F8F7F4] border-t border-slate-200">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
           <div className="max-w-2xl mb-8">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#A61B22]">Academic Governance</p>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0B1F3A]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0052B4]">Academic Governance</p>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#003580]">
               Academic Guides, Regulations &amp; Official Documents
             </h2>
             <p className="mt-2 text-sm text-slate-600">
@@ -973,16 +973,16 @@ export function AcademicsPage() {
                 href={doc.file_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start justify-between gap-4 card-radius bg-white border border-slate-200 p-5 hover:border-[#0B1F3A] transition-colors"
+                className="flex items-start justify-between gap-4 card-radius bg-white border border-slate-200 p-5 hover:border-[#003580] transition-colors"
               >
                 <div className="flex items-start gap-3">
-                  <FileText className="h-5 w-5 text-[#A61B22] shrink-0 mt-0.5" />
+                  <FileText className="h-5 w-5 text-[#0052B4] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-sm text-[#0B1F3A]">{doc.title}</p>
+                    <p className="font-bold text-sm text-[#003580]">{doc.title}</p>
                     {doc.description && <p className="text-xs text-slate-600 mt-1">{doc.description}</p>}
                   </div>
                 </div>
-                <span className="text-xs font-bold text-[#0B1F3A] shrink-0">PDF ↗</span>
+                <span className="text-xs font-bold text-[#003580] shrink-0">PDF ↗</span>
               </a>
             ))}
           </div>

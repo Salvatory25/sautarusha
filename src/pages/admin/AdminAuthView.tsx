@@ -123,22 +123,22 @@ export function AdminAuthView({ onAuthenticated }: AdminAuthViewProps) {
 
   if (checkingSetup) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#071426] text-slate-300 text-sm">
+      <div className="min-h-screen flex items-center justify-center bg-[#042159] text-slate-300 text-sm">
         Verifying CMS security status...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#071426] flex flex-col justify-center items-center p-4">
+    <div className="min-h-screen bg-[#042159] flex flex-col justify-center items-center p-4">
       <div className="w-full max-w-md rounded-xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
-        <div className="bg-[#0B1F3A] px-7 py-6 text-white border-b-4 border-[#C89B1E]">
+        <div className="bg-[#003580] px-7 py-6 text-white border-b-4 border-[#F5B400]">
           <div className="flex items-center gap-3">
             <div className="rounded bg-white p-1.5">
               <img src="/images/saut/logo.png" alt="SAUT Arusha" className="h-8 w-auto" />
             </div>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E8C55A]">Staff CMS Portal</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5B400]">Staff CMS Portal</p>
               <h1 className="text-lg font-extrabold">SAUT Arusha Administration</h1>
             </div>
           </div>
@@ -204,7 +204,7 @@ export function AdminAuthView({ onAuthenticated }: AdminAuthViewProps) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-md bg-[#0B1F3A] py-3 text-sm font-bold text-white hover:bg-[#15345C] disabled:opacity-60"
+                className="w-full rounded-md bg-[#003580] py-3 text-sm font-bold text-white hover:bg-[#15345C] disabled:opacity-60"
               >
                 {loading ? 'Creating Administrator...' : 'Initialize Super Administrator'}
               </button>
@@ -212,8 +212,8 @@ export function AdminAuthView({ onAuthenticated }: AdminAuthViewProps) {
           ) : mode === 'reset' ? (
             resetStep === 'request' ? (
               <form onSubmit={handleResetRequest} className="space-y-4">
-                <h2 className="text-base font-bold text-[#0B1F3A] flex items-center gap-2">
-                  <KeyRound className="h-4 w-4 text-[#C89B1E]" /> Request Password Reset
+                <h2 className="text-base font-bold text-[#003580] flex items-center gap-2">
+                  <KeyRound className="h-4 w-4 text-[#F5B400]" /> Request Password Reset
                 </h2>
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Staff Email</label>
@@ -228,7 +228,7 @@ export function AdminAuthView({ onAuthenticated }: AdminAuthViewProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-md bg-[#0B1F3A] py-3 text-sm font-bold text-white hover:bg-[#15345C]"
+                  className="w-full rounded-md bg-[#003580] py-3 text-sm font-bold text-white hover:bg-[#15345C]"
                 >
                   {loading ? 'Processing...' : 'Send Reset Token'}
                 </button>
@@ -238,14 +238,14 @@ export function AdminAuthView({ onAuthenticated }: AdminAuthViewProps) {
                     setMode('login');
                     setError(null);
                   }}
-                  className="w-full text-xs font-semibold text-slate-600 hover:text-[#0B1F3A]"
+                  className="w-full text-xs font-semibold text-slate-600 hover:text-[#003580]"
                 >
                   Back to Sign In
                 </button>
               </form>
             ) : (
               <form onSubmit={handleResetConfirm} className="space-y-4">
-                <h2 className="text-base font-bold text-[#0B1F3A]">Confirm Password Reset</h2>
+                <h2 className="text-base font-bold text-[#003580]">Confirm Password Reset</h2>
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Reset Token</label>
                   <input
@@ -270,7 +270,7 @@ export function AdminAuthView({ onAuthenticated }: AdminAuthViewProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-md bg-[#0B1F3A] py-3 text-sm font-bold text-white hover:bg-[#15345C]"
+                  className="w-full rounded-md bg-[#003580] py-3 text-sm font-bold text-white hover:bg-[#15345C]"
                 >
                   {loading ? 'Updating Password...' : 'Update Password'}
                 </button>
@@ -326,9 +326,9 @@ export function AdminAuthView({ onAuthenticated }: AdminAuthViewProps) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#0B1F3A] py-3 text-sm font-bold text-white hover:bg-[#15345C] disabled:opacity-60"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#003580] py-3 text-sm font-bold text-white hover:bg-[#15345C] disabled:opacity-60"
               >
-                <Lock className="h-4 w-4 text-[#E8C55A]" />
+                <Lock className="h-4 w-4 text-[#F5B400]" />
                 {loading ? 'Signing In...' : 'Sign In to CMS'}
               </button>
 
@@ -340,11 +340,11 @@ export function AdminAuthView({ onAuthenticated }: AdminAuthViewProps) {
                     setError(null);
                     setInfo(null);
                   }}
-                  className="text-[#0B1F3A] font-semibold hover:underline"
+                  className="text-[#003580] font-semibold hover:underline"
                 >
                   Forgot password?
                 </button>
-                <Link to="/" className="inline-flex items-center gap-1 text-slate-500 hover:text-[#0B1F3A]">
+                <Link to="/" className="inline-flex items-center gap-1 text-slate-500 hover:text-[#003580]">
                   <ArrowLeft className="h-3.5 w-3.5" /> Public Website
                 </Link>
               </div>

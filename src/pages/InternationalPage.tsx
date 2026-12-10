@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Globe, GraduationCap, Compass, ShieldCheck, ArrowUpRight, Mail } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHero } from '../components/PageHero';
@@ -22,7 +22,7 @@ export function InternationalPage() {
       <section className="py-16 bg-white">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7 space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A]">Study in Arusha as an International Student</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#003580]">Study in Arusha as an International Student</h2>
             <p className="text-base text-slate-600 leading-relaxed">
               SAUT Arusha Centre welcomes applicants from across the East African Community (EAC), Southern African Development Community (SADC), and worldwide. All degree, diploma, and certificate programmes are taught in English and follow transparent international fee schedules published in the official 2026/2027 Fee Structure.
             </p>
@@ -36,8 +36,8 @@ export function InternationalPage() {
                 { label: 'Master of Arts in Education Management (MEM)', fee: 'USD 1,110 (Yr 1) · USD 1,105 (Yr 2)' },
               ].map((row) => (
                 <div key={row.label} className="card-radius border border-slate-200 bg-[#F8F7F4] p-4">
-                  <p className="text-xs font-bold text-[#0B1F3A]">{row.label}</p>
-                  <p className="mt-1 text-sm font-extrabold text-[#A61B22]">{row.fee}</p>
+                  <p className="text-xs font-bold text-[#003580]">{row.label}</p>
+                  <p className="mt-1 text-sm font-extrabold text-[#0052B4]">{row.fee}</p>
                 </div>
               ))}
             </div>
@@ -52,18 +52,18 @@ export function InternationalPage() {
 
           <aside className="lg:col-span-5 space-y-6">
             <div className="card-radius border border-slate-200 bg-[#F8F7F4] p-6 space-y-4">
-              <h3 className="text-lg font-bold text-[#0B1F3A]">International Applicant Checklist</h3>
+              <h3 className="text-lg font-bold text-[#003580]">International Applicant Checklist</h3>
               <ul className="space-y-3 text-sm text-slate-600">
                 <li className="flex items-start gap-2.5">
-                  <GraduationCap className="h-4 w-4 text-[#C89B1E] mt-1 shrink-0" />
+                  <GraduationCap className="h-4 w-4 text-[#F5B400] mt-1 shrink-0" />
                   Obtain foreign qualification equivalence from NECTA (secondary) or TCU (post-secondary) as required by Tanzanian higher education regulations.
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Compass className="h-4 w-4 text-[#C89B1E] mt-1 shrink-0" />
+                  <Compass className="h-4 w-4 text-[#F5B400] mt-1 shrink-0" />
                   Submit your online application via the official SAUT Arusha Online Application System (OAS).
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <ShieldCheck className="h-4 w-4 text-[#C89B1E] mt-1 shrink-0" />
+                  <ShieldCheck className="h-4 w-4 text-[#F5B400] mt-1 shrink-0" />
                   Coordinate Tanzanian Student Pass / immigration clearance and medical insurance upon issuance of your admission letter.
                 </li>
               </ul>
@@ -72,13 +72,13 @@ export function InternationalPage() {
                   href="https://oas.sautarusha.ac.tz/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-md bg-[#0B1F3A] px-5 py-3 text-sm font-bold text-white hover:bg-[#15345C]"
+                  className="flex w-full items-center justify-center gap-2 rounded-md bg-[#003580] px-5 py-3 text-sm font-bold text-white hover:bg-[#15345C]"
                 >
-                  Apply Online (OAS) <ArrowUpRight className="h-4 w-4 text-[#E8C55A]" />
+                  Apply Online (OAS) <ArrowUpRight className="h-4 w-4 text-[#F5B400]" />
                 </a>
                 <Link
                   to="/contact"
-                  className="flex w-full items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-[#0B1F3A]"
+                  className="flex w-full items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-[#003580]"
                 >
                   <Mail className="h-4 w-4" /> International Partnership Enquiries
                 </Link>
@@ -86,10 +86,10 @@ export function InternationalPage() {
             </div>
 
             <div className="card-radius border border-slate-200 p-6 bg-white">
-              <Globe className="h-6 w-6 text-[#C89B1E] mb-2" />
-              <h3 className="font-bold text-[#0B1F3A]">Propose a Collaboration</h3>
+              <Globe className="h-6 w-6 text-[#F5B400] mb-2" />
+              <h3 className="font-bold text-[#003580]">Propose a Collaboration</h3>
               <p className="mt-1.5 text-sm text-slate-600">
-                Universities, research centres, and international organizations interested in faculty exchanges, joint research, or student mobility with SAUT Arusha Centre may contact <a href="mailto:sautarusha@saut.ac.tz" className="font-semibold text-[#0B1F3A] underline">sautarusha@saut.ac.tz</a>.
+                Universities, research centres, and international organizations interested in faculty exchanges, joint research, or student mobility with SAUT Arusha Centre may contact <a href="mailto:sautarusha@saut.ac.tz" className="font-semibold text-[#003580] underline">sautarusha@saut.ac.tz</a>.
               </p>
             </div>
           </aside>

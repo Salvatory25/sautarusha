@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
@@ -89,13 +89,13 @@ export function ContactPage() {
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Verified Contact Details */}
           <div className="lg:col-span-5 space-y-6">
-            <h2 className="text-2xl font-extrabold text-[#0B1F3A]">Official Contact Information</h2>
+            <h2 className="text-2xl font-extrabold text-[#003580]">Official Contact Information</h2>
 
             <div className="card-radius border border-slate-200 bg-[#F8F7F4] p-6 space-y-5 text-sm">
               <div className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-[#C89B1E] shrink-0 mt-0.5" />
+                <MapPin className="h-5 w-5 text-[#F5B400] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-[#0B1F3A]">Campus &amp; Postal Address</p>
+                  <p className="font-bold text-[#003580]">Campus &amp; Postal Address</p>
                   <p className="text-slate-600 mt-0.5">
                     {inst?.physicalAddress || 'Ngarenaro Area, Father Babu 1 Street (near Kilombero Market), Arusha, Tanzania'}
                   </p>
@@ -104,12 +104,12 @@ export function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Phone className="h-5 w-5 text-[#C89B1E] shrink-0 mt-0.5" />
+                <Phone className="h-5 w-5 text-[#F5B400] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-[#0B1F3A]">Verified Admissions &amp; Centre Lines</p>
+                  <p className="font-bold text-[#003580]">Verified Admissions &amp; Centre Lines</p>
                   <div className="mt-1 space-y-1">
                     {(inst?.phones || ['+255 768 669 696', '+255 763 710 924', '+255 757 918 033']).map((ph) => (
-                      <a key={ph} href={`tel:${ph.replace(/\s+/g, '')}`} className="block text-slate-700 hover:text-[#0B1F3A] font-medium">
+                      <a key={ph} href={`tel:${ph.replace(/\s+/g, '')}`} className="block text-slate-700 hover:text-[#003580] font-medium">
                         {ph}
                       </a>
                     ))}
@@ -118,22 +118,22 @@ export function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-[#C89B1E] shrink-0 mt-0.5" />
+                <Mail className="h-5 w-5 text-[#F5B400] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-[#0B1F3A]">Official Email Addresses</p>
+                  <p className="font-bold text-[#003580]">Official Email Addresses</p>
                   <p className="mt-1">
-                    General: <a href={`mailto:${inst?.emailGeneral || 'sautarusha@saut.ac.tz'}`} className="underline text-[#0B1F3A] font-medium">{inst?.emailGeneral || 'sautarusha@saut.ac.tz'}</a>
+                    General: <a href={`mailto:${inst?.emailGeneral || 'sautarusha@saut.ac.tz'}`} className="underline text-[#003580] font-medium">{inst?.emailGeneral || 'sautarusha@saut.ac.tz'}</a>
                   </p>
                   <p className="mt-0.5">
-                    Scholarships: <a href={`mailto:${inst?.emailScholarships || 'scholarships@sautarusha.ac.tz'}`} className="underline text-[#0B1F3A] font-medium">{inst?.emailScholarships || 'scholarships@sautarusha.ac.tz'}</a>
+                    Scholarships: <a href={`mailto:${inst?.emailScholarships || 'scholarships@sautarusha.ac.tz'}`} className="underline text-[#003580] font-medium">{inst?.emailScholarships || 'scholarships@sautarusha.ac.tz'}</a>
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock className="h-5 w-5 text-[#C89B1E] shrink-0 mt-0.5" />
+                <Clock className="h-5 w-5 text-[#F5B400] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-[#0B1F3A]">Office Hours</p>
+                  <p className="font-bold text-[#003580]">Office Hours</p>
                   <p className="text-slate-600 mt-0.5">{inst?.officeHours}</p>
                 </div>
               </div>
@@ -141,11 +141,11 @@ export function ContactPage() {
 
             {/* Department Contacts */}
             <div className="card-radius border border-slate-200 p-6">
-              <h3 className="font-bold text-[#0B1F3A] text-base mb-4">Academic Department Contacts</h3>
+              <h3 className="font-bold text-[#003580] text-base mb-4">Academic Department Contacts</h3>
               <ul className="divide-y divide-slate-100 text-sm">
                 {departments.map((d) => (
                   <li key={d.id} className="py-2.5">
-                    <p className="font-semibold text-[#0B1F3A]">{d.name}</p>
+                    <p className="font-semibold text-[#003580]">{d.name}</p>
                     <p className="text-xs text-slate-600 mt-0.5">
                       {d.contact_email} · {d.contact_phone}
                     </p>
@@ -156,7 +156,7 @@ export function ContactPage() {
 
             {/* Campus Map Verification Note */}
             <div className="card-radius border border-dashed border-slate-300 bg-slate-50 p-5 text-xs text-slate-600">
-              <p className="font-bold text-[#0B1F3A]">Campus Map Pin (Ngarenaro, Father Babu 1 Street, Arusha)</p>
+              <p className="font-bold text-[#003580]">Campus Map Pin (Ngarenaro, Father Babu 1 Street, Arusha)</p>
               <p className="mt-1 leading-relaxed">
                 An interactive Google Maps embed will be activated once exact verified GPS coordinates and an authorized university Maps key are approved by SAUT Arusha IT.
               </p>
@@ -166,7 +166,7 @@ export function ContactPage() {
           {/* Secure Contact Form */}
           <div className="lg:col-span-7">
             <div className="card-radius border border-slate-200 bg-[#F8F7F4] p-7 sm:p-10">
-              <h2 className="text-2xl font-extrabold text-[#0B1F3A]">Send an Official Inquiry</h2>
+              <h2 className="text-2xl font-extrabold text-[#003580]">Send an Official Inquiry</h2>
               <p className="mt-2 text-sm text-slate-600">
                 Complete the form below. Messages are securely logged in the SAUT Arusha administration system for follow-up.
               </p>
@@ -196,7 +196,7 @@ export function ContactPage() {
                       minLength={2}
                       value={form.full_name}
                       onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0B1F3A] focus:outline-none"
+                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#003580] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -209,7 +209,7 @@ export function ContactPage() {
                       required
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0B1F3A] focus:outline-none"
+                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#003580] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -225,7 +225,7 @@ export function ContactPage() {
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="+255 ..."
-                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0B1F3A] focus:outline-none"
+                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#003580] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -236,7 +236,7 @@ export function ContactPage() {
                       id="contact-dept"
                       value={form.department}
                       onChange={(e) => setForm({ ...form, department: e.target.value })}
-                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0B1F3A] focus:outline-none"
+                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#003580] focus:outline-none"
                     >
                       <option value="Admissions Office">Admissions Office</option>
                       <option value="General Enquiries">General Enquiries</option>
@@ -259,7 +259,7 @@ export function ContactPage() {
                       id="contact-programme"
                       value={form.programme_interest}
                       onChange={(e) => setForm({ ...form, programme_interest: e.target.value })}
-                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0B1F3A] focus:outline-none"
+                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#003580] focus:outline-none"
                     >
                       <option value="">General / Not Programme-Specific</option>
                       {FALLBACK_PROGRAMMES.map((p) => (
@@ -280,7 +280,7 @@ export function ContactPage() {
                       minLength={3}
                       value={form.subject}
                       onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0B1F3A] focus:outline-none"
+                      className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#003580] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -296,7 +296,7 @@ export function ContactPage() {
                     rows={5}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0B1F3A] focus:outline-none"
+                    className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#003580] focus:outline-none"
                   />
                 </div>
 
@@ -321,9 +321,9 @@ export function ContactPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0B1F3A] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#15345C] disabled:opacity-60 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-[#003580] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#15345C] disabled:opacity-60 transition-colors"
                 >
-                  <Send className="h-4 w-4 text-[#E8C55A]" />
+                  <Send className="h-4 w-4 text-[#F5B400]" />
                   {submitting ? 'Submitting Inquiry...' : 'Submit Inquiry'}
                 </button>
               </form>

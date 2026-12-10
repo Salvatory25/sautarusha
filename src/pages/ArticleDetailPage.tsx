@@ -30,8 +30,8 @@ export function ArticleDetailPage() {
   if (!article) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-24 text-center">
-        <h1 className="text-2xl font-extrabold text-[#0B1F3A]">Article Not Found</h1>
-        <Link to="/news" className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#0B1F3A] px-5 py-2.5 text-sm font-bold text-white">
+        <h1 className="text-2xl font-extrabold text-[#003580]">Article Not Found</h1>
+        <Link to="/news" className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#003580] px-5 py-2.5 text-sm font-bold text-white">
           <ArrowLeft className="h-4 w-4" /> Back to News &amp; Events
         </Link>
       </div>
@@ -71,15 +71,15 @@ export function ArticleDetailPage() {
             ]}
           />
 
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#A61B22]">{article.category}</p>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0B1F3A] leading-tight">{article.title}</h1>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0052B4]">{article.category}</p>
+          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#003580] leading-tight">{article.title}</h1>
 
           <div className="mt-4 flex flex-wrap items-center gap-5 text-xs text-slate-500 border-b border-slate-200 pb-6">
             <span className="inline-flex items-center gap-1.5">
-              <User className="h-3.5 w-3.5 text-[#C89B1E]" /> {article.author_name}
+              <User className="h-3.5 w-3.5 text-[#F5B400]" /> {article.author_name}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-[#C89B1E]" /> {formatDate(article.published_at)}
+              <Calendar className="h-3.5 w-3.5 text-[#F5B400]" /> {formatDate(article.published_at)}
             </span>
           </div>
 
@@ -102,7 +102,7 @@ export function ArticleDetailPage() {
           <div className="mt-12 pt-8 border-t border-slate-200">
             <Link
               to="/news"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#0B1F3A] hover:text-[#A61B22]"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#003580] hover:text-[#0052B4]"
             >
               <ArrowLeft className="h-4 w-4" /> Back to All News &amp; Announcements
             </Link>

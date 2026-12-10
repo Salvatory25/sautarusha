@@ -42,9 +42,9 @@ export function ProgrammeDetailPage() {
   if (error || !programme) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-24 text-center">
-        <h1 className="text-2xl font-extrabold text-[#0B1F3A]">Programme Not Found</h1>
+        <h1 className="text-2xl font-extrabold text-[#003580]">Programme Not Found</h1>
         <p className="mt-2 text-sm text-slate-600">{error || 'The requested programme could not be located.'}</p>
-        <Link to="/academics" className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#0B1F3A] px-5 py-2.5 text-sm font-bold text-white">
+        <Link to="/academics" className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#003580] px-5 py-2.5 text-sm font-bold text-white">
           <ArrowLeft className="h-4 w-4" /> Back to Academic Programmes
         </Link>
       </div>
@@ -74,7 +74,7 @@ export function ProgrammeDetailPage() {
         jsonLd={courseJsonLd}
       />
 
-      <section className="bg-[#0B1F3A] text-white py-14 lg:py-20">
+      <section className="bg-[#003580] text-white py-14 lg:py-20">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
           <Breadcrumbs
             items={[
@@ -84,7 +84,7 @@ export function ProgrammeDetailPage() {
             light
           />
           <div className="flex flex-wrap items-center gap-3 mb-3">
-            <span className="rounded bg-[#C89B1E] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#071426]">
+            <span className="rounded bg-[#F5B400] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#042159]">
               {levelLabel(programme.level)}
             </span>
             <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
@@ -102,13 +102,13 @@ export function ProgrammeDetailPage() {
           {/* Main Programme Specification */}
           <div className="lg:col-span-8 space-y-10">
             <div>
-              <h2 className="text-2xl font-extrabold text-[#0B1F3A]">Programme Overview</h2>
+              <h2 className="text-2xl font-extrabold text-[#003580]">Programme Overview</h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600 whitespace-pre-line">{programme.overview}</p>
             </div>
 
             <div className="card-radius bg-[#F8F7F4] border border-slate-200 p-7">
-              <h2 className="text-xl font-extrabold text-[#0B1F3A] flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-[#C89B1E]" />
+              <h2 className="text-xl font-extrabold text-[#003580] flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 text-[#F5B400]" />
                 Verified Entry Requirements
               </h2>
               <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">{programme.entry_requirements}</p>
@@ -116,20 +116,20 @@ export function ProgrammeDetailPage() {
 
             {programme.career_prospects && (
               <div>
-                <h2 className="text-2xl font-extrabold text-[#0B1F3A]">Career &amp; Progression Pathways</h2>
+                <h2 className="text-2xl font-extrabold text-[#003580]">Career &amp; Progression Pathways</h2>
                 <p className="mt-3 text-base leading-relaxed text-slate-600">{programme.career_prospects}</p>
               </div>
             )}
 
             {/* Official 2026/2027 Fee Schedule */}
             <div>
-              <h2 className="text-2xl font-extrabold text-[#0B1F3A]">Official 2026/2027 Fee Summary</h2>
+              <h2 className="text-2xl font-extrabold text-[#003580]">Official 2026/2027 Fee Summary</h2>
               <p className="mt-2 text-sm text-slate-600">
                 Adopted from the official SAUT Arusha Centre 2026/2027 Fee Structure. Administrative charges include Examination Fee, Student ID (Year 1), SAUTSO Union, TCU Quality Assurance, Sustainability Fund, Capitation Fee, Provision Exam Results, and Registration Fee.
               </p>
               <div className="mt-5 overflow-x-auto card-radius border border-slate-200">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-[#0B1F3A] text-white text-xs uppercase tracking-wider">
+                  <thead className="bg-[#003580] text-white text-xs uppercase tracking-wider">
                     <tr>
                       <th className="px-5 py-3.5">Fee Component</th>
                       <th className="px-5 py-3.5">Tanzanian Students (TSh)</th>
@@ -143,9 +143,9 @@ export function ProgrammeDetailPage() {
                       <td className="px-5 py-3.5">{formatUsd(programme.tuition_usd)}</td>
                     </tr>
                     <tr className="bg-[#F8F7F4]">
-                      <td className="px-5 py-3.5 font-bold text-[#0B1F3A]">First Year Total (Tuition + Admin Fees)</td>
-                      <td className="px-5 py-3.5 font-bold text-[#0B1F3A]">{formatTsh(programme.total_fee_tsh)}</td>
-                      <td className="px-5 py-3.5 font-bold text-[#0B1F3A]">{formatUsd(programme.total_fee_usd)}</td>
+                      <td className="px-5 py-3.5 font-bold text-[#003580]">First Year Total (Tuition + Admin Fees)</td>
+                      <td className="px-5 py-3.5 font-bold text-[#003580]">{formatTsh(programme.total_fee_tsh)}</td>
+                      <td className="px-5 py-3.5 font-bold text-[#003580]">{formatUsd(programme.total_fee_usd)}</td>
                     </tr>
                     {programme.continuing_fee_tsh && (
                       <tr>
@@ -168,12 +168,12 @@ export function ProgrammeDetailPage() {
           {/* Right Key Facts Sidebar */}
           <aside className="lg:col-span-4 space-y-6">
             <div className="card-radius border border-slate-200 bg-[#F8F7F4] p-6 space-y-4">
-              <h2 className="text-base font-extrabold text-[#0B1F3A] border-b border-slate-200 pb-3">
+              <h2 className="text-base font-extrabold text-[#003580] border-b border-slate-200 pb-3">
                 Key Programme Facts
               </h2>
               <div className="space-y-3 text-sm">
                 <div className="flex items-start gap-2.5">
-                  <Building2 className="h-4 w-4 text-[#C89B1E] mt-1 shrink-0" />
+                  <Building2 className="h-4 w-4 text-[#F5B400] mt-1 shrink-0" />
                   <div>
                     <p className="text-xs text-slate-500">Department / Faculty</p>
                     <p className="font-semibold text-slate-900">{programme.department_name}</p>
@@ -181,7 +181,7 @@ export function ProgrammeDetailPage() {
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Clock className="h-4 w-4 text-[#C89B1E] mt-1 shrink-0" />
+                  <Clock className="h-4 w-4 text-[#F5B400] mt-1 shrink-0" />
                   <div>
                     <p className="text-xs text-slate-500">Duration &amp; Study Mode</p>
                     <p className="font-semibold text-slate-900">{programme.duration}</p>
@@ -189,7 +189,7 @@ export function ProgrammeDetailPage() {
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <GraduationCap className="h-4 w-4 text-[#C89B1E] mt-1 shrink-0" />
+                  <GraduationCap className="h-4 w-4 text-[#F5B400] mt-1 shrink-0" />
                   <div>
                     <p className="text-xs text-slate-500">Award Level</p>
                     <p className="font-semibold text-slate-900">{levelLabel(programme.level)}</p>
@@ -202,16 +202,16 @@ export function ProgrammeDetailPage() {
                   href={programme.apply_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-md bg-[#0B1F3A] px-5 py-3 text-sm font-bold text-white hover:bg-[#15345C] transition-colors"
+                  className="flex w-full items-center justify-center gap-2 rounded-md bg-[#003580] px-5 py-3 text-sm font-bold text-white hover:bg-[#15345C] transition-colors"
                 >
                   Apply Now (OAS Portal)
-                  <ArrowUpRight className="h-4 w-4 text-[#E8C55A]" />
+                  <ArrowUpRight className="h-4 w-4 text-[#F5B400]" />
                 </a>
                 <a
                   href="/documents/SAUT-ARUSHA-CENTRE-FEES-STRUCTURE-2026-2027.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-[#0B1F3A] hover:border-[#0B1F3A] transition-colors"
+                  className="flex w-full items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-[#003580] hover:border-[#003580] transition-colors"
                 >
                   Download Full Fee Structure (PDF)
                 </a>
@@ -219,19 +219,19 @@ export function ProgrammeDetailPage() {
             </div>
 
             <div className="card-radius border border-slate-200 bg-white p-6 space-y-3 text-sm">
-              <h3 className="font-bold text-[#0B1F3A]">Admissions Enquiries</h3>
+              <h3 className="font-bold text-[#003580]">Admissions Enquiries</h3>
               <p className="text-xs text-slate-600">Need guidance on eligibility or transfer credits?</p>
               <p className="flex items-center gap-2 text-xs font-medium text-slate-800">
-                <Phone className="h-3.5 w-3.5 text-[#C89B1E]" /> {programme.department_phone || '+255 768 669 696'}
+                <Phone className="h-3.5 w-3.5 text-[#F5B400]" /> {programme.department_phone || '+255 768 669 696'}
               </p>
               <p className="flex items-center gap-2 text-xs font-medium text-slate-800">
-                <Mail className="h-3.5 w-3.5 text-[#C89B1E]" /> {programme.department_email || 'sautarusha@saut.ac.tz'}
+                <Mail className="h-3.5 w-3.5 text-[#F5B400]" /> {programme.department_email || 'sautarusha@saut.ac.tz'}
               </p>
               <Link
                 to={`/contact?programme=${encodeURIComponent(
                   programme.tcu_code ? `${programme.title} (${programme.tcu_code})` : programme.title
                 )}&source=programme_inquiry`}
-                className="inline-block pt-1 text-xs font-bold text-[#0B1F3A] underline"
+                className="inline-block pt-1 text-xs font-bold text-[#003580] underline"
               >
                 Request Programme Guidance →
               </Link>

@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, MapPin, Search, ExternalLink } from 'lucide-react';
 import { apiRequest, formatDate } from '../lib/api';
@@ -77,8 +77,8 @@ export function NewsPage() {
                 onClick={() => setCategory(cat)}
                 className={`rounded-md px-3.5 py-2 text-xs font-bold transition-colors ${
                   category === cat
-                    ? 'bg-[#0B1F3A] text-white'
-                    : 'bg-white border border-slate-200 text-slate-700 hover:border-[#0B1F3A]'
+                    ? 'bg-[#003580] text-white'
+                    : 'bg-white border border-slate-200 text-slate-700 hover:border-[#003580]'
                 }`}
               >
                 {cat}
@@ -93,7 +93,7 @@ export function NewsPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search news and announcements..."
               aria-label="Search news"
-              className="w-full rounded-md border border-slate-300 bg-white pl-10 pr-4 py-2.5 text-sm focus:border-[#0B1F3A] focus:outline-none"
+              className="w-full rounded-md border border-slate-300 bg-white pl-10 pr-4 py-2.5 text-sm focus:border-[#003580] focus:outline-none"
             />
           </div>
         </div>
@@ -101,7 +101,7 @@ export function NewsPage() {
 
       <section className="py-16 bg-white">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
-          <h2 className="text-2xl font-extrabold text-[#0B1F3A] mb-8">Latest Articles</h2>
+          <h2 className="text-2xl font-extrabold text-[#003580] mb-8">Latest Articles</h2>
           {loading ? (
             <p className="py-12 text-center text-sm text-slate-500">Loading university news...</p>
           ) : articles.length === 0 ? (
@@ -124,12 +124,12 @@ export function NewsPage() {
                   <div className="p-6 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-2 text-xs text-slate-500 mb-2">
-                        <span className="font-bold uppercase tracking-wider text-[#A61B22]">{article.category}</span>
+                        <span className="font-bold uppercase tracking-wider text-[#0052B4]">{article.category}</span>
                         <span>·</span>
                         <time dateTime={article.published_at || ''}>{formatDate(article.published_at)}</time>
                       </div>
-                      <h3 className="text-lg font-bold text-[#0B1F3A] leading-snug">
-                        <Link to={`/news/${article.slug}`} className="hover:text-[#A61B22] transition-colors">
+                      <h3 className="text-lg font-bold text-[#003580] leading-snug">
+                        <Link to={`/news/${article.slug}`} className="hover:text-[#0052B4] transition-colors">
                           {article.title}
                         </Link>
                       </h3>
@@ -137,7 +137,7 @@ export function NewsPage() {
                     </div>
                     <Link
                       to={`/news/${article.slug}`}
-                      className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[#0B1F3A] hover:text-[#A61B22]"
+                      className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[#003580] hover:text-[#0052B4]"
                     >
                       Read Full Story <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
@@ -153,8 +153,8 @@ export function NewsPage() {
       <section id="events" className="py-16 bg-[#F8F7F4] border-t border-slate-200">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
           <div className="flex items-center gap-2 mb-8">
-            <Calendar className="h-6 w-6 text-[#C89B1E]" />
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A]">University Events Calendar</h2>
+            <Calendar className="h-6 w-6 text-[#F5B400]" />
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#003580]">University Events Calendar</h2>
           </div>
 
           <div className="space-y-5">
@@ -165,7 +165,7 @@ export function NewsPage() {
               >
                 <div className="space-y-2 max-w-3xl">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded bg-[#0B1F3A] px-2.5 py-0.5 font-bold uppercase tracking-wider text-[#E8C55A]">
+                    <span className="rounded bg-[#003580] px-2.5 py-0.5 font-bold uppercase tracking-wider text-[#F5B400]">
                       {ev.category}
                     </span>
                     <span className="font-semibold text-slate-700">{formatDate(ev.start_date)}</span>
@@ -173,10 +173,10 @@ export function NewsPage() {
                       <span className="text-slate-500">– {formatDate(ev.end_date)}</span>
                     )}
                   </div>
-                  <h3 className="text-xl font-bold text-[#0B1F3A]">{ev.title}</h3>
+                  <h3 className="text-xl font-bold text-[#003580]">{ev.title}</h3>
                   <p className="text-sm text-slate-600 leading-relaxed">{ev.summary}</p>
                   <p className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-[#C89B1E]" /> {ev.location}
+                    <MapPin className="h-3.5 w-3.5 text-[#F5B400]" /> {ev.location}
                   </p>
                 </div>
                 {ev.registration_url && (
@@ -184,9 +184,9 @@ export function NewsPage() {
                     href={ev.registration_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#15345C] shrink-0 self-start md:self-center"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#003580] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#15345C] shrink-0 self-start md:self-center"
                   >
-                    Event Portal <ExternalLink className="h-3.5 w-3.5 text-[#E8C55A]" />
+                    Event Portal <ExternalLink className="h-3.5 w-3.5 text-[#F5B400]" />
                   </a>
                 )}
               </article>

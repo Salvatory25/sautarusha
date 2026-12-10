@@ -38,16 +38,16 @@ function ScrollManager() {
 function NotFoundPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-28 text-center">
-      <p className="text-xs font-bold uppercase tracking-widest text-[#A61B22]">404 — Page Not Found</p>
-      <h1 className="mt-2 text-3xl font-extrabold text-[#0B1F3A]">The requested page could not be found</h1>
+      <p className="text-xs font-bold uppercase tracking-widest text-[#0052B4]">404 — Page Not Found</p>
+      <h1 className="mt-2 text-3xl font-extrabold text-[#003580]">The requested page could not be found</h1>
       <p className="mt-3 text-sm text-slate-600">
         The URL may have changed during the modernization of the SAUT Arusha Centre website. Use the links below to continue.
       </p>
       <div className="mt-7 flex justify-center gap-3">
-        <Link to="/" className="rounded-md bg-[#0B1F3A] px-5 py-2.5 text-sm font-bold text-white">
+        <Link to="/" className="rounded-md bg-[#003580] px-5 py-2.5 text-sm font-bold text-white">
           Return Home
         </Link>
-        <Link to="/academics" className="rounded-md border border-slate-300 px-5 py-2.5 text-sm font-bold text-[#0B1F3A]">
+        <Link to="/academics" className="rounded-md border border-slate-300 px-5 py-2.5 text-sm font-bold text-[#003580]">
           Browse Programmes
         </Link>
       </div>
@@ -67,7 +67,7 @@ export function App() {
             element={
               <Suspense
                 fallback={
-                  <div className="min-h-screen flex items-center justify-center bg-[#071426] text-slate-300 text-sm">
+                  <div className="min-h-screen flex items-center justify-center bg-[#042159] text-slate-300 text-sm">
                     Loading SAUT Arusha CMS...
                   </div>
                 }

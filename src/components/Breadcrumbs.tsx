@@ -11,7 +11,7 @@ export function Breadcrumbs({ items, light = false }: { items: BreadcrumbItem[];
     <nav aria-label="Breadcrumb" className="mb-4">
       <ol className={`flex flex-wrap items-center gap-1.5 text-xs font-medium ${light ? 'text-slate-300' : 'text-slate-500'}`}>
         <li>
-          <Link to="/" className={light ? 'hover:text-white transition-colors' : 'hover:text-[#0B1F3A] transition-colors'}>
+          <Link to="/" className={light ? 'hover:text-white transition-colors' : 'hover:text-[#003580] transition-colors'}>
             Home
           </Link>
         </li>
@@ -21,12 +21,12 @@ export function Breadcrumbs({ items, light = false }: { items: BreadcrumbItem[];
             {item.to ? (
               <Link
                 to={item.to}
-                className={light ? 'hover:text-white transition-colors' : 'hover:text-[#0B1F3A] transition-colors'}
+                className={light ? 'hover:text-white transition-colors' : 'hover:text-[#003580] transition-colors'}
               >
                 {item.label}
               </Link>
             ) : (
-              <span className={light ? 'text-white font-semibold' : 'text-[#0B1F3A] font-semibold'} aria-current="page">
+              <span className={light ? 'text-white font-semibold' : 'text-[#003580] font-semibold'} aria-current="page">
                 {item.label}
               </span>
             )}

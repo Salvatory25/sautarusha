@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-saut-navy: #0B1F3A;
-  --color-saut-navy-dark: #071426;
-  --color-saut-crimson: #6B1118;
-  --color-saut-crimson-hover: #83161F;
-  --color-saut-gold: #C89B1E;
+  --color-saut-navy: #003580;
+  --color-saut-navy-dark: #042159;
+  --color-saut-crimson: #0052B4;
+  --color-saut-crimson-hover: #0066CC;
+  --color-saut-gold: #F5B400;
   --color-saut-surface: #F6F7F9;
   --color-saut-border: #E6E8EE;
 
@@ -37,7 +37,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #6B1118;
+    outline: 2px solid #0052B4;
     outline-offset: 2px;
   }
 }
@@ -101,7 +101,7 @@
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 700;
-  color: #0B1F3A;
+  color: #003580;
   margin-top: 2.25rem;
   margin-bottom: 0.85rem;
 }
@@ -109,7 +109,7 @@
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 700;
-  color: #0B1F3A;
+  color: #003580;
   margin-top: 1.65rem;
   margin-bottom: 0.6rem;
 }
@@ -130,16 +130,16 @@
   line-height: 1.75;
 }
 .prose-academic a {
-  color: #6B1118;
+  color: #0052B4;
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 500;
 }
 .prose-academic a:hover {
-  color: #0B1F3A;
+  color: #003580;
 }
 .prose-academic blockquote {
-  border-left: 3px solid #6B1118;
+  border-left: 3px solid #0052B4;
   padding-left: 1.25rem;
   font-style: italic;
   color: #1E293B;

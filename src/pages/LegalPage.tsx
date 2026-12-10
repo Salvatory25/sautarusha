@@ -9,7 +9,7 @@ export function PrivacyPolicyPage() {
         description="Privacy Policy for St. Augustine University of Tanzania (SAUT) — Arusha Centre official digital platform."
         path="/privacy-policy"
       />
-      <section className="bg-[#0B1F3A] text-white py-14">
+      <section className="bg-[#003580] text-white py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: 'Privacy Policy' }]} light />
           <h1 className="text-3xl sm:text-4xl font-extrabold">Privacy Policy</h1>
@@ -50,7 +50,7 @@ export function AccessibilityPage() {
         description="WCAG 2.2 AA accessibility commitment and assistive support statement for SAUT Arusha Centre."
         path="/accessibility"
       />
-      <section className="bg-[#0B1F3A] text-white py-14">
+      <section className="bg-[#003580] text-white py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: 'Accessibility Statement' }]} light />
           <h1 className="text-3xl sm:text-4xl font-extrabold">Accessibility Statement</h1>

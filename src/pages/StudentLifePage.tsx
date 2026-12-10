@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Users, HeartHandshake, BookOpen, Shield, Award, MapPin, ArrowRight } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { SeoHead } from '../components/SeoHead';
@@ -58,8 +58,8 @@ export function StudentLifePage() {
             },
           ].map((card) => (
             <div key={card.title} className="card-radius border border-slate-200 bg-[#F8F7F4] p-6">
-              <card.icon className="h-6 w-6 text-[#C89B1E] mb-3" />
-              <h2 className="text-lg font-bold text-[#0B1F3A]">{card.title}</h2>
+              <card.icon className="h-6 w-6 text-[#F5B400] mb-3" />
+              <h2 className="text-lg font-bold text-[#003580]">{card.title}</h2>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">{card.body}</p>
             </div>
           ))}
@@ -69,7 +69,7 @@ export function StudentLifePage() {
       {/* Authentic Photography Showcase */}
       <section className="py-16 bg-[#F8F7F4] border-y border-slate-200">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] mb-8">Moments from Campus Life</h2>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#003580] mb-8">Moments from Campus Life</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
@@ -91,7 +91,7 @@ export function StudentLifePage() {
               <figure key={item.label} className="card-radius bg-white border border-slate-200 overflow-hidden">
                 <img src={item.img} alt={item.desc} className="h-56 w-full object-cover" loading="lazy" />
                 <figcaption className="p-5">
-                  <h3 className="font-bold text-[#0B1F3A] text-base">{item.label}</h3>
+                  <h3 className="font-bold text-[#003580] text-base">{item.label}</h3>
                   <p className="mt-1 text-sm text-slate-600">{item.desc}</p>
                 </figcaption>
               </figure>
@@ -103,9 +103,9 @@ export function StudentLifePage() {
       {/* Alumni Network */}
       <section id="alumni" className="py-16 bg-white">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
-          <div className="card-radius bg-[#0B1F3A] text-white p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="card-radius bg-[#003580] text-white p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E8C55A]">SAUT Arusha Alumni Network</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B400]">SAUT Arusha Alumni Network</p>
               <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold">Connected Beyond Graduation</h2>
               <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
                 From your time as a student to your postgraduate career, SAUT Arusha support continues through the SAUT Arusha Alumni Network — connecting over 2,000 graduates serving in law, accounting, education, tourism, and public leadership.
@@ -116,7 +116,7 @@ export function StudentLifePage() {
             </div>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-md bg-[#C89B1E] px-5 py-3 text-sm font-bold text-[#071426] hover:bg-[#E8C55A] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 rounded-md bg-[#F5B400] px-5 py-3 text-sm font-bold text-[#042159] hover:bg-[#F5B400] transition-colors shrink-0"
             >
               Connect With Alumni Office
               <ArrowRight className="h-4 w-4" />

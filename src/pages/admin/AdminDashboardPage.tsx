@@ -778,10 +778,10 @@ export function AdminDashboardPage() {
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col lg:flex-row">
       {/* Sidebar */}
-      <aside className="w-full lg:w-64 bg-[#071426] text-slate-200 flex flex-col shrink-0">
+      <aside className="w-full lg:w-64 bg-[#042159] text-slate-200 flex flex-col shrink-0">
         <div className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E8C55A]">SAUT Arusha CMS &amp; CRM</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5B400]">SAUT Arusha CMS &amp; CRM</p>
             <p className="text-sm font-extrabold text-white mt-0.5 truncate">{user.full_name}</p>
             <span className="inline-block mt-1 rounded bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-slate-300">
               {user.role.replace('_', ' ')}
@@ -798,7 +798,7 @@ export function AdminDashboardPage() {
                 type="button"
                 onClick={() => setTab(btn.id)}
                 className={`flex items-center justify-between gap-2 rounded-md px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
-                  tab === btn.id ? 'bg-[#C89B1E] text-[#071426]' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                  tab === btn.id ? 'bg-[#F5B400] text-[#042159]' : 'text-slate-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <span className="inline-flex items-center gap-2.5">
@@ -808,7 +808,7 @@ export function AdminDashboardPage() {
                 {typeof btn.badge === 'number' && btn.badge > 0 && (
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
-                      tab === btn.id ? 'bg-[#071426] text-[#E8C55A]' : 'bg-[#A61B22] text-white'
+                      tab === btn.id ? 'bg-[#042159] text-[#F5B400]' : 'bg-[#0052B4] text-white'
                     }`}
                   >
                     {btn.badge}
@@ -853,7 +853,7 @@ export function AdminDashboardPage() {
           <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-extrabold text-[#0B1F3A]">CMS &amp; Admissions CRM Overview</h1>
+                <h1 className="text-2xl font-extrabold text-[#003580]">CMS &amp; Admissions CRM Overview</h1>
                 <p className="text-sm text-slate-600 mt-1">
                   Real-time dynamic content metrics and incoming Admissions Guidance &amp; Contact Us inquiries.
                 </p>
@@ -862,9 +862,9 @@ export function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setTab('submissions')}
-                  className="inline-flex items-center gap-2 rounded-md bg-[#0B1F3A] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#15345C] self-start sm:self-auto"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#003580] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#15345C] self-start sm:self-auto"
                 >
-                  <Inbox className="h-4 w-4 text-[#E8C55A]" />
+                  <Inbox className="h-4 w-4 text-[#F5B400]" />
                   Open CRM Inbox ({dashboard.stats.unreadSubmissions} New)
                 </button>
               )}
@@ -882,13 +882,13 @@ export function AdminDashboardPage() {
                 <div
                   key={stat.label}
                   className={`rounded-lg border p-4 shadow-2xs ${
-                    stat.highlight && stat.val > 0 ? 'bg-[#0B1F3A] border-[#0B1F3A] text-white' : 'bg-white border-slate-200'
+                    stat.highlight && stat.val > 0 ? 'bg-[#003580] border-[#003580] text-white' : 'bg-white border-slate-200'
                   }`}
                 >
-                  <p className={`text-xs font-semibold ${stat.highlight && stat.val > 0 ? 'text-[#E8C55A]' : 'text-slate-500'}`}>
+                  <p className={`text-xs font-semibold ${stat.highlight && stat.val > 0 ? 'text-[#F5B400]' : 'text-slate-500'}`}>
                     {stat.label}
                   </p>
-                  <p className={`mt-2 text-2xl font-extrabold ${stat.highlight && stat.val > 0 ? 'text-white' : 'text-[#0B1F3A]'}`}>
+                  <p className={`mt-2 text-2xl font-extrabold ${stat.highlight && stat.val > 0 ? 'text-white' : 'text-[#003580]'}`}>
                     {stat.val}
                   </p>
                 </div>
@@ -898,12 +898,12 @@ export function AdminDashboardPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="rounded-lg bg-white border border-slate-200 p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-base font-bold text-[#0B1F3A]">Latest Admissions &amp; Contact Inquiries</h2>
+                  <h2 className="text-base font-bold text-[#003580]">Latest Admissions &amp; Contact Inquiries</h2>
                   {canPublish && (
                     <button
                       type="button"
                       onClick={() => setTab('submissions')}
-                      className="text-xs font-bold text-[#6B1118] hover:underline"
+                      className="text-xs font-bold text-[#0052B4] hover:underline"
                     >
                       Manage All in CRM →
                     </button>
@@ -918,9 +918,9 @@ export function AdminDashboardPage() {
                     {dashboard.recentSubmissions.map((s) => (
                       <li key={s.id} className="py-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="font-bold text-[#0B1F3A]">{s.subject}</p>
+                          <p className="font-bold text-[#003580]">{s.subject}</p>
                           <div className="flex items-center gap-1.5">
-                            <span className="rounded bg-[#F6F7F9] border border-slate-200 px-2 py-0.5 text-[10px] font-bold text-[#0B1F3A]">
+                            <span className="rounded bg-[#F6F7F9] border border-slate-200 px-2 py-0.5 text-[10px] font-bold text-[#003580]">
                               {sourceBadgeLabel(s.source)}
                             </span>
                             <span
@@ -950,12 +950,12 @@ export function AdminDashboardPage() {
               </div>
 
               <div className="rounded-lg bg-white border border-slate-200 p-6">
-                <h2 className="text-base font-bold text-[#0B1F3A] mb-4">Recent Content &amp; Security Activity</h2>
+                <h2 className="text-base font-bold text-[#003580] mb-4">Recent Content &amp; Security Activity</h2>
                 <ul className="divide-y divide-slate-100 text-xs">
                   {dashboard.recentActivity.map((a) => (
                     <li key={a.id} className="py-2.5 flex items-center justify-between gap-2">
                       <div>
-                        <span className="font-bold text-[#0B1F3A]">{a.action}</span>{' '}
+                        <span className="font-bold text-[#003580]">{a.action}</span>{' '}
                         <span className="text-slate-500">({a.entity_type})</span>
                         <p className="text-slate-500">{a.user_email || 'system'}</p>
                       </div>
@@ -973,7 +973,7 @@ export function AdminDashboardPage() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-extrabold text-[#0B1F3A]">CRM — Admissions Guidance &amp; Contact Inquiries</h1>
+                <h1 className="text-2xl font-extrabold text-[#003580]">CRM — Admissions Guidance &amp; Contact Inquiries</h1>
                 <p className="text-sm text-slate-600 mt-1">
                   Every inquiry submitted from the Homepage Admissions Guidance card, Programme pages, and Contact Us form lands directly here for follow-up.
                 </p>
@@ -982,9 +982,9 @@ export function AdminDashboardPage() {
                 type="button"
                 onClick={handleExportCrmCsv}
                 disabled={filteredSubmissions.length === 0}
-                className="inline-flex items-center gap-2 rounded-md bg-[#0B1F3A] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#15345C] disabled:opacity-50 self-start sm:self-auto"
+                className="inline-flex items-center gap-2 rounded-md bg-[#003580] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#15345C] disabled:opacity-50 self-start sm:self-auto"
               >
-                <Download className="h-4 w-4 text-[#E8C55A]" />
+                <Download className="h-4 w-4 text-[#F5B400]" />
                 Export Leads (CSV)
               </button>
             </div>
@@ -1001,11 +1001,11 @@ export function AdminDashboardPage() {
                 <div
                   key={m.label}
                   className={`rounded-lg border p-3.5 ${
-                    m.alert ? 'bg-[#6B1118] border-[#6B1118] text-white' : 'bg-white border-slate-200'
+                    m.alert ? 'bg-[#0052B4] border-[#0052B4] text-white' : 'bg-white border-slate-200'
                   }`}
                 >
-                  <p className={`text-[11px] font-semibold ${m.alert ? 'text-[#E8C55A]' : 'text-slate-500'}`}>{m.label}</p>
-                  <p className={`text-xl font-extrabold mt-1 ${m.alert ? 'text-white' : 'text-[#0B1F3A]'}`}>{m.val}</p>
+                  <p className={`text-[11px] font-semibold ${m.alert ? 'text-[#F5B400]' : 'text-slate-500'}`}>{m.label}</p>
+                  <p className={`text-xl font-extrabold mt-1 ${m.alert ? 'text-white' : 'text-[#003580]'}`}>{m.val}</p>
                 </div>
               ))}
             </div>
@@ -1019,7 +1019,7 @@ export function AdminDashboardPage() {
                   value={crmSearch}
                   onChange={(e) => setCrmSearch(e.target.value)}
                   placeholder="Search applicant name, email, phone, course..."
-                  className="w-full rounded-md border border-slate-300 pl-9 pr-3 py-2 text-xs focus:border-[#0B1F3A] focus:outline-none"
+                  className="w-full rounded-md border border-slate-300 pl-9 pr-3 py-2 text-xs focus:border-[#003580] focus:outline-none"
                 />
               </div>
               <select
@@ -1069,13 +1069,13 @@ export function AdminDashboardPage() {
                     <div
                       key={s.id}
                       className={`rounded-lg bg-white border p-5 space-y-4 shadow-2xs ${
-                        s.status === 'new' ? 'border-l-4 border-l-[#6B1118] border-slate-200' : 'border-slate-200'
+                        s.status === 'new' ? 'border-l-4 border-l-[#0052B4] border-slate-200' : 'border-slate-200'
                       }`}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div>
                           <div className="flex flex-wrap items-center gap-2 mb-1">
-                            <span className="rounded bg-[#0B1F3A] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#E8C55A]">
+                            <span className="rounded bg-[#003580] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#F5B400]">
                               {sourceBadgeLabel(s.source)}
                             </span>
                             <span className="text-xs font-semibold text-slate-500">{s.department}</span>
@@ -1086,10 +1086,10 @@ export function AdminDashboardPage() {
                             )}
                             <span className="text-[11px] text-slate-400">{formatDate(s.created_at)}</span>
                           </div>
-                          <h3 className="font-extrabold text-base text-[#0B1F3A]">{s.subject}</h3>
+                          <h3 className="font-extrabold text-base text-[#003580]">{s.subject}</h3>
                           <p className="text-xs text-slate-700 mt-1">
                             <strong>{s.full_name}</strong> ·{' '}
-                            <a href={`mailto:${s.email}`} className="underline text-[#0B1F3A]">
+                            <a href={`mailto:${s.email}`} className="underline text-[#003580]">
                               {s.email}
                             </a>
                             {s.phone ? ` · ${s.phone}` : ''}
@@ -1100,16 +1100,16 @@ export function AdminDashboardPage() {
                         <div className="flex flex-wrap items-center gap-2 shrink-0">
                           <a
                             href={`mailto:${s.email}?subject=${encodeURIComponent(`Re: ${s.subject} — SAUT Arusha Centre`)}`}
-                            className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-[#0B1F3A] hover:border-[#0B1F3A]"
+                            className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-[#003580] hover:border-[#003580]"
                           >
-                            <Mail className="h-3.5 w-3.5 text-[#6B1118]" /> Email
+                            <Mail className="h-3.5 w-3.5 text-[#0052B4]" /> Email
                           </a>
                           {s.phone && (
                             <a
                               href={`tel:${s.phone.replace(/\s+/g, '')}`}
-                              className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-[#0B1F3A] hover:border-[#0B1F3A]"
+                              className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-[#003580] hover:border-[#003580]"
                             >
-                              <Phone className="h-3.5 w-3.5 text-[#C89B1E]" /> Call
+                              <Phone className="h-3.5 w-3.5 text-[#F5B400]" /> Call
                             </a>
                           )}
                           {cleanDigits.length >= 9 && (
@@ -1215,9 +1215,9 @@ export function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleSaveCrmLead(s.id)}
-                            className="inline-flex items-center gap-1 rounded bg-[#0B1F3A] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#15345C] shrink-0 self-end"
+                            className="inline-flex items-center gap-1 rounded bg-[#003580] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#15345C] shrink-0 self-end"
                           >
-                            <Save className="h-3.5 w-3.5 text-[#E8C55A]" /> Save
+                            <Save className="h-3.5 w-3.5 text-[#F5B400]" /> Save
                           </button>
                         </div>
                       </div>
@@ -1234,7 +1234,7 @@ export function AdminDashboardPage() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-extrabold text-[#0B1F3A]">Academic Programmes Manager ({programmes.length})</h1>
+                <h1 className="text-2xl font-extrabold text-[#003580]">Academic Programmes Manager ({programmes.length})</h1>
                 <p className="text-sm text-slate-600 mt-1">
                   Add, edit, or update course codes, TCU/OAS codes, durations, fees, and entry requirements dynamically.
                 </p>
@@ -1245,16 +1245,16 @@ export function AdminDashboardPage() {
                   if (showProgForm) resetProgForm();
                   else setShowProgForm(true);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#0B1F3A] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#15345C] self-start sm:self-auto"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#003580] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#15345C] self-start sm:self-auto"
               >
-                <Plus className="h-4 w-4 text-[#E8C55A]" />
+                <Plus className="h-4 w-4 text-[#F5B400]" />
                 {showProgForm ? 'Close Form' : 'Add Programme'}
               </button>
             </div>
 
             {showProgForm && (
               <form onSubmit={handleSaveProgramme} className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
-                <h2 className="text-base font-bold text-[#0B1F3A]">
+                <h2 className="text-base font-bold text-[#003580]">
                   {editingProgId ? 'Edit Academic Programme' : 'Create New Academic Programme'}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
@@ -1366,7 +1366,7 @@ export function AdminDashboardPage() {
                 />
 
                 <div className="flex gap-3">
-                  <button type="submit" className="rounded-md bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white">
+                  <button type="submit" className="rounded-md bg-[#003580] px-5 py-2.5 text-xs font-bold text-white">
                     {editingProgId ? 'Update Programme' : 'Publish Programme'}
                   </button>
                   <button
@@ -1398,9 +1398,9 @@ export function AdminDashboardPage() {
                     <tr key={p.id}>
                       <td className="px-4 py-3 font-mono font-bold">
                         {p.code}
-                        {p.tcu_code ? <span className="text-[#6B1118]"> · {p.tcu_code}</span> : ''}
+                        {p.tcu_code ? <span className="text-[#0052B4]"> · {p.tcu_code}</span> : ''}
                       </td>
-                      <td className="px-4 py-3 font-bold text-[#0B1F3A]">{p.title}</td>
+                      <td className="px-4 py-3 font-bold text-[#003580]">{p.title}</td>
                       <td className="px-4 py-3 capitalize">{p.level}</td>
                       <td className="px-4 py-3">{p.duration}</td>
                       <td className="px-4 py-3">{p.total_fee_tsh?.toLocaleString('en-US') || '—'}</td>
@@ -1439,7 +1439,7 @@ export function AdminDashboardPage() {
                               is_featured: Boolean(p.is_featured),
                             });
                           }}
-                          className="inline-flex items-center gap-1 font-bold text-[#0B1F3A] hover:underline"
+                          className="inline-flex items-center gap-1 font-bold text-[#003580] hover:underline"
                         >
                           <Edit3 className="h-3.5 w-3.5" /> Edit
                         </button>
@@ -1468,10 +1468,10 @@ export function AdminDashboardPage() {
         {/* TAB 4: NEWS MANAGER */}
         {tab === 'news' && (
           <div className="space-y-8">
-            <h1 className="text-2xl font-extrabold text-[#0B1F3A]">News &amp; Announcements Manager</h1>
+            <h1 className="text-2xl font-extrabold text-[#003580]">News &amp; Announcements Manager</h1>
 
             <form onSubmit={handleSaveNews} className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
-              <h2 className="text-base font-bold text-[#0B1F3A]">
+              <h2 className="text-base font-bold text-[#003580]">
                 {editingNewsId ? 'Edit Article' : 'Create New Article'}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1542,9 +1542,9 @@ export function AdminDashboardPage() {
               <div className="flex gap-3">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#15345C]"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#003580] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#15345C]"
                 >
-                  <Plus className="h-4 w-4 text-[#E8C55A]" />
+                  <Plus className="h-4 w-4 text-[#F5B400]" />
                   {editingNewsId ? 'Update Article' : 'Save Article'}
                 </button>
                 {editingNewsId && (
@@ -1573,7 +1573,7 @@ export function AdminDashboardPage() {
                 <tbody className="divide-y divide-slate-100">
                   {articles.map((a) => (
                     <tr key={a.id}>
-                      <td className="px-4 py-3 font-bold text-[#0B1F3A]">{a.title}</td>
+                      <td className="px-4 py-3 font-bold text-[#003580]">{a.title}</td>
                       <td className="px-4 py-3">{a.category}</td>
                       <td className="px-4 py-3">
                         <span
@@ -1602,7 +1602,7 @@ export function AdminDashboardPage() {
                               seo_description: a.seo_description || '',
                             });
                           }}
-                          className="inline-flex items-center gap-1 text-[#0B1F3A] hover:underline font-semibold"
+                          className="inline-flex items-center gap-1 text-[#003580] hover:underline font-semibold"
                         >
                           <Edit3 className="h-3.5 w-3.5" /> Edit
                         </button>
@@ -1627,9 +1627,9 @@ export function AdminDashboardPage() {
         {/* TAB 5: EVENTS */}
         {tab === 'events' && (
           <div className="space-y-6">
-            <h1 className="text-2xl font-extrabold text-[#0B1F3A]">University Events Manager</h1>
+            <h1 className="text-2xl font-extrabold text-[#003580]">University Events Manager</h1>
             <form onSubmit={handleCreateEvent} className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
-              <h2 className="text-base font-bold text-[#0B1F3A]">Add Institutional Event</h2>
+              <h2 className="text-base font-bold text-[#003580]">Add Institutional Event</h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <input
                   type="text"
@@ -1671,7 +1671,7 @@ export function AdminDashboardPage() {
                 onChange={(e) => setEventForm({ ...eventForm, description: e.target.value })}
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
               />
-              <button type="submit" className="rounded-md bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white">
+              <button type="submit" className="rounded-md bg-[#003580] px-5 py-2.5 text-xs font-bold text-white">
                 Save Event
               </button>
             </form>
@@ -1680,7 +1680,7 @@ export function AdminDashboardPage() {
               {events.map((ev) => (
                 <div key={ev.id} className="rounded-lg bg-white border border-slate-200 p-4 flex items-center justify-between">
                   <div>
-                    <p className="font-bold text-sm text-[#0B1F3A]">{ev.title}</p>
+                    <p className="font-bold text-sm text-[#003580]">{ev.title}</p>
                     <p className="text-xs text-slate-500">
                       {formatDate(ev.start_date)} · {ev.location} · {ev.status}
                     </p>
@@ -1707,10 +1707,10 @@ export function AdminDashboardPage() {
         {/* TAB 6: DYNAMIC LEADERSHIP & CENTRE DIRECTOR */}
         {tab === 'leadership' && (
           <div className="space-y-6">
-            <h1 className="text-2xl font-extrabold text-[#0B1F3A]">Leadership &amp; Centre Director Manager</h1>
+            <h1 className="text-2xl font-extrabold text-[#003580]">Leadership &amp; Centre Director Manager</h1>
 
             <form onSubmit={handleSaveLeader} className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
-              <h2 className="text-base font-bold text-[#0B1F3A]">
+              <h2 className="text-base font-bold text-[#003580]">
                 {editingLeaderId ? 'Edit Leadership Profile' : 'Add Leadership Profile'}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -1746,12 +1746,12 @@ export function AdminDashboardPage() {
                   onChange={(e) => setLeaderForm({ ...leaderForm, portrait_url: e.target.value })}
                   className="rounded-md border border-slate-300 px-3 py-2 text-sm"
                 />
-                <label className="flex items-center gap-2 text-xs font-bold text-[#0B1F3A] cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-bold text-[#003580] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={leaderForm.is_director}
                     onChange={(e) => setLeaderForm({ ...leaderForm, is_director: e.target.checked })}
-                    className="h-4 w-4 accent-[#0B1F3A]"
+                    className="h-4 w-4 accent-[#003580]"
                   />
                   Featured as Centre Director on Homepage &amp; About Page
                 </label>
@@ -1772,7 +1772,7 @@ export function AdminDashboardPage() {
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
               />
               <div className="flex gap-3">
-                <button type="submit" className="rounded-md bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white">
+                <button type="submit" className="rounded-md bg-[#003580] px-5 py-2.5 text-xs font-bold text-white">
                   {editingLeaderId ? 'Update Profile' : 'Save Profile'}
                 </button>
                 {editingLeaderId && (
@@ -1795,8 +1795,8 @@ export function AdminDashboardPage() {
                       <img src={l.portrait_url} alt={l.full_name} className="h-20 w-20 rounded-full object-cover object-top shrink-0" />
                     )}
                     <div className="space-y-1">
-                      <h2 className="font-bold text-base text-[#0B1F3A]">{l.full_name}</h2>
-                      <p className="text-xs font-bold text-[#A61B22]">{l.designation}</p>
+                      <h2 className="font-bold text-base text-[#003580]">{l.full_name}</h2>
+                      <p className="text-xs font-bold text-[#0052B4]">{l.designation}</p>
                       {l.qualifications && <p className="text-xs text-slate-500">{l.qualifications}</p>}
                       <p className="text-xs text-slate-600 line-clamp-2">{l.welcome_message || l.bio}</p>
                     </div>
@@ -1818,7 +1818,7 @@ export function AdminDashboardPage() {
                           is_active: Boolean(l.is_active),
                         });
                       }}
-                      className="text-[#0B1F3A] hover:underline"
+                      className="text-[#003580] hover:underline"
                     >
                       Edit
                     </button>
@@ -1832,9 +1832,9 @@ export function AdminDashboardPage() {
         {/* TAB 7: OFFICIAL DOCUMENTS MANAGER */}
         {tab === 'documents' && (
           <div className="space-y-6">
-            <h1 className="text-2xl font-extrabold text-[#0B1F3A]">Official PDFs &amp; Forms Manager</h1>
+            <h1 className="text-2xl font-extrabold text-[#003580]">Official PDFs &amp; Forms Manager</h1>
             <form onSubmit={handleCreateDocument} className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
-              <h2 className="text-base font-bold text-[#0B1F3A]">Publish Official Document / PDF Link</h2>
+              <h2 className="text-base font-bold text-[#003580]">Publish Official Document / PDF Link</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <input
                   type="text"
@@ -1873,7 +1873,7 @@ export function AdminDashboardPage() {
                   className="rounded-md border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
-              <button type="submit" className="rounded-md bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white">
+              <button type="submit" className="rounded-md bg-[#003580] px-5 py-2.5 text-xs font-bold text-white">
                 Publish Document
               </button>
             </form>
@@ -1882,7 +1882,7 @@ export function AdminDashboardPage() {
               {documents.map((doc) => (
                 <div key={doc.id} className="rounded-lg bg-white border border-slate-200 p-4 flex items-center justify-between gap-4">
                   <div>
-                    <p className="font-bold text-sm text-[#0B1F3A]">{doc.title}</p>
+                    <p className="font-bold text-sm text-[#003580]">{doc.title}</p>
                     <p className="text-xs text-slate-500">
                       {doc.category} · {doc.academic_year} · {doc.file_url}
                     </p>
@@ -1908,9 +1908,9 @@ export function AdminDashboardPage() {
         {/* TAB 8: PUBLICATIONS */}
         {tab === 'publications' && (
           <div className="space-y-6">
-            <h1 className="text-2xl font-extrabold text-[#0B1F3A]">Research &amp; Publications Manager</h1>
+            <h1 className="text-2xl font-extrabold text-[#003580]">Research &amp; Publications Manager</h1>
             <form onSubmit={handleCreatePublication} className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
-              <h2 className="text-base font-bold text-[#0B1F3A]">Add Verified Academic Publication</h2>
+              <h2 className="text-base font-bold text-[#003580]">Add Verified Academic Publication</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <input
                   type="text"
@@ -1964,7 +1964,7 @@ export function AdminDashboardPage() {
                 onChange={(e) => setPubForm({ ...pubForm, abstract: e.target.value })}
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
               />
-              <button type="submit" className="rounded-md bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white">
+              <button type="submit" className="rounded-md bg-[#003580] px-5 py-2.5 text-xs font-bold text-white">
                 Publish Record
               </button>
             </form>
@@ -1973,7 +1973,7 @@ export function AdminDashboardPage() {
               {publications.map((pub) => (
                 <div key={pub.id} className="rounded-lg bg-white border border-slate-200 p-4 flex items-center justify-between">
                   <div>
-                    <p className="font-bold text-sm text-[#0B1F3A]">{pub.title}</p>
+                    <p className="font-bold text-sm text-[#003580]">{pub.title}</p>
                     <p className="text-xs text-slate-500">
                       {pub.authors} ({pub.year}) · {pub.publication_type}
                     </p>
@@ -1999,7 +1999,7 @@ export function AdminDashboardPage() {
         {/* TAB 9: MEDIA LIBRARY */}
         {tab === 'media' && (
           <div className="space-y-6">
-            <h1 className="text-2xl font-extrabold text-[#0B1F3A]">Media Library &amp; Secure Uploads</h1>
+            <h1 className="text-2xl font-extrabold text-[#003580]">Media Library &amp; Secure Uploads</h1>
             <div className="rounded-lg bg-white border border-slate-200 p-6 space-y-3">
               <p className="text-xs text-slate-600">
                 Server validates binary file magic bytes (PNG, JPEG, WebP max 5 MB; PDF max 10 MB) and randomizes stored filenames.
@@ -2012,8 +2012,8 @@ export function AdminDashboardPage() {
                   onChange={(e) => setUploadAlt(e.target.value)}
                   className="flex-1 rounded-md border border-slate-300 px-3.5 py-2 text-sm"
                 />
-                <label className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white cursor-pointer hover:bg-[#15345C]">
-                  <Upload className="h-4 w-4 text-[#E8C55A]" />
+                <label className="inline-flex items-center justify-center gap-2 rounded-md bg-[#003580] px-5 py-2.5 text-xs font-bold text-white cursor-pointer hover:bg-[#15345C]">
+                  <Upload className="h-4 w-4 text-[#F5B400]" />
                   Upload File
                   <input type="file" accept=".png,.jpg,.jpeg,.webp,.pdf" onChange={handleUploadFile} className="hidden" />
                 </label>
@@ -2031,7 +2031,7 @@ export function AdminDashboardPage() {
                     </div>
                   )}
                   <div className="p-3.5 text-xs space-y-1">
-                    <p className="font-bold text-[#0B1F3A] truncate">{m.original_name}</p>
+                    <p className="font-bold text-[#003580] truncate">{m.original_name}</p>
                     <p className="font-mono text-[11px] text-slate-500 truncate">{m.url}</p>
                   </div>
                 </div>
@@ -2059,7 +2059,7 @@ export function AdminDashboardPage() {
         {/* TAB 10: DYNAMIC SITE SETTINGS (SUPER ADMIN) */}
         {tab === 'settings' && isSuperAdmin && (
           <div className="space-y-6 max-w-4xl">
-            <h1 className="text-2xl font-extrabold text-[#0B1F3A]">Dynamic Institutional Site Settings</h1>
+            <h1 className="text-2xl font-extrabold text-[#003580]">Dynamic Institutional Site Settings</h1>
             <form onSubmit={handleSaveInstitutionSettings} className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -2187,7 +2187,7 @@ export function AdminDashboardPage() {
                 </div>
               </div>
 
-              <button type="submit" className="rounded-md bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white">
+              <button type="submit" className="rounded-md bg-[#003580] px-5 py-2.5 text-xs font-bold text-white">
                 Save &amp; Publish Institutional Settings
               </button>
             </form>
@@ -2197,10 +2197,10 @@ export function AdminDashboardPage() {
         {/* TAB 11: USERS, MFA & AUDIT */}
         {tab === 'users' && (
           <div className="space-y-8">
-            <h1 className="text-2xl font-extrabold text-[#0B1F3A]">Security, MFA &amp; Role Management</h1>
+            <h1 className="text-2xl font-extrabold text-[#003580]">Security, MFA &amp; Role Management</h1>
 
             <div className="rounded-lg bg-white border border-slate-200 p-6 space-y-3">
-              <h2 className="text-base font-bold text-[#0B1F3A]">Multi-Factor Authentication (TOTP)</h2>
+              <h2 className="text-base font-bold text-[#003580]">Multi-Factor Authentication (TOTP)</h2>
               <p className="text-xs text-slate-600">
                 Status:{' '}
                 <strong className={user.totp_enabled ? 'text-emerald-700' : 'text-amber-700'}>
@@ -2217,7 +2217,7 @@ export function AdminDashboardPage() {
                       });
                       setMfaSetup(res);
                     }}
-                    className="rounded-md bg-[#0B1F3A] px-4 py-2 text-xs font-bold text-white"
+                    className="rounded-md bg-[#003580] px-4 py-2 text-xs font-bold text-white"
                   >
                     Generate Authenticator Secret
                   </button>
@@ -2225,7 +2225,7 @@ export function AdminDashboardPage() {
                     <div className="mt-3 p-4 rounded bg-slate-50 border border-slate-200 space-y-3 text-xs">
                       <p>
                         Add this secret key to Google Authenticator / Authy:{' '}
-                        <code className="font-mono font-bold text-[#0B1F3A]">{mfaSetup.secret}</code>
+                        <code className="font-mono font-bold text-[#003580]">{mfaSetup.secret}</code>
                       </p>
                       <div className="flex gap-2">
                         <input
@@ -2277,7 +2277,7 @@ export function AdminDashboardPage() {
             {isSuperAdmin && (
               <>
                 <form onSubmit={handleCreateUser} className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
-                  <h2 className="text-base font-bold text-[#0B1F3A]">Create Staff CMS User (RBAC)</h2>
+                  <h2 className="text-base font-bold text-[#003580]">Create Staff CMS User (RBAC)</h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <input
                       type="text"
@@ -2330,7 +2330,7 @@ export function AdminDashboardPage() {
                       ))}
                     </select>
                   )}
-                  <button type="submit" className="rounded-md bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white">
+                  <button type="submit" className="rounded-md bg-[#003580] px-5 py-2.5 text-xs font-bold text-white">
                     Create Staff Account
                   </button>
                 </form>
@@ -2350,7 +2350,7 @@ export function AdminDashboardPage() {
                       {users.map((u) => (
                         <tr key={u.id}>
                           <td className="px-4 py-3">
-                            <p className="font-bold text-[#0B1F3A]">{u.full_name}</p>
+                            <p className="font-bold text-[#003580]">{u.full_name}</p>
                             <p className="text-slate-500">{u.email}</p>
                           </td>
                           <td className="px-4 py-3 uppercase font-semibold">{u.role.replace('_', ' ')}</td>
@@ -2364,7 +2364,7 @@ export function AdminDashboardPage() {
                 </div>
 
                 <div className="rounded-lg bg-white border border-slate-200 p-6">
-                  <h2 className="text-base font-bold text-[#0B1F3A] mb-3">Security &amp; Content Audit Log</h2>
+                  <h2 className="text-base font-bold text-[#003580] mb-3">Security &amp; Content Audit Log</h2>
                   <div className="max-h-72 overflow-y-auto">
                     <table className="w-full text-left text-xs">
                       <thead className="text-slate-500 uppercase border-b border-slate-200">
@@ -2380,7 +2380,7 @@ export function AdminDashboardPage() {
                           <tr key={log.id}>
                             <td className="py-2 text-slate-500">{log.created_at}</td>
                             <td className="py-2">{log.user_email || 'anonymous'}</td>
-                            <td className="py-2 font-mono font-semibold text-[#0B1F3A]">{log.action}</td>
+                            <td className="py-2 font-mono font-semibold text-[#003580]">{log.action}</td>
                             <td className="py-2">
                               {log.entity_type} {log.entity_id ? `#${log.entity_id}` : ''}
                             </td>
