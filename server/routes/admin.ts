@@ -1047,6 +1047,131 @@ adminRouter.delete('/submissions/:id', requireRoles('super_admin', 'publisher'),
   res.json({ message: 'Inquiry removed from CRM.' });
 });
 
+// ======================== DEPARTMENTS & HODs CRUD ========================
+const departmentSchema = z.object({
+  name: z.string().trim().min(3).max(160),
+  slug: z.string().trim().max(140).optional(),
+  faculty: z.string().trim().min(2).max(160),
+  description: z.string().trim().max(2000).default(''),
+  head_name: z.string().trim().max(140).nullable().optional(),
+  contact_phone: z.string().trim().max(60).default(''),
+  contact_email: z.string().trim().max(160).default(''),
+  display_order: z.number().int().default(10),
+});
+
+adminRouter.get('/departments', requireRoles('super_admin', 'publisher'), (_req, res) => {
+  const db = getDb();
+  const departments = db
+    .prepare('SELECT * FROM departments ORDER BY display_order ASC, name ASC')
+    .all();
+  res.json({ departments });
+});
+
+adminRouter.post('/departments', requireRoles('super_admin', 'publisher'), (req, res) => {
+  const parsed = departmentSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid department details.' });
+    return;
+  }
+  const d = parsed.data;
+  const db = getDb();
+  const baseSlug = slugify(d.slug || d.name) || `dept-${Date.now()}`;
+  const exists = db.prepare('SELECT id FROM departments WHERE slug = ?').get(baseSlug);
+  const finalSlug = exists ? `${baseSlug}-${Date.now().toString(36)}` : baseSlug;
+
+  const result = db
+    .prepare(
+      `INSERT INTO departments (name, slug, faculty, description, head_name, contact_phone, contact_email, display_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+    .run(
+      d.name,
+      finalSlug,
+      d.faculty,
+      d.description || '',
+      d.head_name || null,
+      d.contact_phone || '',
+      d.contact_email || '',
+      d.display_order
+    );
+
+  recordAuditLog({
+    userId: req.user!.id,
+    userEmail: req.user!.email,
+    action: 'department.create',
+    entityType: 'department',
+    entityId: Number(result.lastInsertRowid),
+    details: { name: d.name, head_name: d.head_name, contact_phone: d.contact_phone },
+    ipAddress: req.ip,
+  });
+
+  res.status(201).json({
+    department: db.prepare('SELECT * FROM departments WHERE id = ?').get(Number(result.lastInsertRowid)),
+  });
+});
+
+adminRouter.put('/departments/:id', requireRoles('super_admin', 'publisher'), (req, res) => {
+  const id = Number(req.params.id);
+  const parsed = departmentSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid department update.' });
+    return;
+  }
+  const d = parsed.data;
+  const db = getDb();
+  const existing = db.prepare('SELECT id, slug FROM departments WHERE id = ?').get(id) as
+    | { id: number; slug: string }
+    | undefined;
+  if (!existing) {
+    res.status(404).json({ error: 'Department not found.' });
+    return;
+  }
+
+  db.prepare(
+    `UPDATE departments
+     SET name = ?, faculty = ?, description = ?, head_name = ?, contact_phone = ?, contact_email = ?, display_order = ?
+     WHERE id = ?`
+  ).run(
+    d.name,
+    d.faculty,
+    d.description || '',
+    d.head_name || null,
+    d.contact_phone || '',
+    d.contact_email || '',
+    d.display_order,
+    id
+  );
+
+  recordAuditLog({
+    userId: req.user!.id,
+    userEmail: req.user!.email,
+    action: 'department.update',
+    entityType: 'department',
+    entityId: id,
+    details: { name: d.name, head_name: d.head_name, contact_phone: d.contact_phone },
+    ipAddress: req.ip,
+  });
+
+  res.json({
+    department: db.prepare('SELECT * FROM departments WHERE id = ?').get(id),
+  });
+});
+
+adminRouter.delete('/departments/:id', requireRoles('super_admin', 'publisher'), (req, res) => {
+  const id = Number(req.params.id);
+  const db = getDb();
+  db.prepare('DELETE FROM departments WHERE id = ?').run(id);
+  recordAuditLog({
+    userId: req.user!.id,
+    userEmail: req.user!.email,
+    action: 'department.delete',
+    entityType: 'department',
+    entityId: id,
+    ipAddress: req.ip,
+  });
+  res.json({ message: 'Department deleted.' });
+});
+
 // ======================== DOCUMENTS CRUD ========================
 const documentSchema = z.object({
   title: z.string().trim().min(3).max(200),

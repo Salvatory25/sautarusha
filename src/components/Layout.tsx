@@ -12,6 +12,8 @@ import {
   Clock,
   ShieldCheck,
   ArrowUpRight,
+  Facebook,
+  Instagram,
 } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { SearchModal } from './SearchModal';
@@ -199,12 +201,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
               />
             </Link>
 
-            {/* Center Classic Serif University Masthead */}
-            <Link to="/" className="flex-1 text-center min-w-0 px-0.5 sm:px-1">
-              <p className="font-serif text-[10px] sm:text-base lg:text-lg text-[#141A24] leading-tight truncate">
-                St. Augustine University of Tanzania
+            {/* Center Classic Serif University Masthead (Both Lines Equally Large & Prominent) */}
+            <Link to="/" className="flex-1 text-center min-w-0 px-0.5 sm:px-2">
+              <p className="font-serif font-bold text-[12px] sm:text-xl lg:text-[1.65rem] tracking-[0.03em] sm:tracking-[0.05em] text-[#003580] uppercase leading-tight">
+                THE SAINT AUGUSTINE UNIVERSITY OF TANZANIA
               </p>
-              <h1 className="font-serif font-bold text-[15px] sm:text-2xl lg:text-[2rem] tracking-[0.04em] sm:tracking-[0.06em] text-[#0B66C3] uppercase leading-tight mt-0.5">
+              <h1 className="font-serif font-bold text-[12px] sm:text-xl lg:text-[1.65rem] tracking-[0.04em] sm:tracking-[0.06em] text-[#0066CC] uppercase leading-tight mt-0.5">
                 SAUT — ARUSHA CENTRE
               </h1>
               <p className="font-serif italic text-[10px] sm:text-sm text-slate-700 mt-0.5 truncate">
@@ -418,7 +420,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* ====================================================================
           INSPIRATION-ALIGNED DEEP BURGUNDY / NAVY CTA + COMPACT 2x2 MOBILE FOOTER
       ==================================================================== */}
-      <footer className="bg-gradient-to-br from-[#003580] via-[#003580] to-[#4A0C12] text-slate-300">
+      <footer className="bg-gradient-to-br from-[#003580] via-[#0047A3] to-[#042159] text-slate-200">
         {/* Top Integrated CTA Row (Compact on Mobile, Full Width) */}
         <div className="border-b border-white/10 w-full">
           <div className="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-11 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
@@ -451,37 +453,38 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div className="w-full px-4 sm:px-6 lg:px-8 py-7 sm:py-12">
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-5 gap-y-6 sm:gap-9 text-[11px] sm:text-xs">
             <div className="col-span-1 lg:col-span-4 space-y-3 sm:space-y-4">
-              <div className="inline-flex items-center gap-2 rounded bg-white px-2.5 py-1 sm:px-3 sm:py-1.5">
+              <div className="inline-flex items-center gap-2.5 rounded-md bg-white px-3 py-1.5 shadow-xs">
                 <img
-                  src={inst?.logoUrl || '/images/saut/logo.png'}
-                  alt="SAUT Arusha Official Crest"
-                  className="h-6 sm:h-8 w-auto object-contain"
+                  src="/images/saut/saut-crest.png"
+                  alt="The Saint Augustine University of Tanzania Official Crest"
+                  className="h-8 sm:h-9 w-8 sm:w-9 object-contain"
                 />
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#003580]">
+                  SAUT Arusha
+                </span>
               </div>
-              <p className="text-slate-300 leading-relaxed max-w-xs line-clamp-4 sm:line-clamp-none">
-                St. Augustine University of Tanzania — Arusha Centre. Building the City of God through value-based higher learning.
+              <p className="text-blue-100/90 leading-relaxed max-w-xs line-clamp-4 sm:line-clamp-none">
+                The Saint Augustine University of Tanzania — Arusha Centre. Building the City of God through value-based higher learning.
               </p>
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5">
-                {inst?.facebookUrl && (
-                  <a
-                    href={inst.facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 font-semibold text-white hover:bg-[#0052B4] transition-colors"
-                  >
-                    Facebook
-                  </a>
-                )}
-                {inst?.instagramUrl && (
-                  <a
-                    href={inst.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 font-semibold text-white hover:bg-[#0052B4] transition-colors"
-                  >
-                    Instagram
-                  </a>
-                )}
+              <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                <a
+                  href={inst?.facebookUrl || 'https://www.facebook.com/sautarusha'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded bg-white/15 px-3 py-1.5 font-semibold text-white hover:bg-[#F5B400] hover:text-[#003580] transition-colors"
+                >
+                  <Facebook className="h-3.5 w-3.5" aria-hidden="true" />
+                  Facebook
+                </a>
+                <a
+                  href={inst?.instagramUrl || 'https://www.instagram.com/sautarusha'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded bg-white/15 px-3 py-1.5 font-semibold text-white hover:bg-[#F5B400] hover:text-[#003580] transition-colors"
+                >
+                  <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+                  Instagram
+                </a>
               </div>
             </div>
 

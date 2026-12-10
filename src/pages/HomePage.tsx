@@ -8,6 +8,7 @@ import {
   FileText,
   GraduationCap,
   MapPin,
+  Phone,
   Scale,
   Compass,
 } from 'lucide-react';
@@ -524,19 +525,34 @@ export function HomePage() {
             {departments.map((dept, idx) => {
               const Icon = DEPT_ICONS[idx % DEPT_ICONS.length];
               return (
-                <Link
-                  key={dept.id}
-                  to={`/academics?department=${dept.slug}`}
-                  className="group flex flex-col items-center p-2 sm:p-0"
-                >
-                  <div className="h-16 w-16 sm:h-28 sm:w-28 rounded-full bg-[#F6F7F9] border-2 border-[#E6E8EE] group-hover:border-[#0052B4] group-hover:bg-[#0052B4] flex items-center justify-center transition-all shadow-xs">
-                    <Icon className="h-6 w-6 sm:h-10 sm:w-10 text-[#003580] group-hover:text-white transition-colors" />
-                  </div>
-                  <h3 className="mt-2.5 sm:mt-5 text-xs sm:text-sm font-bold text-[#003580] group-hover:text-[#0052B4] transition-colors leading-snug">
-                    {dept.name}
-                  </h3>
-                  <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs text-slate-500">{dept.faculty}</p>
-                </Link>
+                <div key={dept.id} className="group flex flex-col items-center p-2 sm:p-0">
+                  <Link
+                    to={`/academics?department=${dept.slug}`}
+                    className="flex flex-col items-center"
+                  >
+                    <div className="h-16 w-16 sm:h-28 sm:w-28 rounded-full bg-[#F6F7F9] border-2 border-[#E6E8EE] group-hover:border-[#0052B4] group-hover:bg-[#0052B4] flex items-center justify-center transition-all shadow-xs">
+                      <Icon className="h-6 w-6 sm:h-10 sm:w-10 text-[#003580] group-hover:text-white transition-colors" />
+                    </div>
+                    <h3 className="mt-2.5 sm:mt-5 text-xs sm:text-sm font-bold text-[#003580] group-hover:text-[#0052B4] transition-colors leading-snug">
+                      {dept.name}
+                    </h3>
+                    <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs text-slate-500">{dept.faculty}</p>
+                  </Link>
+                  {dept.head_name && (
+                    <p className="mt-1.5 text-[10px] sm:text-[11px] font-semibold text-[#003580]">
+                      HOD: {dept.head_name}
+                    </p>
+                  )}
+                  {dept.contact_phone && (
+                    <a
+                      href={`tel:${dept.contact_phone.replace(/\s+/g, '')}`}
+                      className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#F4F7FC] border border-[#DCE6F5] px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-[#0052B4] hover:bg-[#0052B4] hover:text-white transition-colors"
+                    >
+                      <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0" />
+                      <span>{dept.contact_phone}</span>
+                    </a>
+                  )}
+                </div>
               );
             })}
           </div>

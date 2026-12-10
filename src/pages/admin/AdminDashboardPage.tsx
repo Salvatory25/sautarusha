@@ -28,6 +28,7 @@ import {
   Save,
   Home,
   Images,
+  Building2,
 } from 'lucide-react';
 import { apiRequest, formatDate, setCsrfToken } from '../../lib/api';
 import { loadMergedCrmSubmissions, removeLocalCrmEntry, updateLocalCrmEntry } from '../../lib/crmClient';
@@ -37,6 +38,7 @@ import { HomepageCmsEditor } from './HomepageCmsEditor';
 import type {
   CmsUser,
   CrmSubmission,
+  Department,
   HomepageContent,
   LeadershipProfile,
   NewsArticle,
@@ -50,6 +52,7 @@ type TabId =
   | 'dashboard'
   | 'homepage'
   | 'graduation'
+  | 'departments'
   | 'submissions'
   | 'programmes'
   | 'news'
@@ -130,6 +133,17 @@ export function AdminDashboardPage() {
   const [programmes, setProgrammes] = useState<Programme[]>([]);
   const [events, setEvents] = useState<UniversityEvent[]>([]);
   const [leaders, setLeaders] = useState<LeadershipProfile[]>([]);
+  const [departmentsList, setDepartmentsList] = useState<Department[]>([]);
+  const [editingDeptId, setEditingDeptId] = useState<number | null>(null);
+  const [deptForm, setDeptForm] = useState({
+    name: '',
+    faculty: '',
+    head_name: '',
+    contact_phone: '',
+    contact_email: '',
+    description: '',
+    display_order: 10,
+  });
   const [documents, setDocuments] = useState<UniversityDocument[]>([]);
   const [publications, setPublications] = useState<Publication[]>([]);
   const [media, setMedia] = useState<MediaAsset[]>([]);
@@ -307,6 +321,9 @@ export function AdminDashboardPage() {
       } else if (currentTab === 'leadership') {
         const res = await apiRequest<{ leadership: LeadershipProfile[] }>('/api/v1/admin/leadership');
         setLeaders(res.leadership);
+      } else if (currentTab === 'departments' && ['super_admin', 'publisher'].includes(currentUser.role)) {
+        const res = await apiRequest<{ departments: Department[] }>('/api/v1/admin/departments');
+        setDepartmentsList(res.departments);
       } else if (currentTab === 'documents' && ['super_admin', 'publisher'].includes(currentUser.role)) {
         const res = await apiRequest<{ documents: UniversityDocument[] }>('/api/v1/admin/documents');
         setDocuments(res.documents);
@@ -760,6 +777,7 @@ export function AdminDashboardPage() {
     { id: 'dashboard', label: 'Overview', icon: LayoutDashboard, visible: true },
     { id: 'homepage', label: 'Homepage CMS', icon: Home, visible: canPublish },
     { id: 'graduation', label: 'Graduation Gallery', icon: Images, visible: canPublish },
+    { id: 'departments', label: 'Departments & HODs', icon: Building2, visible: canPublish },
     { id: 'submissions', label: 'CRM & Inquiries', icon: Inbox, visible: canPublish, badge: unreadCount },
     { id: 'programmes', label: 'Programmes', icon: GraduationCap, visible: true },
     { id: 'news', label: 'News & Articles', icon: Newspaper, visible: true },
@@ -2056,6 +2074,221 @@ export function AdminDashboardPage() {
           />
         )}
 
+        {/* TAB 1C: DYNAMIC DEPARTMENTS & HODs MANAGER */}
+        {tab === 'departments' && canPublish && (
+          <div className="space-y-6 max-w-5xl">
+            <div>
+              <h1 className="text-2xl font-extrabold text-[#003580]">Departments &amp; Heads of Department (HODs)</h1>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Add or update academic departments, Head of Department names, direct HOD phone numbers, and emails. Changes update the live website automatically.
+              </p>
+            </div>
+
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                try {
+                  if (editingDeptId) {
+                    await apiRequest(`/api/v1/admin/departments/${editingDeptId}`, {
+                      method: 'PUT',
+                      body: JSON.stringify(deptForm),
+                    });
+                    notify('ok', 'Department & HOD details updated.');
+                  } else {
+                    await apiRequest('/api/v1/admin/departments', {
+                      method: 'POST',
+                      body: JSON.stringify(deptForm),
+                    });
+                    notify('ok', 'New department added.');
+                  }
+                  setEditingDeptId(null);
+                  setDeptForm({
+                    name: '',
+                    faculty: '',
+                    head_name: '',
+                    contact_phone: '',
+                    contact_email: '',
+                    description: '',
+                    display_order: 10,
+                  });
+                  await Promise.all([loadTabData('departments', user), refreshSite()]);
+                } catch (err) {
+                  notify('err', err instanceof Error ? err.message : 'Unable to save department.');
+                }
+              }}
+              className="rounded-lg bg-white border border-slate-200 p-6 space-y-4"
+            >
+              <div className="flex items-center justify-between">
+                <h2 className="text-base font-bold text-[#003580]">
+                  {editingDeptId ? 'Edit Department & HOD Contact' : 'Add New Department'}
+                </h2>
+                {editingDeptId && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingDeptId(null);
+                      setDeptForm({
+                        name: '',
+                        faculty: '',
+                        head_name: '',
+                        contact_phone: '',
+                        contact_email: '',
+                        description: '',
+                        display_order: 10,
+                      });
+                    }}
+                    className="text-xs font-bold text-slate-500 hover:text-[#003580] cursor-pointer"
+                  >
+                    Cancel Edit
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Department Name *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Department of Law"
+                    value={deptForm.name}
+                    onChange={(e) => setDeptForm({ ...deptForm, name: e.target.value })}
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">School / Faculty *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. School of Law"
+                    value={deptForm.faculty}
+                    onChange={(e) => setDeptForm({ ...deptForm, faculty: e.target.value })}
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Head of Department (HOD) Name</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Dr. Jane Doe"
+                    value={deptForm.head_name}
+                    onChange={(e) => setDeptForm({ ...deptForm, head_name: e.target.value })}
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">HOD Phone Number</label>
+                  <input
+                    type="tel"
+                    placeholder="e.g. +255 768 000 000"
+                    value={deptForm.contact_phone}
+                    onChange={(e) => setDeptForm({ ...deptForm, contact_phone: e.target.value })}
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Department / HOD Email</label>
+                  <input
+                    type="email"
+                    placeholder="e.g. law@sautarusha.ac.tz"
+                    value={deptForm.contact_email}
+                    onChange={(e) => setDeptForm({ ...deptForm, contact_email: e.target.value })}
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Display Order</label>
+                  <input
+                    type="number"
+                    value={deptForm.display_order}
+                    onChange={(e) => setDeptForm({ ...deptForm, display_order: Number(e.target.value) || 0 })}
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Short Description</label>
+                <textarea
+                  rows={2}
+                  placeholder="Overview of programmes and focus areas..."
+                  value={deptForm.description}
+                  onChange={(e) => setDeptForm({ ...deptForm, description: e.target.value })}
+                  className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 rounded-md bg-[#0052B4] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#0066CC] cursor-pointer"
+              >
+                <Save className="h-4 w-4" />
+                {editingDeptId ? 'Update Department & HOD' : 'Add Department'}
+              </button>
+            </form>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {departmentsList.map((dept) => (
+                <div key={dept.id} className="rounded-lg bg-white border border-slate-200 p-5 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#0052B4]">{dept.faculty}</p>
+                      <h3 className="text-base font-extrabold text-[#003580]">{dept.name}</h3>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingDeptId(dept.id);
+                          setDeptForm({
+                            name: dept.name,
+                            faculty: dept.faculty,
+                            head_name: dept.head_name || '',
+                            contact_phone: dept.contact_phone || '',
+                            contact_email: dept.contact_email || '',
+                            description: dept.description || '',
+                            display_order: dept.display_order || 10,
+                          });
+                        }}
+                        className="inline-flex items-center gap-1 rounded border border-slate-300 px-2.5 py-1 text-xs font-bold text-[#003580] hover:bg-slate-50 cursor-pointer"
+                      >
+                        <Edit3 className="h-3.5 w-3.5" /> Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!window.confirm(`Delete ${dept.name}?`)) return;
+                          await apiRequest(`/api/v1/admin/departments/${dept.id}`, { method: 'DELETE' });
+                          notify('ok', 'Department deleted.');
+                          await Promise.all([loadTabData('departments', user), refreshSite()]);
+                        }}
+                        className="inline-flex items-center rounded border border-red-200 p-1.5 text-red-700 hover:bg-red-50 cursor-pointer"
+                        title="Delete Department"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="text-xs text-slate-600 space-y-1 pt-1 border-t border-slate-100">
+                    <p>
+                      <strong className="text-[#003580]">HOD:</strong> {dept.head_name || 'Not assigned yet'}
+                    </p>
+                    <p className="flex items-center gap-1.5">
+                      <Phone className="h-3.5 w-3.5 text-[#0052B4]" />
+                      <span className="font-semibold text-[#003580]">{dept.contact_phone || 'No phone set'}</span>
+                    </p>
+                    <p className="flex items-center gap-1.5">
+                      <Mail className="h-3.5 w-3.5 text-[#0052B4]" />
+                      <span>{dept.contact_email || 'No email set'}</span>
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* TAB 10: DYNAMIC SITE SETTINGS (SUPER ADMIN) */}
         {tab === 'settings' && isSuperAdmin && (
           <div className="space-y-6 max-w-4xl">
@@ -2181,6 +2414,33 @@ export function AdminDashboardPage() {
                     value={String(instDraft.officeHours || '')}
                     onChange={(e) =>
                       setSettingsDraft({ ...settingsDraft, institution: { ...instDraft, officeHours: e.target.value } })
+                    }
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Facebook Page URL</label>
+                  <input
+                    type="url"
+                    placeholder="https://www.facebook.com/sautarusha"
+                    value={String(instDraft.facebookUrl || '')}
+                    onChange={(e) =>
+                      setSettingsDraft({ ...settingsDraft, institution: { ...instDraft, facebookUrl: e.target.value } })
+                    }
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Instagram Profile URL</label>
+                  <input
+                    type="url"
+                    placeholder="https://www.instagram.com/sautarusha"
+                    value={String(instDraft.instagramUrl || '')}
+                    onChange={(e) =>
+                      setSettingsDraft({ ...settingsDraft, institution: { ...instDraft, instagramUrl: e.target.value } })
                     }
                     className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
                   />
