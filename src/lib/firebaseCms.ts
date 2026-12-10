@@ -154,8 +154,46 @@ export async function deleteFirestoreDepartment(slugOrId: string): Promise<boole
 }
 
 /**
- * Uploads an image or PDF to Firebase Storage (permanent public HTTPS URL on Vercel)
- * when Firebase is configured, with automatic fallback to the local Express upload endpoint.
+ * Compresses an uploaded image in the browser (max 1200px wide, WebP/JPEG)
+ * into a lightweight data URL (~70–180 KB) so photos save permanently on the
+ * 100% free Firebase Spark plan without requiring a paid Storage bucket.
+ */
+async function compressImageToDataUrl(file: File, maxDimension = 1200, quality = 0.76): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read image file.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid image file.'));
+      img.onload = () => {
+        const scale = Math.min(1, maxDimension / Math.max(img.width, img.height));
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Canvas compression unavailable.'));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        const webpUrl = canvas.toDataURL('image/webp', quality);
+        if (webpUrl.startsWith('data:image/webp')) {
+          resolve(webpUrl);
+        } else {
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        }
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/**
+ * Uploads an image or PDF to Firebase Storage when active, or automatically
+ * compresses images for permanent free-tier Cloud Firestore persistence on Vercel.
  */
 export async function uploadCmsMediaFile(file: File, altText: string): Promise<string> {
   const isPdf = file.type === 'application/pdf';
@@ -170,10 +208,10 @@ export async function uploadCmsMediaFile(file: File, altText: string): Promise<s
     throw new Error('PDF files must be 10 MB or smaller.');
   }
 
-  // Prefer permanent Firebase Storage when configured
+  // 1. Prefer permanent Firebase Storage when active & authenticated
   if (isFirebaseConfigured()) {
     const svc = getFirebaseServices();
-    if (svc) {
+    if (svc && svc.auth.currentUser) {
       try {
         const ext = isPdf
           ? '.pdf'
@@ -191,12 +229,21 @@ export async function uploadCmsMediaFile(file: File, altText: string): Promise<s
         });
         return await getDownloadURL(storageRef);
       } catch {
-        // Fall through to Express API upload if Firebase Storage rules require Firebase Auth
+        // Fall through to free-tier compressed image or Express upload
       }
     }
   }
 
-  // Fallback to backend Express upload endpoint
+  // 2. For images on free Spark / Vercel: compress cleanly so it persists permanently without Storage billing
+  if (isAllowedImage && typeof document !== 'undefined') {
+    try {
+      return await compressImageToDataUrl(file);
+    } catch {
+      // Fall through to Express upload
+    }
+  }
+
+  // 3. Fallback to backend Express upload endpoint (PDFs or local server)
   const fd = new FormData();
   fd.append('file', file);
   fd.append('alt_text', altText);
