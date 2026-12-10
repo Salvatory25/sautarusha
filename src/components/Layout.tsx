@@ -172,13 +172,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <span>Apply Online</span>
               </a>
               <Link
-                to="/admin"
-                className="inline-flex items-center gap-1.5 text-white hover:text-blue-100 transition-colors"
-              >
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Staff Portal</span>
-              </Link>
-              <Link
                 to="/contact"
                 className="inline-flex items-center gap-1.5 text-white hover:text-blue-100 transition-colors"
               >
@@ -521,11 +514,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     </a>
                   </li>
                 ))}
-                <li className="pt-1.5 sm:pt-2 border-t border-white/10">
-                  <Link to="/admin" className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#F5B400] shrink-0" /> Staff CMS &amp; CRM
-                  </Link>
-                </li>
               </ul>
             </div>
 

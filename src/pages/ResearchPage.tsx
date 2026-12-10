@@ -127,9 +127,9 @@ export function ResearchPage() {
               <FileText className="h-10 w-10 text-[#F5B400] mx-auto mb-3" />
               <h3 className="text-lg font-bold text-[#003580]">Verified Faculty Publications Awaiting Upload</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                To maintain strict scholarly integrity, no synthetic or unverified academic papers are displayed here. Authorized SAUT Arusha researchers and department editors can publish verified journal articles, conference papers, and research projects directly through the{' '}
-                <Link to="/admin" className="font-bold text-[#003580] underline">
-                  SAUT Arusha CMS Research Module
+                To maintain strict scholarly integrity, no synthetic or unverified academic papers are displayed here. Authorized SAUT Arusha researchers and department editors can submit verified journal articles, conference papers, and research projects through the{' '}
+                <Link to="/contact" className="font-bold text-[#003580] underline">
+                  SAUT Arusha Research Office
                 </Link>
                 .
               </p>

@@ -61,9 +61,9 @@ export function App() {
       <BrowserRouter>
         <ScrollManager />
         <Routes>
-          {/* Protected CMS Route — Separate layout, code-split */}
+          {/* Protected CMS Route — Hidden custom path (/ingia), code-split */}
           <Route
-            path="/admin/*"
+            path="/ingia/*"
             element={
               <Suspense
                 fallback={
