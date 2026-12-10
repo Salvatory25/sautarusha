@@ -12,6 +12,11 @@ import {
 } from 'lucide-react';
 import { apiRequest } from '../../lib/api';
 import { DEFAULT_HOMEPAGE_CONTENT, mergeHomepageContent } from '../../lib/defaultHomepageContent';
+import {
+  isFirebaseConfigured,
+  saveFirestoreHomepageContent,
+  uploadCmsMediaFile,
+} from '../../lib/firebaseCms';
 import type { HomepageContent } from '../../types';
 
 interface HomepageCmsEditorProps {
@@ -117,15 +122,9 @@ export function HomepageCmsEditor({
   const uploadMediaFile = async (file: File, altText: string, key: string): Promise<string | null> => {
     setUploadingKey(key);
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      fd.append('alt_text', altText);
-      const res = await apiRequest<{ asset: { url: string } }>('/api/v1/admin/media/upload', {
-        method: 'POST',
-        body: fd,
-      });
+      const url = await uploadCmsMediaFile(file, altText);
       notify('ok', `Uploaded ${file.name}. Remember to click "Save & Publish" to update the live site.`);
-      return res.asset.url;
+      return url;
     } catch (err) {
       notify('err', err instanceof Error ? err.message : 'File upload failed.');
       return null;
@@ -137,12 +136,22 @@ export function HomepageCmsEditor({
   const handleSave = async () => {
     setSaving(true);
     try {
-      await apiRequest('/api/v1/admin/settings/homepage_content', {
-        method: 'PUT',
-        body: JSON.stringify({ value: draft }),
-      });
+      await Promise.all([
+        apiRequest('/api/v1/admin/settings/homepage_content', {
+          method: 'PUT',
+          body: JSON.stringify({ value: draft }),
+        }).catch((err) => {
+          if (!isFirebaseConfigured()) throw err;
+        }),
+        saveFirestoreHomepageContent(draft),
+      ]);
       await onSaved();
-      notify('ok', 'All homepage changes saved and published to the live website.');
+      notify(
+        'ok',
+        isFirebaseConfigured()
+          ? 'All homepage changes saved permanently to Firebase Cloud Firestore.'
+          : 'All homepage changes saved and published to the live website.'
+      );
     } catch (err) {
       notify('err', err instanceof Error ? err.message : 'Unable to save homepage content.');
     } finally {

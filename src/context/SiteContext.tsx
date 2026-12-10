@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { SiteData } from '../types';
 import { apiRequest } from '../lib/api';
 import { FALLBACK_SITE_DATA } from '../lib/fallbackData';
+import { loadFirestoreSiteOverlay } from '../lib/firebaseCms';
 
 interface SiteContextValue {
   site: SiteData | null;
@@ -24,8 +25,30 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
 
   const refreshSite = async () => {
     try {
-      const data = await apiRequest<SiteData>('/api/v1/site');
-      setSite(data);
+      const [apiData, fsOverlay] = await Promise.all([
+        apiRequest<SiteData>('/api/v1/site').catch(() => FALLBACK_SITE_DATA),
+        loadFirestoreSiteOverlay().catch(() => null),
+      ]);
+
+      const merged: SiteData = {
+        ...apiData,
+        settings: {
+          ...apiData.settings,
+          institution: {
+            ...apiData.settings.institution,
+            ...(fsOverlay?.institution || {}),
+          },
+          homepage_content: fsOverlay?.homepage_content
+            ? { ...(apiData.settings.homepage_content || {}), ...fsOverlay.homepage_content }
+            : apiData.settings.homepage_content,
+        },
+        departments:
+          fsOverlay?.departments && fsOverlay.departments.length > 0
+            ? fsOverlay.departments
+            : apiData.departments,
+      };
+
+      setSite(merged);
       setError(null);
     } catch (err) {
       setSite((prev) => prev || FALLBACK_SITE_DATA);

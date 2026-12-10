@@ -32,6 +32,12 @@ import {
 } from 'lucide-react';
 import { apiRequest, formatDate, setCsrfToken } from '../../lib/api';
 import { loadMergedCrmSubmissions, removeLocalCrmEntry, updateLocalCrmEntry } from '../../lib/crmClient';
+import {
+  deleteFirestoreDepartment,
+  isFirebaseConfigured,
+  saveFirestoreDepartment,
+  saveFirestoreInstitutionSettings,
+} from '../../lib/firebaseCms';
 import { useSite } from '../../context/SiteContext';
 import { AdminAuthView } from './AdminAuthView';
 import { HomepageCmsEditor } from './HomepageCmsEditor';
@@ -754,12 +760,23 @@ export function AdminDashboardPage() {
   const handleSaveInstitutionSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await apiRequest('/api/v1/admin/settings/institution', {
-        method: 'PUT',
-        body: JSON.stringify({ value: settingsDraft.institution }),
-      });
+      const payload = (settingsDraft.institution || {}) as Record<string, unknown>;
+      await Promise.all([
+        apiRequest('/api/v1/admin/settings/institution', {
+          method: 'PUT',
+          body: JSON.stringify({ value: payload }),
+        }).catch((err) => {
+          if (!isFirebaseConfigured()) throw err;
+        }),
+        saveFirestoreInstitutionSettings(payload),
+      ]);
       await refreshSite();
-      notify('ok', 'Institutional settings saved and updated across the live website.');
+      notify(
+        'ok',
+        isFirebaseConfigured()
+          ? 'Institutional settings saved permanently to Firebase Cloud Firestore.'
+          : 'Institutional settings saved and updated across the live website.'
+      );
     } catch (err) {
       notify('err', err instanceof Error ? err.message : 'Save failed.');
     }
@@ -2089,16 +2106,21 @@ export function AdminDashboardPage() {
                 e.preventDefault();
                 try {
                   if (editingDeptId) {
-                    await apiRequest(`/api/v1/admin/departments/${editingDeptId}`, {
-                      method: 'PUT',
-                      body: JSON.stringify(deptForm),
-                    });
+                    const res = await apiRequest<{ department: Department }>(
+                      `/api/v1/admin/departments/${editingDeptId}`,
+                      {
+                        method: 'PUT',
+                        body: JSON.stringify(deptForm),
+                      }
+                    );
+                    if (res.department) await saveFirestoreDepartment(res.department);
                     notify('ok', 'Department & HOD details updated.');
                   } else {
-                    await apiRequest('/api/v1/admin/departments', {
+                    const res = await apiRequest<{ department: Department }>('/api/v1/admin/departments', {
                       method: 'POST',
                       body: JSON.stringify(deptForm),
                     });
+                    if (res.department) await saveFirestoreDepartment(res.department);
                     notify('ok', 'New department added.');
                   }
                   setEditingDeptId(null);
@@ -2259,7 +2281,10 @@ export function AdminDashboardPage() {
                         type="button"
                         onClick={async () => {
                           if (!window.confirm(`Delete ${dept.name}?`)) return;
-                          await apiRequest(`/api/v1/admin/departments/${dept.id}`, { method: 'DELETE' });
+                          await Promise.all([
+                            apiRequest(`/api/v1/admin/departments/${dept.id}`, { method: 'DELETE' }),
+                            deleteFirestoreDepartment(dept.slug || `dept-${dept.id}`),
+                          ]);
                           notify('ok', 'Department deleted.');
                           await Promise.all([loadTabData('departments', user), refreshSite()]);
                         }}
