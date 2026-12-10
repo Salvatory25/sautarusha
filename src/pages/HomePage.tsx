@@ -19,6 +19,7 @@ import { FALLBACK_DIRECTOR, FALLBACK_EVENTS, FALLBACK_NEWS, FALLBACK_PROGRAMMES 
 import { SeoHead } from '../components/SeoHead';
 import { HeroBannerCarousel } from '../components/HeroBannerCarousel';
 import { GraduationShowcaseSection } from '../components/GraduationShowcaseSection';
+import { AnimatedStatValue } from '../components/AnimatedStatValue';
 import type { NewsArticle, Programme, UniversityEvent } from '../types';
 
 const DEPT_ICONS = [Scale, Building2, GraduationCap, Compass];
@@ -256,7 +257,11 @@ export function HomePage() {
             <div className="mt-4 sm:mt-7 grid grid-cols-4 gap-2 sm:gap-6">
               {hp.metricsBanner.stats.map((st, idx) => (
                 <div key={`${st.label}-${idx}`}>
-                  <p className="text-lg sm:text-3xl font-extrabold text-white">{st.value}</p>
+                  <AnimatedStatValue
+                    value={st.value}
+                    durationMs={1400 + idx * 150}
+                    className="text-lg sm:text-3xl font-extrabold text-white"
+                  />
                   <p className="text-[10px] sm:text-[11px] text-slate-200 mt-0.5">{st.label}</p>
                 </div>
               ))}
