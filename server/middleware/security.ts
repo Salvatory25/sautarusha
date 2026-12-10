@@ -16,14 +16,14 @@ export function securityHeaders(_req: Request, res: Response, next: NextFunction
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   }
 
-  // Strict Content Security Policy (permits Google Fonts & self assets; blocks inline script injection)
+  // Strict Content Security Policy (permits Google Fonts, self & Firebase endpoints; blocks inline script injection)
   const csp = [
     "default-src 'self'",
-    "script-src 'self'",
+    "script-src 'self' https://www.google.com https://www.gstatic.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
-    "img-src 'self' data: https://sautarusha.ac.tz",
-    "connect-src 'self'",
+    "img-src 'self' data: blob: https://sautarusha.ac.tz https://firebasestorage.googleapis.com https://*.googleusercontent.com",
+    "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
