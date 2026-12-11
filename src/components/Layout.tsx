@@ -202,7 +202,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <h1 className="font-serif font-bold text-[12px] sm:text-xl lg:text-[1.65rem] tracking-[0.04em] sm:tracking-[0.06em] text-[#D31E26] uppercase leading-tight mt-0.5">
                 SAUT — ARUSHA CENTRE
               </h1>
-              <p className="font-serif italic text-[10px] sm:text-sm text-slate-700 mt-0.5 truncate">
+              <p className="font-serif italic font-bold text-[12px] sm:text-xl lg:text-[1.55rem] text-[#003580] leading-tight mt-0.5 truncate">
                 “{(inst?.motto || 'Building the City of God').replace(/^[“"]+|[”"]+$/g, '')}”
               </p>
             </Link>
