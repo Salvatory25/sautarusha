@@ -131,13 +131,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </a>
             </div>
 
-            {/* Mobile Quick Apply + Professional SARIS Portal Pill */}
-            <div className="lg:hidden flex items-center gap-2.5 shrink-0">
+            {/* Mobile Quick Apply + Solid SARIS Pill */}
+            <div className="lg:hidden flex items-center gap-2 shrink-0">
               <a
                 href="https://oas.sautarusha.ac.tz/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 font-bold text-[#F5B400] hover:text-white transition-colors"
+                className="inline-flex items-center gap-0.5 font-semibold text-white hover:text-[#F5B400] transition-colors"
               >
                 <span>Apply (OAS)</span>
                 <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -146,13 +146,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 href="https://saris.sautarusha.ac.tz/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 font-extrabold text-[#003580] hover:bg-[#F5B400] transition-colors shadow-xs"
+                className="inline-flex items-center gap-1 rounded bg-[#F5B400] px-2.5 py-0.5 font-extrabold text-[#003580] hover:bg-white transition-colors"
               >
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 [animation-duration:2s]" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
-                </span>
                 <span>SARIS</span>
+                <ExternalLink className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
               </a>
             </div>
 
@@ -162,14 +159,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 href="https://saris.sautarusha.ac.tz/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-0.5 font-extrabold text-[#003580] hover:bg-[#F5B400] transition-colors shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded bg-[#F5B400] px-3 py-0.5 font-extrabold text-[#003580] hover:bg-white transition-colors"
               >
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 [animation-duration:2s]" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
-                </span>
                 <span>SARIS Portal</span>
-                <ExternalLink className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
+                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
               </a>
               <a
                 href="https://library.sautarusha.ac.tz/"
