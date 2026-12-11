@@ -121,12 +121,6 @@ export function HeroBannerCarousel({ hero, inst, academicYear }: HeroBannerCarou
                   </p>
                 </div>
               </div>
-              <div className="hidden md:flex flex-1 max-w-md items-center gap-2 ml-2" aria-hidden="true">
-                <span className="h-px flex-1 bg-white/45" />
-                <span className="h-2.5 w-2.5 bg-[#F5B400]" />
-                <span className="h-2.5 w-2.5 bg-white" />
-                <span className="h-px flex-1 bg-white/45" />
-              </div>
             </div>
 
             {/* 2-Column Composition */}
@@ -247,12 +241,6 @@ export function HeroBannerCarousel({ hero, inst, academicYear }: HeroBannerCarou
               <p className="text-[11px] sm:text-sm font-extrabold uppercase tracking-[0.12em] text-white shrink-0">
                 ADMISSIONS {academicYear}
               </p>
-              <div className="hidden md:flex flex-1 max-w-sm items-center gap-2" aria-hidden="true">
-                <span className="h-px flex-1 bg-white/40" />
-                <span className="h-2.5 w-2.5 bg-[#F5B400]" />
-                <span className="h-2.5 w-2.5 bg-white" />
-                <span className="h-px flex-1 bg-white/40" />
-              </div>
             </div>
 
             {/* 3-Column Composition */}
@@ -376,12 +364,6 @@ export function HeroBannerCarousel({ hero, inst, academicYear }: HeroBannerCarou
               <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-200">
                 ARUSHA CENTRE
               </p>
-              <div className="mt-1.5 flex items-center gap-2 w-40 sm:w-48" aria-hidden="true">
-                <span className="h-px flex-1 bg-white/40" />
-                <span className="h-2 w-2 bg-[#F5B400]" />
-                <span className="h-2 w-2 bg-white" />
-                <span className="h-px flex-1 bg-white/40" />
-              </div>
             </div>
 
             {/* 2-Column Composition */}
