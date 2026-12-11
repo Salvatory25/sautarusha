@@ -120,7 +120,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </a>
               <span className="hidden lg:inline-flex items-center gap-2 text-white">
                 <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Ngarenaro, Father Babu 1 Street, Arusha.</span>
+                <span>{inst?.topBarAddress || inst?.physicalAddress || 'Ngarenaro, Father Babu 1 Street, Arusha.'}</span>
               </span>
               <a
                 href={`mailto:${inst?.emailGeneral || 'sautarusha@saut.ac.tz'}`}
@@ -207,11 +207,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
             {/* Center Classic Serif University Masthead (Royal Blue + SAUT Crest Red) */}
             <Link to="/" className="flex-1 text-center min-w-0 px-0.5 sm:px-2">
-              <p className="font-serif font-bold text-[12px] sm:text-xl lg:text-[1.65rem] tracking-[0.03em] sm:tracking-[0.05em] text-[#0066CC] uppercase leading-tight">
-                THE SAINT AUGUSTINE UNIVERSITY OF TANZANIA
+              <p className="font-serif font-bold text-[12px] sm:text-xl lg:text-[1.65rem] tracking-[0.03em] sm:tracking-[0.05em] text-[#0066CC] leading-tight">
+                {inst?.headerTitle || 'THE SAINT AUGUSTINE UNIVERSITY OF TANZANIA'}
               </p>
-              <h1 className="font-serif font-bold text-[12px] sm:text-xl lg:text-[1.65rem] tracking-[0.04em] sm:tracking-[0.06em] text-[#D31E26] uppercase leading-tight mt-0.5">
-                SAUT — ARUSHA CENTRE
+              <h1 className="font-serif font-bold text-[12px] sm:text-xl lg:text-[1.65rem] tracking-[0.04em] sm:tracking-[0.06em] text-[#D31E26] leading-tight mt-0.5">
+                {inst?.headerSubtitle || 'SAUT — ARUSHA CENTRE'}
               </h1>
               <p className="font-serif italic font-bold text-[12px] sm:text-xl lg:text-[1.55rem] text-[#003580] leading-tight mt-0.5 truncate">
                 “{(inst?.motto || 'Building the City of God').replace(/^[“"]+|[”"]+$/g, '')}”
@@ -464,11 +464,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   className="h-8 sm:h-9 w-8 sm:w-9 object-contain"
                 />
                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#003580]">
-                  SAUT Arusha
+                  {inst?.shortName || 'SAUT Arusha'}
                 </span>
               </div>
               <p className="text-blue-100/90 leading-relaxed max-w-xs line-clamp-4 sm:line-clamp-none">
-                The Saint Augustine University of Tanzania — Arusha Centre. Building the City of God through value-based higher learning.
+                {inst?.name || 'The Saint Augustine University of Tanzania — Arusha Centre'}.{' '}
+                {(inst?.motto || 'Building the City of God').replace(/^[“"]+|[”"]+$/g, '')} through value-based higher learning.
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-0.5">
                 <a
@@ -533,12 +534,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 Hours &amp; Contact
               </h3>
               <ul className="space-y-1.5 sm:space-y-2 text-slate-300">
-                <li className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
-                  <span className="text-slate-400">Mon – Fri:</span>
-                  <span>08:00 – 16:00</span>
+                <li className="leading-snug text-slate-300">
+                  {inst?.officeHours || 'Monday – Friday, 08:00 AM – 04:00 PM EAT'}
                 </li>
                 <li className="pt-1.5 border-t border-white/10 text-slate-300 leading-snug">
-                  Ngarenaro, Father Babu 1 St, P.O. Box 12385, Arusha
+                  {inst?.physicalAddress || 'Ngarenaro Area, Father Babu 1 Street, Arusha, Tanzania'}
+                  {inst?.postalAddress ? ` · ${inst.postalAddress}` : ''}
                 </li>
                 <li className="font-semibold text-white leading-snug">
                   {inst?.phones?.[0] || '+255 768 669 696'}
@@ -554,7 +555,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="mt-6 sm:mt-10 pt-4 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-[10px] sm:text-[11px] text-slate-400 text-center sm:text-left">
-            <p>© {new Date().getFullYear()} St. Augustine University of Tanzania — Arusha Centre.</p>
+            <p>© {new Date().getFullYear()} {inst?.name || 'The Saint Augustine University of Tanzania — Arusha Centre'}.</p>
             <div className="flex items-center gap-4 sm:gap-5">
               <Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
               <Link to="/accessibility" className="hover:text-white">Accessibility</Link>

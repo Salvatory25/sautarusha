@@ -31,6 +31,7 @@ import {
   Building2,
 } from 'lucide-react';
 import { apiRequest, formatDate, setCsrfToken } from '../../lib/api';
+import { FALLBACK_SITE_DATA } from '../../lib/fallbackData';
 import { loadMergedCrmSubmissions, removeLocalCrmEntry, updateLocalCrmEntry } from '../../lib/crmClient';
 import {
   deleteFirestoreDepartment,
@@ -760,7 +761,10 @@ export function AdminDashboardPage() {
   const handleSaveInstitutionSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const payload = (settingsDraft.institution || {}) as Record<string, unknown>;
+      const payload = {
+        ...FALLBACK_SITE_DATA.settings.institution,
+        ...((settingsDraft.institution || {}) as Record<string, unknown>),
+      } as Record<string, unknown>;
       await Promise.all([
         apiRequest('/api/v1/admin/settings/institution', {
           method: 'PUT',
@@ -807,7 +811,10 @@ export function AdminDashboardPage() {
     { id: 'users', label: 'Users, MFA & Audit', icon: Shield, visible: true },
   ];
 
-  const instDraft = (settingsDraft.institution || {}) as Record<string, unknown>;
+  const instDraft = {
+    ...FALLBACK_SITE_DATA.settings.institution,
+    ...((settingsDraft.institution || {}) as Record<string, unknown>),
+  } as Record<string, unknown>;
   const phonesList = Array.isArray(instDraft.phones) ? (instDraft.phones as string[]).join(', ') : '';
 
   return (
@@ -2319,9 +2326,40 @@ export function AdminDashboardPage() {
           <div className="space-y-6 max-w-4xl">
             <h1 className="text-2xl font-extrabold text-[#003580]">Dynamic Institutional Site Settings</h1>
             <form onSubmit={handleSaveInstitutionSettings} className="rounded-lg bg-white border border-slate-200 p-6 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-3 border-b border-slate-100">
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+                    Header Line 1 (University Title)
+                  </label>
+                  <input
+                    type="text"
+                    value={String(instDraft.headerTitle || '')}
+                    onChange={(e) =>
+                      setSettingsDraft({ ...settingsDraft, institution: { ...instDraft, headerTitle: e.target.value } })
+                    }
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+                    Header Line 2 (Centre Subtitle)
+                  </label>
+                  <input
+                    type="text"
+                    value={String(instDraft.headerSubtitle || '')}
+                    onChange={(e) =>
+                      setSettingsDraft({ ...settingsDraft, institution: { ...instDraft, headerSubtitle: e.target.value } })
+                    }
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Institution Name</label>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+                    Official Institution Name (Footer &amp; Metadata)
+                  </label>
                   <input
                     type="text"
                     value={String(instDraft.name || '')}
@@ -2346,7 +2384,7 @@ export function AdminDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Motto</label>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Motto (Header, Hero &amp; Footer)</label>
                   <input
                     type="text"
                     value={String(instDraft.motto || '')}
@@ -2408,16 +2446,31 @@ export function AdminDashboardPage() {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Physical Address</label>
-                <input
-                  type="text"
-                  value={String(instDraft.physicalAddress || '')}
-                  onChange={(e) =>
-                    setSettingsDraft({ ...settingsDraft, institution: { ...instDraft, physicalAddress: e.target.value } })
-                  }
-                  className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+                    Top Bar Short Address (Single Line)
+                  </label>
+                  <input
+                    type="text"
+                    value={String(instDraft.topBarAddress || '')}
+                    onChange={(e) =>
+                      setSettingsDraft({ ...settingsDraft, institution: { ...instDraft, topBarAddress: e.target.value } })
+                    }
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Full Physical Address</label>
+                  <input
+                    type="text"
+                    value={String(instDraft.physicalAddress || '')}
+                    onChange={(e) =>
+                      setSettingsDraft({ ...settingsDraft, institution: { ...instDraft, physicalAddress: e.target.value } })
+                    }
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

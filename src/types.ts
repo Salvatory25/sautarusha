@@ -1,12 +1,15 @@
 export interface InstitutionSettings {
   name: string;
   shortName: string;
+  headerTitle?: string;
+  headerSubtitle?: string;
   motto: string;
   parentInstitution: string;
   academicYear: string;
   logoUrl: string;
   postalAddress: string;
   physicalAddress: string;
+  topBarAddress?: string;
   officeHours: string;
   emailGeneral: string;
   emailScholarships: string;

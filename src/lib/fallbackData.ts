@@ -608,14 +608,17 @@ export const FALLBACK_DIRECTOR: LeadershipProfile = {
 export const FALLBACK_SITE_DATA: SiteData = {
   settings: {
     institution: {
-      name: 'St. Augustine University of Tanzania — Arusha Centre',
+      name: 'The Saint Augustine University of Tanzania — Arusha Centre',
       shortName: 'SAUT Arusha',
+      headerTitle: 'THE SAINT AUGUSTINE UNIVERSITY OF TANZANIA',
+      headerSubtitle: 'SAUT — ARUSHA CENTRE',
       motto: 'Building the City of God',
-      parentInstitution: 'St. Augustine University of Tanzania (SAUT)',
+      parentInstitution: 'The Saint Augustine University of Tanzania (SAUT)',
       academicYear: '2026/2027',
-      logoUrl: '/images/saut/logo.png',
+      logoUrl: '/images/saut/saut-crest.png',
       postalAddress: 'P.O. Box 12385, Arusha, Tanzania, East Africa',
       physicalAddress: 'Ngarenaro Area, Father Babu 1 Street (near Kilombero Market), Arusha, Tanzania',
+      topBarAddress: 'Ngarenaro, Father Babu 1 Street, Arusha.',
       officeHours:
         'Monday – Friday, 08:00 AM – 04:00 PM EAT (Admissions Desk consultations 11:00 AM – 03:00 PM, excluding public holidays)',
       emailGeneral: 'sautarusha@saut.ac.tz',
