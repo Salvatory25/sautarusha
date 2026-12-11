@@ -131,7 +131,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </a>
             </div>
 
-            {/* Mobile Quick Apply + Blinking SARIS Links */}
+            {/* Mobile Quick Apply + Professional SARIS Portal Pill */}
             <div className="lg:hidden flex items-center gap-2.5 shrink-0">
               <a
                 href="https://oas.sautarusha.ac.tz/"
@@ -146,9 +146,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 href="https://saris.sautarusha.ac.tz/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded bg-[#F5B400] px-2 py-0.5 font-extrabold text-[#003580] animate-pulse shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 font-extrabold text-[#003580] hover:bg-[#F5B400] transition-colors shadow-xs"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D31E26]" aria-hidden="true" />
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 [animation-duration:2s]" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
+                </span>
                 <span>SARIS</span>
               </a>
             </div>
@@ -159,14 +162,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 href="https://saris.sautarusha.ac.tz/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B400] px-3 py-0.5 font-extrabold text-[#003580] hover:bg-white transition-colors animate-pulse shadow-xs"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-0.5 font-extrabold text-[#003580] hover:bg-[#F5B400] transition-colors shadow-xs"
               >
                 <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D31E26] opacity-80" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D31E26]" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 [animation-duration:2s]" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
                 </span>
                 <span>SARIS Portal</span>
-                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <ExternalLink className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
               </a>
               <a
                 href="https://library.sautarusha.ac.tz/"
