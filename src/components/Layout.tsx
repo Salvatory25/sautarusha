@@ -194,16 +194,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
               />
             </Link>
 
-            {/* Center Classic Serif University Masthead (Both Lines Equally Large & Prominent) */}
+            {/* Center Classic Serif University Masthead (Both Lines Equally Large & Same #0066CC Royal Blue) */}
             <Link to="/" className="flex-1 text-center min-w-0 px-0.5 sm:px-2">
-              <p className="font-serif font-bold text-[12px] sm:text-xl lg:text-[1.65rem] tracking-[0.03em] sm:tracking-[0.05em] text-[#003580] uppercase leading-tight">
+              <p className="font-serif font-bold text-[12px] sm:text-xl lg:text-[1.65rem] tracking-[0.03em] sm:tracking-[0.05em] text-[#0066CC] uppercase leading-tight">
                 THE SAINT AUGUSTINE UNIVERSITY OF TANZANIA
               </p>
               <h1 className="font-serif font-bold text-[12px] sm:text-xl lg:text-[1.65rem] tracking-[0.04em] sm:tracking-[0.06em] text-[#0066CC] uppercase leading-tight mt-0.5">
                 SAUT — ARUSHA CENTRE
               </h1>
               <p className="font-serif italic text-[10px] sm:text-sm text-slate-700 mt-0.5 truncate">
-                {inst?.motto || 'Building the City of God'}
+                “{(inst?.motto || 'Building the City of God').replace(/^[“"]+|[”"]+$/g, '')}”
               </p>
             </Link>
 
