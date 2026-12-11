@@ -17,7 +17,24 @@ import { loginRateLimiter, recordAuditLog } from '../middleware/security.js';
 
 export const authRouter = Router();
 
+function ensureEnvAdminSeeded() {
+  const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD || '';
+  const adminName = (process.env.ADMIN_NAME || 'SAUT Arusha Web Administrator').trim();
+  if (!adminEmail || adminPassword.length < 12) return;
+
+  const db = getDb();
+  const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(adminEmail);
+  if (!existing) {
+    db.prepare(
+      `INSERT INTO users (email, full_name, password_hash, role, is_active)
+       VALUES (?, ?, ?, 'super_admin', 1)`
+    ).run(adminEmail, adminName, hashPassword(adminPassword));
+  }
+}
+
 authRouter.get('/setup-status', (_req, res) => {
+  ensureEnvAdminSeeded();
   const db = getDb();
   const row = db.prepare('SELECT COUNT(*) AS cnt FROM users').get() as { cnt: number };
   res.json({ needsSetup: row.cnt === 0 });
@@ -77,6 +94,7 @@ const loginSchema = z.object({
 });
 
 authRouter.post('/login', loginRateLimiter, (req, res) => {
+  ensureEnvAdminSeeded();
   const parsed = loginSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: 'Please enter a valid email and password.' });

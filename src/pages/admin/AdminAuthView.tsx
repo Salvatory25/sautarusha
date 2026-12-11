@@ -134,11 +134,11 @@ export function AdminAuthView({ onAuthenticated }: AdminAuthViewProps) {
       <div className="w-full max-w-md rounded-xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
         <div className="bg-[#003580] px-7 py-6 text-white border-b-4 border-[#F5B400]">
           <div className="flex items-center gap-3">
-            <div className="rounded bg-white p-1.5">
-              <img src="/images/saut/logo.png" alt="SAUT Arusha" className="h-8 w-auto" />
+            <div className="h-11 w-11 rounded-full bg-white p-1 shrink-0 flex items-center justify-center shadow-xs">
+              <img src="/images/saut/saut-crest.png" alt="SAUT Arusha Crest" className="h-full w-full object-contain" />
             </div>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5B400]">Staff CMS Portal</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5B400]">Authorized Staff Portal</p>
               <h1 className="text-lg font-extrabold">SAUT Arusha Administration</h1>
             </div>
           </div>
@@ -160,12 +160,12 @@ export function AdminAuthView({ onAuthenticated }: AdminAuthViewProps) {
 
           {mode === 'bootstrap' ? (
             <form onSubmit={handleBootstrap} className="space-y-4">
-              <div className="rounded-md bg-amber-50 border border-amber-200 p-3 text-xs text-amber-950">
-                <p className="font-bold flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-amber-700" /> First-Run Super Administrator Setup
-                </p>
-                <p className="mt-1">
-                  No CMS accounts exist yet. Create the initial Super Administrator using a strong password (minimum 12 characters with uppercase, lowercase, number, and symbol).
+              <div className="pb-1">
+                <h2 className="text-base font-extrabold text-[#003580] flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-[#0052B4]" /> Administrator Registration
+                </h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  Register your authorized SAUT Arusha administrator account to continue.
                 </p>
               </div>
               <div>
